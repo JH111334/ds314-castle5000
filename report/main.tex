@@ -1,0 +1,1602 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Liberation Sans}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Liberation Mono}}
+
+\usepackage{amsmath,booktabs,array,graphicx,tikz,xcolor}
+
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{chinh}{HTML}{1F5A96}
+\definecolor{nhan}{HTML}{D2691E}
+\definecolor{dung}{HTML}{1E8449}
+\definecolor{sai}{HTML}{C0392B}
+\definecolor{xa}{HTML}{7FD3FF}
+\definecolor{giua}{HTML}{8BE28B}
+\definecolor{gan}{HTML}{FFD24A}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{hypertexnames=false,pdftitle={Truy vấn sự kiện đa phương thức trên bộ ảnh CASTLE5000},pdfauthor={Huỳnh Gia Hào, Đào Tuấn Khanh, Hoàng Nguyễn Minh Khang}}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\renewcommand{\tablename}{BẢNG}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=10000
+\usepackage{etoolbox,colortbl,fancyhdr}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}{0.7ex plus 1ex minus 0ex}{\normalfont\normalsize\centering\MakeUppercase}}
+\patchcmd{\@makecaption}{\scshape}{\relax}{}{\PackageError{main}{Khong sua duoc kieu chu ten bang}{}}
+\renewcommand{\l@section}{\@dottedtocline{1}{0pt}{2.6em}}
+\renewcommand{\@pnumwidth}{1.4em}
+\newcommand{\mucluc}{\begingroup\setcounter{tocdepth}{1}\setlength{\parskip}{1.6mm}\renewcommand{\numberline}[1]{##1.\ }\@starttoc{toc}\endgroup}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Báo cáo Đồ án Rút trích và truy vấn thông tin}
+\fancyhead[R]{\footnotesize Nhóm SangeRen}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{{\color{chinh}\hrule height 0.6pt}}
+\setlength{\headheight}{12pt}
+
+\title{Truy vấn sự kiện đa phương thức\\trên bộ ảnh CASTLE5000}
+\author{\IEEEauthorblockN{Huỳnh Gia Hào \qquad Đào Tuấn Khanh \qquad Hoàng Nguyễn Minh Khang}
+\IEEEauthorblockA{Trường Đại học Công nghệ Thông tin, Đại học Quốc gia Thành phố Hồ Chí Minh\\
+DS314 --- Rút trích và truy vấn thông tin \quad $\cdot$ \quad Nhóm SangeRen}}
+\begin{document}
+\onecolumn
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[chinh,line width=4.5pt] ([shift={(10.5mm,-10.5mm)}]current page.north west) rectangle ([shift={(-10.5mm,10.5mm)}]current page.south east);
+\draw[chinh,line width=1.5pt] ([shift={(12.3mm,-12.3mm)}]current page.north west) rectangle ([shift={(-12.3mm,12.3mm)}]current page.south east);
+\end{tikzpicture}
+\begin{center}
+{\fontsize{13}{18}\selectfont\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN, ĐHQG-HCM\par}\vspace{3mm}
+{\fontsize{15}{20}\selectfont\bfseries KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN\par}\vspace{14mm}
+\includegraphics[width=54mm]{hinh/logo_uit.png}\par\vspace{13mm}
+{\fontsize{18}{24}\selectfont\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\par\vspace{4mm}
+ĐỀ TÀI: TRUY VẤN SỰ KIỆN ĐA PHƯƠNG THỨC\\TRÊN BỘ ẢNH CASTLE5000\par}
+\end{center}
+\vspace{38mm}
+\begin{center}
+\begin{minipage}{160mm}
+\fontsize{13}{18}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{3.5mm}
+\textbf{Môn học:} DS314.R11 - Rút trích và truy vấn thông tin
+
+\textbf{Giảng viên hướng dẫn:} TS. Trần Quang Linh
+
+\textbf{Thực hiện bởi nhóm SangeRen, bao gồm:}
+
+\hspace*{6mm}\begin{tabular}{@{}l@{\hspace{3mm}}p{72mm}p{30mm}l@{}}
+\textbf{1.} & Huỳnh Gia Hào & 24520457 & KHDL2024\\
+\textbf{2.} & Đào Tuấn Khanh & 24520778 & KHDL2024\\
+\textbf{3.} & Hoàng Nguyễn Minh Khang & 24520735 & KHDL2024
+\end{tabular}
+
+\textbf{Thời gian hoàn thành:} Tháng 12/2026
+\end{minipage}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+{\fontsize{16}{20}\selectfont\bfseries PHÂN CÔNG CÔNG VIỆC\par}\vspace{3mm}
+{\fontsize{11.5}{15}\selectfont\arrayrulecolor{black!50}\setlength{\tabcolsep}{2mm}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{34mm}|>{\centering\arraybackslash}p{20mm}|>{\raggedright\arraybackslash}p{78mm}|>{\centering\arraybackslash}p{20mm}|}
+\hline
+\rowcolor{chinh!16}\centering\textbf{Thành viên} & \textbf{MSSV} & \centering\textbf{Công việc} & \textbf{Đóng góp}\\\hline
+Huỳnh Gia Hào & 24520457 & Từ điển bếp, thuộc tính STRUCT, đọc và dịch gợi ý tiếng Việt, danh sách người theo khung, lọc đồ thị tương tác theo mô tả, phân tích dữ liệu & 100\%\\\hline
+Đào Tuấn Khanh & 24520778 & Giao diện truy vấn, biểu diễn vùng ảnh bằng SigLIP2 NaFlex, kết nối và nộp bài qua DRES, đối chiếu hai bộ mã hóa hình & 100\%\\\hline
+Hoàng Nguyễn Minh Khang & 24520735 & Kiến trúc truy hồi, chỉ mục chữ, \mbox{C-RADIOv4-H} và đặc trưng vùng không gian, xếp hạng lại, ghi nhật ký và phát lại, hợp nhất mã nguồn & 100\%\\\hline
+\end{tabular}}\par\vspace{8mm}
+{\fontsize{16}{20}\selectfont\bfseries MỤC LỤC\par}\vspace{1mm}
+\begin{minipage}{164mm}\fontsize{12.5}{17}\selectfont
+\mucluc
+\end{minipage}
+\end{center}
+\arrayrulecolor{black}
+\clearpage
+\twocolumn
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 1pt minus 1pt}
+\raggedbottom\thispagestyle{fancy}
+\begin{abstract}
+Ảnh chụp từ một camera cố định thường có cùng phông nền và nhiều hành động lặp lại. Bài toán đặt ra là phân biệt các lần xuất hiện của một sự kiện và xác định đúng khung hình mà người dùng cần tìm. Trên bộ CASTLE5000, nhóm kết hợp đặc trưng toàn ảnh, vùng ảnh, mô tả tiếng Việt và quan hệ người--vật. Nhóm đánh giá hệ thống bằng kết quả thi và một thí nghiệm phát lại có đối chứng. Trong kỳ thi, nhóm giải được 14/16 câu tìm ảnh và 6/6 câu hỏi đáp. Khi phát lại tại mốc nộp, bốn câu có ảnh đích trong mười kết quả đầu. Nếu xét thêm các khung cách mỗi kết quả tối đa 120 giây, số câu có ảnh đích trong phạm vi khảo sát tăng lên mười. Với sáu gợi ý và phép cộng có trọng số, xếp hạng lại làm MRR tăng từ 0.4994 lên 0.5454, với khoảng tin cậy 95\% của chênh lệch từ $-0.0030$ đến $0.1409$. Trong năm cấu hình được so, ba cấu hình giảm MRR khi bật xếp hạng lại. Khi cùng giới hạn ở 50 ảnh tại mốc nộp, danh sách theo điểm chứa ảnh đích cho chín câu, còn cách mở rộng đều quanh mười ảnh đầu đạt bảy câu. Trong phép mô phỏng này, mở rộng đều quanh mười ảnh đầu chưa tốt hơn đọc tiếp danh sách theo điểm.
+\end{abstract}
+\begin{IEEEkeywords}
+Truy vấn ảnh, tìm kiếm đa phương thức, xếp hạng lại, ngữ cảnh thời gian.
+\end{IEEEkeywords}
+\section{Giới thiệu}
+Một người có thể đến bồn rửa nhiều lần trong ngày với cùng bộ trang phục. Khi đó, vị trí và màu áo giúp nhận ra người cần tìm nhưng chưa đủ để xác định lần xuất hiện. Chi tiết giúp phân biệt hai thời điểm đôi khi là một vật nhỏ trên tay hoặc hành động của người đứng phía sau. Tín hiệu này dễ bị lấn át khi so sánh hai bức ảnh toàn cảnh.
+
+Cuộc thi DS314 quy định hai dạng nhiệm vụ. Với truy vấn ảnh đích (\textit{Known-Item Search}, KIS), người thi có năm phút để nộp một mã ảnh thuộc tập ảnh liên quan. Với hỏi đáp (\textit{Question Answering}, QA), người thi có tám phút để gửi câu trả lời bằng văn bản. Trong KIS, một ảnh gần thời điểm đích giúp người dùng nhận ra sự kiện nhưng vẫn có thể bị chấm sai. Trong QA, ảnh thể hiện rõ các đối tượng cần đếm có thể hữu ích hơn một ảnh có điểm tương đồng cao nhưng bị che khuất.
+
+Đầu vào của hệ thống là một đến năm ô mô tả bằng tiếng Việt, được cập nhật trong từng lượt tìm. Đầu ra là danh sách khung hình đã xếp hạng, kèm vùng khớp và thứ hạng theo từng kênh. Người dùng chọn một mã ảnh để nộp cho KIS, hoặc xem các khung liên quan rồi tự nhập câu trả lời cho QA.
+
+Báo cáo có ba đóng góp chính. Thứ nhất, nhóm xây dựng hệ thống kết hợp đặc trưng hình theo vùng, mô tả tiếng Việt, thuộc tính có cấu trúc và định danh người trên cùng mã ảnh. Thứ hai, metadata ban đầu thiếu và sai nhiều chỗ, nên nhóm xây dựng lại dữ liệu phục vụ tìm kiếm từ 5000 ảnh, gồm mô tả ảnh, bản ghi thuộc tính, đồ thị tương tác, từ điển bếp và danh sách theo khung của 12 nhân vật với 18 lớp ngoại hình. Thứ ba, nhóm phân tích bước xếp hạng lại và việc duyệt ảnh kế cận trên từng câu thi.
+
+Nhóm khảo sát ba câu hỏi. Việc đặt cửa sổ theo vị trí trong bếp giữ lại bao nhiêu diện tích của người so với lưới theo độ sâu? Khi giữ nguyên gợi ý, bước xếp hạng lại thay đổi vị trí của ảnh đúng như thế nào? Nếu người dùng có cùng ngân sách xem ảnh, duyệt theo thời gian có lợi hơn đọc tiếp danh sách theo điểm hay không? Nhóm đo độ phủ trên từng hộp người và ghép từng truy vấn phát lại với tập ảnh liên quan của chính câu đó, sau đó đối chiếu với lịch sử nộp trên hệ thống chấm điểm DRES.
+
+\section{Công trình liên quan}
+\subsection{Truy hồi ảnh bằng mô hình thị giác--ngôn ngữ}
+SigLIP 2 ánh xạ ảnh và văn bản vào một không gian chung và có biến thể giữ tỷ lệ ảnh gốc~\cite{siglip}. RADIO chưng cất tri thức từ nhiều mô hình thị giác~\cite{radio}, còn C-RADIOv4 học từ SigLIP2, DINOv3 và SAM3~\cite{cradio}. Khi khung hình có nhiều người, một vector toàn ảnh khó cho biết cụm từ nào mô tả người nào. Vì vậy, nhóm bổ sung đặc trưng vùng và so sánh hai cách tạo đặc trưng này.
+
+\subsection{Truy hồi văn bản và hợp nhất kết quả}
+BM25 khớp từ trực tiếp~\cite{bm25}, SPLADE mở rộng từ bằng biểu diễn thưa~\cite{splade,spladev3}, còn M3-Embedding hỗ trợ nhiều ngôn ngữ~\cite{bge}. RRF hợp nhất các kênh khác thang điểm theo thứ hạng~\cite{rrf}, nhưng có thể đẩy xuống một ảnh chỉ nổi bật ở một kênh. Vì vậy, nhóm giữ lại hạng của từng kênh để phân tích và đo riêng tác động của bước xếp hạng lại.
+
+\subsection{Các cuộc thi liên quan và hệ thống tham dự}
+Hai cuộc thi quốc tế gần với DS314 là Video Browser Showdown (VBS) và Lifelog Search Challenge (LSC), nơi người dùng trực tiếp vận hành hệ thống để tìm ảnh đích trong thời gian giới hạn.
+
+\textbf{VBS} tìm trên kho video lớn. Kỳ 2024 có 12 đội và khoảng 2300 giờ video~\cite{vbs24}. VISIONE, đội đứng đầu kỳ này, hợp nhất OpenCLIP, CLIP2Video và ALADIN bằng RRF~\cite{visione}. Vibro, đội vô địch kỳ 2022, kết hợp CLIP với bản đồ ảnh 2D để duyệt nhanh ứng viên~\cite{vibro}. Khi đánh giá lại các hệ thống của kỳ 2022, vibro vẫn dẫn đầu dù VISIONE truy hồi văn bản--ảnh tốt hơn, một phần nhờ khả năng duyệt~\cite{vbs22post}. Ảnh hưởng của người dùng cũng được xét trong~\cite{vbs}.
+
+\textbf{LSC} tìm trên ảnh đời sống từ thiết bị đeo, với gợi ý mở dần sau mỗi 30 giây. Memento, hạng 6 trong 17 đội kỳ 2021, dùng CLIP và hỗ trợ truy vấn theo sự kiện trước, sau. Hệ thống giải được 16/23 câu nhưng còn khó phân biệt chi tiết nhỏ~\cite{memento}.
+
+\textbf{DS314} có KIS và hỏi đáp như VBS, gợi ý mở dần như LSC và chấm bằng DRES~\cite{dres}, nhưng ảnh chỉ đến từ một camera cố định. Nhóm đi theo hướng tương tự là hợp nhất bằng RRF, truy vấn theo chuỗi và duyệt lân cận, đồng thời bổ sung đặc trưng vùng, định danh người và quan hệ người--vật để phân biệt những cảnh cùng bối cảnh.
+
+\section{Dữ liệu và kiến trúc hệ thống}
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,unit/.style={draw=chinh,fill=chinh!7,align=center,text width=33mm,minimum height=12mm,inner sep=1mm},flow/.style={-{Stealth[length=1.8mm]},semithick,chinh!80!black},user/.style={draw=nhan,fill=nhan!10}]
+\node[unit] (a) at (0, 0) {Ảnh gốc\\Mã ảnh và thời gian};
+\node[unit] (b) at (44, 0) {Toàn ảnh và vùng\\SigLIP2, C-RADIO};
+\node[unit] (c) at (44,-16) {Mô tả và từ vựng\\BM25, SPLADE, M3};
+\node[unit] (d) at (44,-32) {Người và đồ vật\\Thuộc tính, quan hệ};
+\node[unit] (e) at (88,-16) {Chỉ mục liên kết\\theo mã ảnh};
+\node[unit,user] (f) at (132,-16) {Gợi ý tiếng Việt\\Các ô truy vấn};
+\node[unit] (g) at (88,-49) {Tìm theo từng kênh\\Hợp nhất ứng viên};
+\node[unit] (h) at (44,-49) {Xếp hạng lại\\trên nhóm đầu};
+\node[unit,user] (i) at (0,-49) {Đối chiếu ảnh\\Duyệt theo thời gian};
+\node[unit,user] (j) at (0,-32) {Nộp kết quả\\Ghi nhận kết quả};
+\draw[flow] (a)--(b);
+\draw[flow] (a.east) -- (22, 0) |- (c);
+\draw[flow] (a.east) -- (22, 0) |- (d);
+\draw[flow] (b) -| (e);
+\draw[flow] (c) -- (e);
+\draw[flow] (d) -| ([xshift=-9mm]e.south);
+\draw[flow] (e.south) -- (g.north);
+\draw[flow] (f) |- (g);
+\draw[flow] (g)--(h);
+\draw[flow] (h)--(i);
+\draw[flow] (i)--(j);
+\end{tikzpicture}
+\caption{Từ mã ảnh đến lượt nộp. Ba nhánh đặc trưng dùng chung mã ảnh. Khi truy vấn, từng ô cung cấp tín hiệu cho bước hợp nhất. Ô cam là bước người dùng tham gia. Người dùng có thể chọn ảnh kế cận ngoài danh sách đầu.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Đặc điểm dữ liệu và tổ chức chỉ mục}
+CASTLE5000 được trích từ CASTLE 2024, bộ dữ liệu sinh hoạt gồm hình và tiếng từ 15 nguồn đồng bộ thời gian~\cite{castle}. Bộ ảnh do giảng viên cung cấp gồm ba phần Batch1, Batch2 và Batch3, chỉ dùng một camera đặt trong bếp. Camera cố định ghi lại 5000 khung trong 13 khung giờ, từ 08 giờ đến 20 giờ. Hai ảnh được lấy mẫu cách nhau khoảng bảy giây. Nhóm giữ mã gốc của cả 5000 ảnh để đối chiếu khi nộp và tách 50 bảng kiểm tra màu khỏi 4950 khung sinh hoạt. Khung bếp vắng người vẫn có giá trị khi câu hỏi đề cập trạng thái của đồ vật.
+
+Cùng với ảnh, nhóm từng nhận một tệp metadata gồm nhãn vật, số đếm và một câu mô tả tiếng Anh cho mỗi khung. Tệp này chưa đủ để truy vấn. Nó chỉ dùng 17 loại nhãn, thiếu nhiều vật hay được hỏi như dứa, thớt hay chảo, và không có vị trí, trang phục theo từng người hay danh tính. So với STRUCT, số người lệch ở 1250 trong 4950 khung sinh hoạt. Trong 273 khung có ít nhất bảy người, 161 khung bị đếm thiếu. Phép dò từ khóa cho thấy khoảng 450 trong 1117 khung vắng người vẫn được mô tả là có người.
+
+Ở vòng đầu, nhóm ghép câu mô tả có sẵn vào sau mô tả do Qwen sinh. Sau khi thấy các lỗi trên, nhóm viết lại và sửa lỗi toàn bộ mô tả và không dùng nhãn cùng số đếm của tệp. Bản gốc được khôi phục từ danh mục ảnh và đối chiếu bằng SHA-256. Từ điển bếp, hộp người và đồ vật, bản ghi STRUCT, 12 nhân vật với 18 lớp ngoại hình, danh sách người theo khung, đồ thị tương tác, các vector và chỉ mục đều do nhóm tự xây dựng.
+
+Hình~\ref{fig:system} mô tả cách nhóm tách khâu dựng chỉ mục ngoại tuyến khỏi khâu truy vấn trực tuyến. Ở pha ngoại tuyến, mỗi khung được gắn với một mã ảnh duy nhất. Mã này nối ba nhóm dữ liệu gồm đặc trưng thị giác, biểu diễn ngôn ngữ và các thuộc tính có cấu trúc. Khi thay đổi mô tả ảnh, nhóm có thể dựng lại chỉ mục chữ và giữ nguyên ma trận đặc trưng hình. Trước khi nạp các kênh, hệ thống đối chiếu mã kiểm tra của tệp, số dòng và thứ tự mã ảnh. Điều kiện cuối ngăn trường hợp ma trận đủ số dòng nhưng các vector bị gán nhầm ảnh.
+
+Ở pha trực tuyến, hệ thống phân tích từng gợi ý thành các thành phần chỉ người, vật, vị trí và thời gian. Mỗi kênh trả về một danh sách ứng viên. Sau khi hợp nhất, hệ thống kiểm tra quan hệ trên các ứng viên đầu, hiển thị vùng ảnh tương ứng và cho phép duyệt theo thời gian. Cách tổ chức này giữ lại thứ hạng của từng kênh để phân tích các trường hợp kênh hình và kênh chữ đưa ra kết quả khác nhau.
+
+\subsection{Bản ghi thuộc tính STRUCT}\label{sec:struct}
+STRUCT là tên nhóm đặt cho tập bản ghi có cấu trúc, mỗi ảnh một bản ghi. Vector toàn ảnh khó biểu diễn chính xác số người và vị trí của từng người. Metadata ban đầu cũng không đủ các thông tin này. Nhóm trích chúng từ ảnh và lưu thành các trường đếm được. Hình~\ref{fig:struct} cho thấy năm nhóm trường: cảnh, số người, người theo vị trí, đặc điểm từng người và vật theo vùng.
+
+Các trường được điền từ nhiều nguồn. Florence-2~\cite{florence} phát hiện hộp người, và nhóm bỏ các hộp trùng trước khi đếm. Điểm chân của mỗi hộp được gán vào vị trí gần nhất trong 12 vị trí của từ điển bếp. OWLv2 đề xuất hộp đồ vật, SigLIP2 kiểm tra lại từng hộp. Trạng thái tủ lạnh lấy từ một luật trên điểm ảnh. Mã người và trang phục lấy từ bước định danh.
+
+Khi truy vấn, STRUCT là một kênh chữ độc lập. Gợi ý được đổi thành các điều kiện cùng dạng, rồi so với từng bản ghi. Đúng số người được cộng 1 điểm, lệch một người được 0.5 điểm. Vị trí đúng được cộng 1 điểm, vị trí kề bên được 0.5 điểm. Điểm chỉ dùng để xếp hạng, nên một bản ghi thiếu vật không loại ảnh khỏi kết quả.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}{79mm}
+\begin{tikzpicture}[x=1mm,y=1mm,so/.style={font=\sffamily\bfseries\tiny,text=black,inner sep=0.7pt}]
+\node[anchor=south west,inner sep=0] at (0,0) {\includegraphics[width=79mm]{hinh/struct_19_3078.jpg}};
+\draw[giua,semithick] (45.82,32.17) rectangle (57.04,2.18);
+\node[so,fill=giua,anchor=south east] at (57.04,2.18) {1};
+\draw[giua,semithick] (16.51,33.59) rectangle (27.42,10.84);
+\node[so,fill=giua,anchor=south west] at (16.51,33.59) {2};
+\draw[giua,semithick] (12.95,37.91) rectangle (19.52,18.48);
+\node[so,fill=giua,anchor=south west] at (12.95,37.91) {3};
+\draw[giua,semithick] (47.17,38.75) rectangle (53.33,25.73);
+\node[so,fill=giua,anchor=south west] at (47.17,38.75) {4};
+\draw[giua,semithick] (39.90,35.51) rectangle (46.61,26.30);
+\node[so,fill=giua,anchor=south west] at (39.90,35.51) {5};
+\draw[sai,densely dashed,thick] (47.24,38.75) rectangle (53.41,29.82);
+\draw[giua,semithick] (42.18,38.93) rectangle (47.63,29.86);
+\node[so,fill=giua,anchor=south west] at (42.18,38.93) {6};
+\draw[giua,semithick] (19.12,39.19) rectangle (24.01,29.77);
+\node[so,fill=giua,anchor=south west] at (19.12,39.19) {7};
+\draw[giua,semithick] (26.78,37.15) rectangle (32.16,30.35);
+\node[so,fill=giua,anchor=south west] at (26.78,37.15) {8};
+\draw[gan,semithick] (28.38,26.06) rectangle (35.45,22.10);
+\draw[gan,semithick] (37.60,25.08) rectangle (43.47,22.29);
+\node[so,fill=gan,anchor=north west] at (28.38,22.10) {thớt};
+\node[so,fill=gan,anchor=north west] at (37.60,22.29) {chảo};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{94mm}\footnotesize
+\begin{tabular}{@{}p{20mm}p{70mm}@{}}
+\toprule
+Trường & Giá trị trong khung 19\_3078\\\midrule
+Cảnh & 19 giờ, tủ lạnh đóng, không phải bảng màu\\[0.6mm]
+Số người & 8, sau khi bỏ một hộp trùng trong chín hộp phát hiện\\[0.6mm]
+Người theo vị trí & Bồn rửa 2, đảo trái 2, lối vào 1, trước bếp 1, ghế cao 1, gần bên phải 1\\[0.6mm]
+Từng người & Mã người, giới tính, trang phục. Người số 1: nam, áo thể thao xanh dương có in chữ, đeo kính\\[0.6mm]
+Vật theo vùng & Một thớt ở phía ghế cao, chảo trên đảo và cạnh bồn rửa, ba bình nước\\\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Một bản ghi STRUCT và khung ảnh tương ứng. Khung xanh lục là người, khung vàng là hai trong số các vật. Nét đứt đỏ là hộp trùng của người số 4, bị loại khi đếm. Chảo có hai hộp, mỗi hộp thuộc một vùng.}\label{fig:struct}
+\end{figure*}
+
+\subsection{Đơn vị quan sát và phân bố cảnh}
+Một khung có thể chứa nhiều người và một người có thể xuất hiện trong hàng trăm khung. Vì vậy, nhóm phân biệt ba đơn vị khi phân tích dữ liệu. Mã ảnh là đơn vị đối chiếu với ảnh đích KIS. Hộp bao là đơn vị đo độ phủ của cửa sổ thị giác. Một đoạn gồm nhiều khung gần nhau mang cùng nhãn là đơn vị khảo sát tần suất lặp của hoạt động.
+
+Nhóm ghép các tệp theo mã ảnh thay vì vị trí dòng. Ba phần dữ liệu đều có cùng tập mã giữa tệp thuộc tính và tệp đồ thị tương tác. Sau khi hợp nhất, cả hai nguồn cùng danh sách người đều chứa đủ 5000 mã phân biệt. Thứ tự dòng có thể khác nhau. Nếu ghép theo vị trí, một câu mô tả hợp lệ của khung này có thể được gắn với người và vật của khung khác mà tổng số dòng vẫn đúng.
+
+\begin{table}[!t]
+\caption{Phân bố khung theo thuộc tính STRUCT}\label{tab:inventory}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Phần & Tổng & Bảng màu & Vắng người & $\geq 7$ người\\\midrule
+1 & 1853 & 29 & 408 & 178\\
+2 & 1767 & 19 & 214 & 51\\
+3 & 1380 & 2 & 495 & 44\\\midrule
+Toàn bộ & 5000 & 50 & 1117 & 273\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Trong Bảng~\ref{tab:inventory}, hai cột cuối loại trừ bảng màu. Trong 4950 khung sinh hoạt, STRUCT ghi nhận 1117 khung vắng người và 273 khung có ít nhất bảy người. Tỷ lệ vắng người ở phần thứ ba là $495/1378=35.9\%$, gần gấp ba tỷ lệ $214/1748=12.2\%$ ở phần thứ hai. Vì thế, đánh giá một bộ đếm trên một phần dữ liệu có thể cho kết quả khác đáng kể so với khi xét cả ngày.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \n in {0, 100, 200, 300, 400}{
+\draw[black!25] (0,\n/10) -- (156,\n/10);
+\node[anchor=east] at (0,\n/10) {\n};}
+\foreach \i/\a/\b/\c in {8/343/0/137, 9/396/76/4, 10/358/350/0, 11/370/63/11, 12/396/0/0, 13/381/3/0, 14/399/178/37, 15/383/35/0, 16/412/52/0, 17/370/82/29, 18/405/148/0, 19/376/79/33, 20/361/51/22}{
+\pgfmathsetmacro{\xx}{12*(\i-8)+2}
+\fill[black!15] (\xx,0) rectangle ++(8,\b/10);
+\fill[chinh!75] (\xx,\b/10) rectangle ({\xx+8},{(\a-\c)/10});
+\fill[nhan] (\xx,{\a/10}) rectangle ++(8,{-\c/10});
+\node at ({\xx+4},-3) {\i};}
+\draw (0, 0)--(156, 0);
+\node[anchor=west] at (0, 45) {Số khung};
+\node[anchor=east] at (156,-7) {Giờ ghi hình};
+\foreach \x/\tone/\legend in {0/black!15/Vắng người,42/chinh!75/Từ 1 đến 6 người,94/nhan/Từ 7 người trở lên}{
+\fill[\tone] (\x,-8) rectangle ++(5, 3);
+\node[anchor=west] at ({\x+6},-6.5) {\legend};}
+\end{tikzpicture}
+\caption{Số khung sinh hoạt theo giờ và số người do STRUCT ghi nhận. Mỗi cột gồm ba nhóm loại trừ nhau. Nhãn giờ lấy từ mã ảnh. Bảng kiểm tra màu được tách trước khi đếm.}
+\label{fig:hours}
+\end{figure*}
+
+Hình~\ref{fig:hours} cho thấy sự tập trung của cảnh đông người vào buổi sáng. Riêng giờ 08 có 137 trong 273 khung đông của cả ngày. Ngược lại, lúc 10 giờ có tới 350 trong 358 khung được gắn nhãn vắng người. Phép chia ngẫu nhiên theo ảnh dễ đưa các cảnh liên tiếp gần như giống nhau vào cả hai tập. Giữ riêng từng giờ để đánh giá nhận dạng sẽ kiểm tra được khả năng chuyển sang bối cảnh có mật độ người khác.
+
+\subsection{Mốc thời gian và tần suất lặp}
+Với mã dạng \texttt{day1\_Kitchen\_hh\_s}, nhóm quy đổi thời gian thành $t=3600h+s$. Số giây giữa hai ảnh liên tiếp có trung vị 7, tứ phân vị dưới 3 và tứ phân vị trên 13. Khoảng cách lớn nhất là 93 giây. Do đó, duyệt thêm một ảnh về trước hoặc sau không tương đương với dịch một khoảng cố định bảy giây.
+
+Có 11 mã thuộc giờ 13 có hậu tố vượt 3600. Hai mã \texttt{13\_3635} và \texttt{14\_35} cùng quy về giây 50\,435. Nếu lập bảng tra cứu dùng thời gian làm khóa duy nhất, một trong hai mã sẽ bị mất. Nhóm giữ cả hai mã khi đánh giá và dùng thời gian làm thuộc tính sắp xếp. Phân bố theo giờ trong Hình~\ref{fig:hours} dùng giờ gốc, còn phép duyệt lân cận dùng thời gian đã quy đổi.
+
+Để ước lượng độ lặp, nhóm lấy mỗi khung một lần nếu có ít nhất một người mang nhãn hành động đang xét. Trong từng giờ, hai lần xuất hiện liên tiếp cách nhau quá $\tau$ giây được tách thành hai đoạn. Khi đổi giờ, nhóm bắt đầu một đoạn mới. Quy tắc này cho phép tái tạo con số 274 đoạn nấu ăn khi $\tau=30$ giây.
+
+\begin{table}[!t]
+\caption{Số đoạn theo ngưỡng tách trong từng giờ}\label{tab:runs}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Hoạt động & Khung & 15 s & 30 s & 60 s\\\midrule
+Nấu ăn & 1178 & 489 & 274 & 126\\
+Tương tác & 410 & 320 & 260 & 183\\
+Quan sát & 312 & 220 & 178 & 128\\
+Đi lại & 117 & 106 & 100 & 86\\
+Chuẩn bị thức ăn & 268 & 129 & 91 & 55\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Bảng~\ref{tab:runs} cho thấy số đoạn nấu ăn giảm gần bốn lần khi tăng ngưỡng từ 15 lên 60 giây. Nếu nối xuyên ranh giới giờ với ngưỡng 30 giây, số đoạn giảm từ 274 xuống 271. Đây là số cụm nhãn theo quy tắc phân đoạn. Một hoạt động liên tục có thể bị tách làm nhiều đoạn do lấy mẫu thưa hoặc thiếu nhãn. Dù dùng ngưỡng nào trong ba ngưỡng trên, từ “nấu ăn” vẫn xuất hiện ở nhiều cụm. Một vật ít gặp, vị trí của người hoặc thay đổi trạng thái có giá trị phân biệt cao hơn khi cần chọn mốc ban đầu.
+
+\section{Biểu diễn hình ảnh và tương tác}
+\subsection{Biểu diễn thị giác theo vùng}
+SigLIP2 NaFlex giữ tỷ lệ khung hình khi mã hóa. Trong cấu hình của nhóm, mỗi ảnh có một vector toàn cảnh 1152 chiều. Để tìm vật nhỏ và người đứng ở mép ảnh, nhóm bổ sung các vùng có kích thước khác nhau. Khung trong Hình~\ref{fig:windows} có tám người. Với lưới chín vùng, năm hộp người nằm trọn trong một vùng, hai hộp được phủ khoảng 93\% và người đứng gần máy ảnh chỉ được phủ 81\%. Khi dùng 12 cửa sổ theo vị trí và ba cửa sổ theo mặt bàn, cả tám hộp đều nằm trọn trong ít nhất một cửa sổ. Nhóm kiểm tra lại hai cách bố trí trên toàn bộ hộp người để xác định mức độ đại diện của ví dụ này.
+
+Để giảm số lần mã hóa, nhóm dùng C-RADIOv4-H với đầu chiếu SigLIP2-g (1536 chiều) tạo bản đồ đặc trưng chung rồi tổng hợp các token thuộc từng vùng. Trong thử nghiệm 100 mẫu, đầu tổng hợp B3a trên đặc trưng thô đạt độ tương đồng cosine 0.96462 với biểu diễn toàn ảnh tham chiếu. Nhóm tiếp tục kiểm tra phương án này bằng thứ hạng truy vấn.
+
+Trong hai lần dựng đặc trưng cho 5000 ảnh, cắt và mã hóa từng vùng trên L40S mất 3022.12 giây, còn tổng hợp đặc trưng không gian trên A10 mất 32.87 giây. Tỷ số thời gian xấp xỉ 92. Do hai lần chạy dùng phần cứng khác nhau, chưa thể quy toàn bộ chênh lệch cho cách tổng hợp đặc trưng.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=1mm,y=1mm,
+so/.style={font=\sffamily\bfseries\tiny,text=black,inner sep=0.7pt}]
+\node[anchor=south west,inner sep=0] at (0,0) {\includegraphics[width=79mm]{hinh/khung_19_3078.jpg}};
+\node at (39.5,-3) {(a) Chín vùng theo độ sâu};
+\draw[xa,semithick] (6.17,39.50) rectangle (25.92,19.75);
+\draw[xa,semithick] (20.37,39.50) rectangle (40.12,19.75);
+\draw[xa,semithick] (34.56,39.50) rectangle (54.31,19.75);
+\draw[xa,semithick] (45.67,39.50) rectangle (65.42,19.75);
+\draw[giua,semithick] (6.17,32.10) rectangle (30.86,9.88);
+\draw[giua,semithick] (23.45,32.10) rectangle (48.14,9.88);
+\draw[giua,semithick] (40.73,32.10) rectangle (65.42,9.88);
+\draw[gan,semithick] (8.64,26.54) rectangle (35.80,0.00);
+\draw[gan,semithick] (35.80,26.54) rectangle (64.19,0.00);
+\node[so,fill=xa,anchor=north west] at (6.17,39.50) {F1};
+\node[so,fill=xa,anchor=north west] at (20.37,39.50) {F2};
+\node[so,fill=xa,anchor=north west] at (34.56,39.50) {F3};
+\node[so,fill=xa,anchor=north west] at (45.67,39.50) {F4};
+\node[so,fill=giua,anchor=south west] at (6.17,9.88) {M1};
+\node[so,fill=giua,anchor=south west] at (23.45,9.88) {M2};
+\node[so,fill=giua,anchor=south west] at (40.73,9.88) {M3};
+\node[so,fill=gan,anchor=south west] at (8.64,0.00) {N1};
+\node[so,fill=gan,anchor=south west] at (35.80,0.00) {N2};
+\draw[sai,line width=1.3pt] (45.80,32.16) rectangle (57.03,2.16);
+\node[anchor=south west,inner sep=0] at (86,0) {\includegraphics[width=79mm]{hinh/khung_19_3078.jpg}};
+\node at (125.5,-3) {(b) Mười hai vị trí và ba bề mặt};
+\draw[xa,semithick] (93.90,39.26) rectangle (109.14,26.66);
+\draw[xa,semithick] (93.22,37.96) rectangle (108.90,17.47);
+\draw[xa,semithick] (105.07,40.80) rectangle (119.02,29.63);
+\draw[xa,semithick] (114.70,40.98) rectangle (127.66,27.90);
+\draw[giua,semithick] (122.41,41.11) rectangle (138.03,25.00);
+\draw[giua,semithick] (124.08,40.12) rectangle (140.81,17.78);
+\draw[giua,semithick] (132.10,40.00) rectangle (151.30,14.32);
+\draw[giua,semithick] (125.13,37.96) rectangle (149.26,5.87);
+\draw[gan,semithick] (94.76,36.91) rectangle (115.93,9.69);
+\draw[gan,semithick] (86.74,34.19) rectangle (118.28,0.06);
+\draw[gan,semithick] (104.58,36.17) rectangle (131.61,0.06);
+\draw[gan,semithick] (116.98,36.23) rectangle (144.08,0.06);
+\draw[white,thick,densely dashed] (104.52,36.54) rectangle (132.91,15.25);
+\draw[white,thick,densely dashed] (123.03,37.65) rectangle (150.19,17.28);
+\draw[white,thick,densely dashed] (88.47,25.92) rectangle (104.52,9.88);
+\node[so,fill=xa,anchor=north west] at (93.90,39.26) {1};
+\node[so,fill=xa,anchor=south west] at (93.22,17.47) {2};
+\node[so,fill=xa,anchor=north west] at (105.07,40.80) {3};
+\node[so,fill=xa,anchor=north west] at (114.70,40.98) {4};
+\node[so,fill=giua,anchor=north west] at (122.41,41.11) {5};
+\node[so,fill=giua,anchor=north east] at (140.81,40.12) {6};
+\node[so,fill=giua,anchor=north east] at (151.30,40.00) {7};
+\node[so,fill=giua,anchor=south east] at (149.26,5.87) {8};
+\node[so,fill=gan,anchor=south west] at (94.76,9.69) {9};
+\node[so,fill=gan,anchor=south west] at (86.74,0.06) {10};
+\node[so,fill=gan,anchor=south west] at (104.58,0.06) {11};
+\node[so,fill=gan,anchor=south east] at (144.08,0.06) {12};
+\node[so,fill=white,anchor=south west] at (104.52,15.25) {13};
+\node[so,fill=white,anchor=south east] at (150.19,17.28) {14};
+\node[so,fill=white,anchor=north west] at (88.47,25.92) {15};
+\draw[sai,line width=1.3pt] (131.80,32.16) rectangle (143.03,2.16);
+\end{tikzpicture}
+\caption{Hai bố trí cửa sổ trên khung 19\_3078. Ở (a), xanh lam là vùng xa, xanh lục là vùng giữa và vàng là vùng gần. Ở (b), các cửa sổ gồm: 1 phòng khách, 2 lối vào, 3 đảo trái, 4 đảo giữa, 5 bồn rửa, 6 trước bếp, 7 quầy phải, 8 tủ lạnh, 9 ghế cao, 10--12 vùng gần bên trái, ở giữa và bên phải. Nét đứt trắng là 13 mặt đảo, 14 mặt bếp, 15 góc cà phê. Hộp đỏ là người đứng gần máy ảnh: chín vùng chỉ phủ được 81\% hộp, còn cửa sổ 12 chứa trọn hộp.}
+\label{fig:windows}
+\end{figure*}
+
+\subsection{Kiểm tra độ phủ hình học}
+Với mỗi hộp người $b$ và tập cửa sổ $W$, nhóm tính tỷ lệ diện tích hộp nằm trong cửa sổ bao phủ tốt nhất:
+\begin{equation}
+ c(b,W)=\max_{w\in W}\frac{|b\cap w|}{|b|}.
+\end{equation}
+Mẫu số là diện tích của hộp người. Phép đo trả lời câu hỏi một vùng cắt có giữ được cơ thể hay không. Nếu dùng tỷ lệ giao trên hợp, một vùng rộng bao trọn người vẫn có thể nhận điểm thấp. Nhóm loại toàn ảnh khỏi $W$ vì toàn ảnh bao trùm mọi hộp hợp lệ theo định nghĩa.
+
+Hình~\ref{fig:windows} dùng các tọa độ từ lưới theo độ sâu và từ điển vị trí. Nhóm tính $c$ trên 12\,793 hộp trong danh sách người, kể cả hộp chưa xác định được danh tính. Mỗi hộp được tính một lần. Người xuất hiện lâu sẽ đóng góp nhiều hộp hơn người xuất hiện ngắn.
+
+\begin{table}[!t]
+\caption{Tỷ lệ hộp người đạt từng ngưỡng diện tích (\%)}\label{tab:cover}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Cửa sổ & $c\geq0.90$ & $c\geq0.95$ & $c=1$\\\midrule
+9 theo độ sâu & 71.68 & 60.82 & 48.90\\
+12 theo vị trí & 98.44 & 96.76 & 89.96\\
+15 gồm bề mặt & 98.53 & 96.82 & 90.24\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Với 15 cửa sổ, 12\,605 hộp đạt ngưỡng 90\% diện tích, trong đó 11\,544 hộp nằm trọn trong một cửa sổ. Kết quả 98.53\% ở Bảng~\ref{tab:cover} vì thế gắn với một ngưỡng cụ thể. Phần lớn cải thiện đến từ 12 vị trí. Thêm ba cửa sổ bề mặt giúp bao trọn thêm 36 hộp người. Để đánh giá đúng mục tiêu của ba cửa sổ này cần đo riêng trên vật nhỏ và dụng cụ đặt trên mặt bàn.
+
+Hai cách bố trí có tính bổ sung. Có 5679 hộp nằm trọn trong bố trí 15 cửa sổ nhưng bị cắt ở bố trí chín vùng. Chiều ngược lại có 391 hộp. Gộp cả hai sẽ giữ trọn thêm 391 hộp với chi phí thêm chín vector vùng mỗi ảnh. Vẫn còn 858 hộp không được bao trọn ở cả hai cách. Chỉ số này mô tả hình học của các hộp đã phát hiện. Nó không cho biết số người mà bộ phát hiện bỏ sót hay mức tăng thứ hạng khi thêm vùng.
+
+\subsection{Định danh người và biểu diễn tương tác}
+Dữ liệu gốc không có danh tính và không có nhãn trang phục cho từng người. Nhóm xem các ảnh cắt người, nhận ra những người lặp lại trong ngày và gán nhãn tay cho 774 ảnh cắt. Bộ phân loại học từ các nhãn này rồi gán cho những ảnh cắt còn lại. Kết quả là 12 nhân vật.
+
+Một người có thể thay hoặc khoác thêm áo giữa ngày, nên nhóm tách lớp ngoại hình khỏi danh tính. Ban đầu nhóm dùng 15 lớp. Sau đợt duyệt lại, nhóm tăng lên 18 lớp, mỗi lớp nối với một nhân vật. Nhờ vậy, hệ thống vẫn nhận ra cùng một người ở các lần xuất hiện cách xa nhau. Đặc trưng đầu vào gồm toàn thân, áo và quần.
+
+Nhóm lần lượt giữ lại từng giờ để kiểm tra. Trong 816 ảnh cắt có nhãn, 811 ảnh có kết quả gán để đối chiếu. Hệ thống nhận đúng 789/811 danh tính (97.29\%), gồm 555/566 ở cảnh thường và 234/245 (95.51\%) ở cảnh có ít nhất bảy người. Trang phục cùng màu và che khuất gây khó khăn cho việc phân biệt từng người.
+
+Để giảm ảnh hưởng của nền phía sau người, hệ thống dùng ba vùng cơ thể. Vùng toàn thân giữ dáng và phụ kiện, vùng áo giúp đối chiếu màu hoặc họa tiết, vùng quần bổ sung dấu hiệu khi hai người mặc áo giống nhau. Theo số liệu thực nghiệm của nhóm, phép chiếu PCA về 256 chiều giữ 85.64\% phương sai trước khi phân cụm trang phục. Phần phương sai được giữ lại không đồng nghĩa với tỷ lệ định danh đúng. Vì vậy, nhóm đánh giá tiếp bằng các ảnh cắt có nhãn.
+
+Một lần xuất hiện của người được lưu cùng hộp bao, lớp trang phục, mã người và nguồn gán. Trong 12\,793 hộp, có 11\,910 lượt nhận dạng trực tiếp, 64 lượt được nối theo chuỗi, 77 lượt suy luận gián tiếp và 742 lượt chưa xác định danh tính. Nếu loại toàn bộ hộp chưa xác định trước khi đếm, hệ thống sẽ mất bằng chứng về sự hiện diện của người ở 742 lượt. Trong truy vấn tìm một nhân vật cụ thể, những hộp này lại không đủ căn cứ để gán tên.
+
+Từ chuỗi xuất hiện có 2549 sự kiện gồm 569 lượt vào, 569 lượt rời và 1411 lần đổi vị trí. Người đi từ bồn rửa sang bàn đảo có thể tạo một lần đổi vị trí trong cùng một đoạn hiện diện. Đếm các đoạn như những người độc lập sẽ làm sai câu hỏi về số người trong ngày. Ngược lại, gộp tất cả theo mã người sẽ làm mất số lần quay lại khi thống kê tần suất.
+
+\subsection{Kiểm tra sự nhất quán giữa các nguồn}
+Trong cả 5000 bản ghi STRUCT, trường nguồn của số người đều chỉ tới bộ phát hiện Florence-2~\cite{florence}. Tổng số người theo STRUCT là 13\,240 lượt, cao hơn số hộp trong danh sách định danh 447 lượt. Độ chênh tổng che khuất các sai khác theo cả hai chiều. Đặt $\delta$ bằng số hộp trừ số người theo STRUCT trong cùng một khung. Bảng~\ref{tab:counter} cho thấy phần lớn chênh lệch ở mức một người.
+
+\begin{table}[!t]
+\caption{Chênh lệch số người trên 5000 mã ảnh}\label{tab:counter}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Chênh lệch $\delta$ & Số ảnh & Tỷ lệ (\%)\\\midrule
+$-2$ & 66 & 1.32\\
+$-1$ & 384 & 7.68\\
+$0$ & 4482 & 89.64\\
+$+1$ & 67 & 1.34\\
+$+2$ & 1 & 0.02\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Với 518 khung có số đếm khác nhau, cần kiểm tra người khuất, người sát biên và hộp trùng trước khi chọn nguồn cho câu hỏi đếm. Hai nguồn có thể cùng phụ thuộc một bộ phát hiện, nên tỷ lệ 89.64\% biểu thị mức đồng thuận giữa hai tệp. Trong một đợt kiểm tra trên 27 khung, 22 khung có số người khớp hoàn toàn và 26 khung lệch tối đa một người. Nhãn đối chiếu của đợt này do công cụ AI đếm, nên chỉ có giá trị tham khảo. Một sai lệch đúng một người vẫn làm sai câu QA yêu cầu số chính xác.
+
+Một trường hợp khác xảy ra ở đồ thị tương tác. Trong 1117 khung sinh hoạt mà cả STRUCT và danh sách hộp cùng ghi nhận không có người, có 233 khung vẫn chứa phần tử trong danh sách người của đồ thị. Trong đó, 230 khung không có hộp bao nào đi kèm các phần tử này. Ba khung còn lại có hộp cần đối chiếu trực tiếp với ảnh. Vì thế, lấy độ dài danh sách nút làm số người có thể biến một nút thiếu thông tin thành một người trong câu trả lời.
+
+\subsection{Liên kết chủ thể với đồ vật}
+
+Hai mô tả “người áo xanh cầm bát” và “người áo xanh đứng cạnh người cầm bát” có nhiều từ chung nhưng khác chủ thể của hành động. Nhóm biểu diễn mỗi quan hệ bằng một bộ ba gồm chủ thể, vị từ và đối tượng. Hộp bao người và các điểm khớp cơ thể giúp xác định chủ thể. Cạnh người--vật mô tả tương tác, còn cạnh người--người biểu diễn quan hệ giữa các cá nhân trong khung.
+
+Nhóm dùng YOLO11x-Pose~\cite{yolo} để lấy điểm khớp cơ thể và Qwen3.5-9B~\cite{qwen} để dự đoán tương tác, từ đó tạo cạnh người--vật và người--người. Mỗi nút người còn mang nhãn hành động và danh sách vật đang cầm. Nhóm chỉ giữ một nhãn khi mô tả của khung có bằng chứng tương ứng. Sau bước này, số nhãn “cầm” giảm từ 7056 xuống 886, tức 87.4\%, còn số nhãn “rửa” giảm từ 576 xuống 102. Một tay ở gần bát có thể đang đặt bát xuống hoặc với sang vật khác. Mức giảm 87.4\% là tỷ lệ nhãn bị loại, chưa phải tỷ lệ nhãn sai.
+
+\begin{table}[!t]
+\caption{Số nhãn theo vị từ trước và sau đối chiếu}\label{tab:edges}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Vị từ & Ban đầu & Giữ lại & Tỷ lệ giữ (\%)\\\midrule
+Cầm & 7056 & 886 & 12.6\\
+Nấu & 4683 & 1246 & 26.6\\
+Chuẩn bị & 2866 & 346 & 12.1\\
+Rửa & 576 & 102 & 17.7\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Đơn vị đếm phụ thuộc vào cách lưu đồ thị. Chẳng hạn, 886 là số phần tử của thuộc tính \texttt{holds} trên các nút người sau đối chiếu. Nếu đếm các cạnh mang đúng vị từ \texttt{holding} trong danh sách cạnh, kết quả là 788. Một thuộc tính của nút và một cạnh có thể mô tả cùng một vật. Cộng hai trường sẽ đếm lặp một phần bằng chứng.
+
+Bảng~\ref{tab:edges} cho thấy mức giảm khác nhau theo vị từ. Sau đối chiếu, số nhãn “nấu” vượt số nhãn “cầm”, đảo thứ tự ban đầu. Một truy vấn về người nấu ăn vì thế có nhiều nhãn để đối chiếu hơn truy vấn về vật trên tay. Tuy nhiên, nhiều nhãn có thể cùng thuộc một khung. Số nhãn giữ lại chưa cho biết có bao nhiêu ảnh tìm được hay có bao nhiêu nhãn đúng.
+
+Việc dùng mô tả để lọc nhãn tạo ra một phụ thuộc giữa hai nguồn. Nếu mô tả bỏ sót chiếc bát trong tay người đứng phía sau, bước lọc có thể loại luôn tương tác đúng. Khi cả hai kênh cùng thiếu chi tiết, tăng trọng số cho quan hệ khó khắc phục sai sót. Nhóm kiểm tra ngẫu nhiên 15 nhãn được giữ và 15 nhãn bị loại. Khoảng 80\% nhãn được giữ là đúng, nhưng khoảng một nửa nhãn bị loại cũng đúng, vì mô tả ngắn ít nhắc hành động. Mẫu này nhỏ nên các tỷ lệ chỉ có tính tham khảo. Muốn ước lượng chắc hơn cần lấy mẫu theo khung để tránh đếm nhiều lần một cảnh đông người.
+
+\section{Tìm kiếm và xếp hạng đa phương thức}
+\subsection{Mô tả ảnh và chỉ mục tiếng Việt}
+Từ điển bếp phiên bản 0.11 tổ chức 18 vùng, 77 vật, 23 hành động và 67 cặp thuật ngữ Việt--Anh. Khi gặp cách gọi khác nhau của cùng một vị trí, hệ thống quy về một nhãn dùng chung. Với tên riêng đã biết, bộ đọc gợi ý tìm mã nhân vật và các dấu hiệu ngoại hình có thể nhìn thấy. Câu gốc vẫn được giữ để tìm các chi tiết nằm ngoài từ điển.
+
+Nhóm đối chiếu số người trong mô tả gốc với số đếm của STRUCT (Mục~\ref{sec:struct}). Hai nguồn cho số đếm khác nhau ở 1503 trong 2431 trường hợp. Để xác định nguồn nào đúng cần xem lại những người bị che và người xuất hiện ở mép khung.
+
+Nhóm sử dụng mô tả ngắn tập trung vào trang phục, vật thể và hành động. Trong giai đoạn chuẩn bị dữ liệu, nhóm thử Qwen3-VL-4B-Instruct để sinh mô tả từ ảnh. Nhóm dùng Codex để viết lại và sửa lỗi mô tả theo lô, dựa trên mô tả gốc, STRUCT, danh sách người và đồ thị tương tác. Bản tiếng Việt dùng để lập chỉ mục được lưu theo mã ảnh. Dữ liệu hiện có không cho phép xác nhận mô hình sinh văn bản cho từng dòng. Số mô tả vượt giới hạn 512 token của SPLADE giảm từ 813 xuống 0. BM25 giữ tín hiệu khớp từ khóa, SPLADE-v3 mở rộng biểu diễn từ vựng theo hướng thưa và BGE-M3 cung cấp vector đặc cho các cách diễn đạt gần nghĩa. Chỉ mục SPLADE-v3 được dựng từ bản tiếng Anh của mô tả, do mô hình EnViT5~\cite{envit5} dịch. SPLADE không tham gia cấu hình hợp nhất khi thi.
+
+\subsection{Từ gợi ý tiếng Việt đến điều kiện tìm kiếm}
+Từ điển phân biệt 18 vùng ngữ nghĩa với 12 vị trí đặt người. Vùng ngữ nghĩa mô tả nơi đặt vật hoặc một bộ phận của căn bếp. Vị trí người thường được suy ra từ vùng đứng. Một người đứng cạnh quầy có thể cầm vật phía trên bàn đảo, nên không thể yêu cầu tâm hộp người và tâm hộp vật cùng thuộc một vùng.
+
+Trong phiên bản 0.11 có 19 mục đa nghĩa và 11 cụm được ưu tiên nhận dạng nguyên vẹn. Chẳng hạn, \textit{counter} có thể chỉ bàn đảo, quầy sau hoặc quầy trái. Trong khi đó, \textit{cutting board} là tên của một vật. Nếu tách từ trước khi nhận dạng cụm, bộ đọc có thể coi \textit{cutting} là bằng chứng của hành động cắt. Nhóm ưu tiên nhận dạng cụm, sau đó mới đối chiếu các từ còn lại với từ điển vật và hành động.
+
+Khi phân tích số lượng, hệ thống tách tổng số người trong khung khỏi số người thỏa mãn một thuộc tính. Nếu hai ràng buộc được áp dụng cho cùng một trường đếm, những khung phù hợp sẽ bị loại ngay trước bước xếp hạng.
+
+Khi tìm bằng tiếng Việt, hệ thống giữ câu gốc cho việc tách điều kiện và sử dụng bản dịch cho các thành phần cần tiếng Anh. Bản dịch lấy từ dịch vụ Google Translate, kết hợp với các cặp thuật ngữ trong từ điển bếp. Câu dài vượt giới hạn 64 token của bộ mã hóa hình được chia thành các cửa sổ 48 token chồng lấn 16 token, tức bước dịch 32 token. Phần chồng lấn giảm nguy cơ tách rời màu áo và danh từ đứng cạnh nhau. Nó không giải quyết được việc một đại từ ở cuối câu trỏ về một người ở đầu câu. Khi đó, tách thành các ô và nhắc lại chủ thể giúp giữ điều kiện gắn với đúng người.
+
+\subsection{Tổ chức và cập nhật chỉ mục}
+Hệ thống lưu riêng ba nhóm tài nguyên. Nhóm thứ nhất là ảnh và bảng mã gốc. Nhóm thứ hai gồm các biểu diễn có thể tính trước như vector hình, vector người, danh sách từ và đồ thị. Nhóm còn lại phục vụ truy vấn, gồm từ điển, ánh xạ mã, các tham số kết hợp và dịch vụ tìm kiếm. Việc tách này cho phép thay cách chấm điểm mà không phải mã hóa lại toàn bộ ảnh.
+
+Bộ chỉ mục BM25 ghi nhận 5199 thuật ngữ sau khi tách từ đơn và cặp từ. Với SPLADE, nhóm theo dõi cả độ dài lớn nhất vì một số ít mô tả dài vẫn có thể làm mất thông tin ở cuối câu dù độ dài trung bình thấp. Theo kết quả dựng chỉ mục, độ dài cực đại giảm từ 712 xuống 249 token. Với BGE-M3, độ tương đồng cosine trung bình giữa vector sau lượng tử hóa 8 bit và vector tham chiếu đạt 0.999855 trong phép kiểm tra của nhóm. Các ứng viên có điểm gần nhau vẫn có thể đổi thứ tự sau lượng tử hóa.
+
+Khi cập nhật một câu mô tả, các biểu diễn chữ phụ thuộc vào câu đó phải được dựng lại. Nếu đồ thị đã dùng mô tả để lọc quan hệ, bước đối chiếu cạnh cũng cần thực hiện lại. Ngược lại, khi thay bộ mã hóa hình từ 1152 lên 1536 chiều, vector người và ảnh so sánh trực tiếp phải dùng cùng không gian. Hai vector có số chiều khác nhau không thể so sánh bằng tích vô hướng. Ngay cả khi có cùng số chiều, hệ thống vẫn cần đối chiếu phiên bản bộ mã hóa và đầu chiếu.
+
+\subsection{Hợp nhất kết quả và xếp hạng lại}
+Giao diện cung cấp tối đa năm ô truy vấn độc lập. Khi nhận thêm gợi ý, người dùng có thể bổ sung một ô hoặc sửa một điều kiện cũ. Vì vậy, mốc gợi ý thứ sáu không đồng nghĩa với sáu ô đầu vào. Hệ thống giữ câu tiếng Việt cho nhánh chữ và chuyển các cụm mô tả sang dạng phù hợp với bộ mã hóa ảnh.
+
+Các điểm toàn cảnh, vùng và người có thang đo khác nhau. Nhóm chuẩn hóa từng thành phần theo $z(s)=(s-\mu)/\max(\sigma,10^{-6})$. Hai tham số là trung bình và độ lệch chuẩn tính trên các ứng viên có điểm hữu hạn của từng thành phần. Với $p$, $r$, $g$ lần lượt chỉ người, vùng và toàn cảnh, cấu hình tham chiếu cho điểm
+\begin{equation}
+ V=1.2z(s_{\rm p})+0.8z(s_{\rm r})+0.3z(s_{\rm g}).
+\end{equation}
+Một người ở xa thường chỉ chiếm phần nhỏ khung hình. Trọng số cao hơn cho vùng người giúp một đặc điểm như áo kẻ có ảnh hưởng ngay cả khi phần nền gần như giống nhau. Cách đặt trọng số này có thể bất lợi với ảnh không có người hoặc câu hỏi về một vật đứng riêng.
+
+Để hợp nhất các kênh khác thang điểm, nhóm dùng biến thể có trọng số của phương pháp \textit{Reciprocal Rank Fusion} (RRF)~\cite{rrf}. Gọi $L_c$ là danh sách của kênh $c$, $r_c(d)$ là hạng của ảnh $d$ tính từ 1 và $w_c$ là trọng số kênh. Điểm hợp nhất theo hạng được xác định bởi
+\begin{equation}
+ R(d)=\sum_{c:\,d\in L_c}\frac{w_c}{60+r_c(d)}.
+\end{equation}
+Khi thi, nhóm dùng ba kênh chữ là STRUCT, BGE-M3 và BM25, với trọng số khởi đầu lần lượt là 0.65, 0.50 và 0.30. Người dùng có thể chỉnh các trọng số này theo từng câu. Nhóm không dùng SPLADE khi thi và đặt trọng số bằng 0 trong mọi lần chạy toàn hệ thống được báo cáo. Nhật ký không lưu trọng số kênh của từng lượt, nên báo cáo không tách được đóng góp riêng của mỗi kênh chữ.
+
+Sau khi hợp nhất các kênh chữ, hàm hợp nhất từng ô sử dụng hai danh sách hạng. Gọi $r_{i,V}$ và $r_{i,T}$ là hạng hình và hạng chữ của ảnh trong ô $i$. Với hai họ cùng được bật và trọng số tham chiếu, điểm của một ô là
+\begin{equation}
+ s_i(d)=\frac{1}{60+r_{i,V}(d)}+
+ \frac{0.25}{60+r_{i,T}(d)}.
+\end{equation}
+Nếu một họ không trả về ảnh đang xét, thành phần tương ứng bằng 0. Hằng số 60 làm giảm sự khác biệt giữa các vị trí rất gần đầu danh sách. Như vậy, trọng số 0.25 áp dụng sau khi đã lập danh sách chữ, khác với trọng số của từng kênh dùng để tạo ra danh sách này.
+
+Với nhiều ô, gọi $a_i$ là trọng số ô sau khi chia cho tổng trọng số. Sum cộng trực tiếp các điểm $s_i$. Geo chuẩn hóa từng ô theo khoảng điểm của nó rồi cộng logarit:
+\begin{align}
+ S_{\rm Sum}(d)&=\sum_i a_i s_i(d),\\
+ u_i(d)&=\max\left(10^{-3},
+ \frac{s_i(d)-\min s_i}{\max(10^{-6},\max s_i-\min s_i)}\right),\\
+ S_{\rm Geo}(d)&=\sum_i a_i\log u_i(d).
+\end{align}
+Lấy hàm mũ của điểm Geo cho trung bình nhân có trọng số và giữ nguyên thứ tự. Nếu hai ô có trọng số bằng nhau và điểm đã chuẩn hóa là 0.9 và 0.1, trung bình nhân chỉ còn 0.3. Một ứng viên có hai điểm 0.4 sẽ vượt lên. Với một ô, hệ thống trả trực tiếp điểm của ô đó.
+
+\subsection{Đối chiếu bằng chứng trên nhóm đầu}
+Trong thí nghiệm phát lại, bộ xếp hạng lại xét 50 ứng viên đầu. Gọi $\widehat S_1$ và $\widehat S_2$ lần lượt là điểm ban đầu và điểm đối chiếu chi tiết sau khi chuẩn hóa min--max trong tập ứng viên. Điểm dùng để sắp xếp lại là
+\begin{equation}
+ S(d)=(1-\alpha)\widehat S_1(d)+\alpha\widehat S_2(d),\qquad \alpha=0.35.
+\end{equation}
+Điểm chi tiết sử dụng mô tả, định danh người và quan hệ tương tác. Các ảnh từ hạng 51 trở đi giữ nguyên thứ tự. Do đó, nếu ảnh đúng nằm ngoài 50 vị trí đầu, thay đổi $\alpha$ ở bước này không thể đưa ảnh đó lên đầu danh sách.
+
+Bộ xếp hạng lại sử dụng năm thành phần. Ngoài mức khớp người, quan hệ và từ vựng có cấu trúc, nhóm tính độ nhất quán giữa các ô và giữ một thành phần tương đồng liên tục. Với $m>1$ ô và $u_i'=1/(10+r_i)$, điểm nhất quán là
+\begin{equation}
+ C=\frac{1}{m}\sum_{i=1}^{m}u_i'+0.6\min_i u_i'.
+\end{equation}
+Hai ảnh có cùng trung bình sẽ được phân biệt nhờ ô khớp yếu nhất. Với một ô, thành phần này bằng 0. Điểm tương đồng liên tục bằng điểm hình cộng một nửa điểm BGE-M3. Mỗi thành phần được chuẩn hóa riêng trong tập đang xét.
+
+\begin{table}[!t]
+\caption{Trọng số đối chiếu theo tín hiệu quan hệ}\label{tab:weights}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Thành phần & Cụ thể & Cơ bản & Vắng\\\midrule
+Nhất quán giữa các ô & 0.25 & 0.28 & 0.30\\
+Khớp người & 0.25 & 0.30 & 0.35\\
+Tương tác & 0.25 & 0.10 & 0.00\\
+Từ vựng và thuộc tính & 0.15 & 0.18 & 0.20\\
+Tương đồng liên tục & 0.10 & 0.14 & 0.15\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Cột đầu của Bảng~\ref{tab:weights} áp dụng khi đồ thị cho tín hiệu khác 0 và truy vấn có chi tiết như vật trên tay, hướng nhìn, quan hệ giữa hai người hoặc tư thế đặc thù. Nếu đồ thị có tín hiệu nhưng thiếu chi tiết trên, hệ thống dùng cột giữa. Nếu không có tín hiệu hữu ích, trọng số tương tác bằng 0. Cách xử lý này tránh phạt đồng loạt các ảnh khi dữ liệu quan hệ bị thiếu.
+
+Trong 332 lượt phát lại, tất cả dùng C-RADIOv4-H với đầu chiếu SigLIP2-g, 1536 chiều và đặc trưng vùng không gian. Bộ xếp hạng lại được bật ở 166 lượt với 50 ứng viên và $\alpha=0.35$. Nhật ký ghi chế độ đối chiếu chi tiết với đồ thị. Việc mã nguồn có hỗ trợ thêm bộ chấm cặp văn bản không đủ để quy kết quả này cho mô hình chấm cặp.
+
+\subsection{Liên kết thời gian và lựa chọn khung hình}
+Khi câu hỏi gồm hai sự kiện liên tiếp, hệ thống tìm các cặp ứng viên thỏa thứ tự, khoảng thời gian và điều kiện cùng người nếu có. Người dùng chọn sự kiện đầu hoặc cuối làm mốc. Với một sự kiện kéo dài, nhóm ưu tiên tìm hành động dễ phân biệt, sau đó kiểm tra những khung trước và sau mốc để xác định lúc vật đổi tay, cửa tủ đóng hoặc người khác vừa bước vào.
+
+Thao tác duyệt lân cận khác với thuật toán ghép chuỗi. Ghép chuỗi tìm các mốc phù hợp với nhiều điều kiện thời gian. Duyệt lân cận giúp người dùng kiểm tra diễn biến quanh một mốc đã chọn. Khi đếm người cho QA, người dùng còn phải kiểm tra các vùng ngoài tiêu điểm, nhất là người chỉ lộ một phần sau vật cản.
+
+\subsection{Tìm chuỗi có thứ tự}
+Nhóm liên kết sự kiện theo thứ tự thời gian. Mỗi mốc được truy hồi độc lập rồi ghép với các khung kế tiếp trong giới hạn thời gian. Nhờ vậy, một hành động kết thúc trước khi hành động khác bắt đầu vẫn có thể được tìm bằng hai ô riêng.
+
+Gọi $V_j$ là tập ảnh của sự kiện thứ $j$, $s_j(v)$ là điểm đã chuẩn hóa của ảnh $v$ và $t_v$ là thời điểm chụp tính bằng giây từ đầu ngày. Với các giới hạn $g_{\min}$ và $g_{\max}$, tập ảnh có thể đứng trước $v$ là
+\begin{equation}
+P_j(v)=\{u\in V_{j-1}:g_{\min}\le t_v-t_u\le g_{\max}\}.
+\end{equation}
+Giá trị tốt nhất của một chuỗi kết thúc tại $v$ được tính từ $D_1(v)=s_1(v)$ theo công thức truy hồi
+\begin{equation}
+D_j(v)=s_j(v)+\max_{u\in P_j(v)}
+\{D_{j-1}(u)+b_{uv}+c_{uv}\}.
+\end{equation}
+Hệ thống bỏ qua các nút chưa có đường đi đến. Với mỗi nút còn lại, hệ thống lưu đường đi tốt nhất để truy hồi các ảnh tạo thành chuỗi. Thành phần $b_{uv}=0.08(1-(t_v-t_u)/g_{\max})$ ưu tiên hai sự kiện ở gần nhau trong khoảng cho phép. Thành phần $c_{uv}$ xét định danh. Nếu hai ảnh có chung một người, $c_{uv}$ bằng 0.25, hoặc 0.40 khi gợi ý yêu cầu cùng người, và cộng thêm 0.08 nếu người đó có sự kiện đến, rời hoặc đổi vị trí giữa hai mốc. Nếu gợi ý yêu cầu cùng người nhưng hai ảnh không có người chung, $c_{uv}=-0.15$. Các trường hợp còn lại có $c_{uv}=0$.
+
+Trong mô-đun liên kết thời gian, mỗi ô giữ 240 ứng viên khi độ sâu danh sách là 120. Khoảng cách cho phép từ 1 đến 120 giây. Hệ thống sắp ảnh theo thời điểm và xác định hai biên của khoảng tiền nhiệm bằng tìm kiếm nhị phân. Cách này giới hạn số cặp phải so sánh trong các đoạn thưa. Nếu toàn bộ ứng viên nằm trong một cửa sổ ngắn thì số cặp vẫn có thể tăng theo tích kích thước hai tập.
+
+Theo mặc định, ảnh đại diện là mốc đầu của chuỗi. Người dùng có thể chuyển sang mốc sau để xem trạng thái cuối của sự kiện.
+
+\section{Từ gợi ý đến lượt nộp}
+\subsection{Chọn mốc theo hành động}
+Trong bài toán tìm ảnh từ nhiều gợi ý, người dùng có hai quyết định khác nhau. Quyết định đầu tiên là tìm đúng lần diễn ra sự kiện trong ngày. Quyết định thứ hai là nhận ra trạng thái cần nộp trong lần diễn ra đó. Nếu gộp cả hai vào một câu dài, các đặc điểm kéo dài như màu áo và vị trí có thể lấn át một động tác ngắn như trao vật.
+
+Nhóm ưu tiên các hành động có đối tượng rõ làm mốc. Từ ảnh có điểm cao, người dùng xem các khung liền kề để xác định thời điểm bắt đầu và kết thúc hành động.
+
+Các gợi ý sau được chia thành điều kiện xác nhận và dấu hiệu ưu tiên. Số người trong một khung đích có thể là điều kiện xác nhận, còn ánh sáng chỉ giúp định hướng thời điểm. Nếu hai gợi ý mô tả hai thời điểm khác nhau, người dùng kiểm tra chúng trên hai khung liên tiếp trong diễn biến thay vì bắt một ảnh thỏa đồng thời cả hai.
+
+\subsection{Giải thích thứ hạng trong giao diện}
+Giao diện tách các kênh hình, chữ và kết hợp. Điểm theo từng kênh giúp người dùng nhận biết một khung lên hạng nhờ tín hiệu nào và điều chỉnh trọng số trước lượt tìm tiếp theo.
+
+Trong 166 lượt của một nhánh phát lại, có 36 lượt dùng một ô, 27 lượt dùng hai ô, 20 lượt dùng ba ô, 39 lượt dùng bốn ô và 44 lượt dùng năm ô. Tổng cộng 526 ô gồm 384 ô có trọng số 1, 81 ô có trọng số 1.25 và 61 ô có trọng số 1.5. Phân bố này cho thấy năm ô là giới hạn giao diện. Số ô thực tế thay đổi theo lượng thông tin của câu.
+
+\subsection{Xác nhận kết quả và lưu vết}
+Người dùng nhấn phím X để mở 15 khung lân cận, so sánh diễn biến theo thời gian rồi xác nhận trên DRES.
+
+Mỗi lượt tìm được ghi riêng với thời điểm, cấu hình và thứ hạng. Nhóm ghép thời điểm tìm với thời điểm DRES ghi nhận kết quả để phân tích độ trễ và số lần nộp.
+
+Trong nhật ký phát lại, chế độ liên kết chuỗi bị tắt ở cả 332 lượt. Phần đánh giá lân cận dưới đây được tính lại từ mã ảnh và thời gian. Các kết quả này không đánh giá trực tiếp điểm quy hoạch động và cũng không cho biết phím X đã được sử dụng bao nhiêu lần trong kỳ thi.
+
+\section{Thiết kế thực nghiệm}
+\subsection{Nguồn dữ liệu và đơn vị phân tích}
+Nhóm sử dụng kết quả chính thức của 22 lượt đánh giá với 31 lần nộp và phép phát lại 16 trường hợp KIS. Mỗi trường hợp đóng góp một quan sát vào trung bình để các lượt tìm lặp lại không làm thay đổi trọng số.
+
+Nhóm phát lại 166 đầu vào tiếng Việt ở hai trạng thái tắt và bật xếp hạng lại, tạo thành 332 lượt tìm kiếm. Trong đó, 96 đầu vào mô tả sáu mốc gợi ý của 16 câu KIS. Ở mỗi mốc, nhóm xét mười kết quả đầu và đo khoảng cách thời gian ngắn nhất từ các kết quả này đến một ảnh đích hợp lệ.
+
+Các cấu hình dùng cùng đầu vào, số ô và cách gộp. Mỗi cặp kết quả có cùng giới hạn danh sách để đo riêng tác động của việc xếp hạng lại.
+
+\subsection{Đánh giá theo thứ hạng}
+Gọi $G_q$ là tập ảnh liên quan đến truy vấn $q$. Khi có nhiều khung cùng thể hiện một sự kiện, nhóm dùng hạng tốt nhất trong tập này.
+
+Với một danh sách $L_q$ và ngưỡng $k$, nhóm ghi nhận
+\begin{equation}
+I_q(k)=\mathbf{1}\{G_q\cap L_q[1:k]\ne\emptyset\}.
+\end{equation}
+Tỷ lệ câu có ảnh đích trong $k$ vị trí đầu là trung bình của $I_q(k)$. Chẳng hạn, nếu hai ảnh đầu đều thuộc $G_q$, câu đó vẫn đóng góp một lần. Với QA, một câu trả lời có thể được suy ra từ nhiều ảnh. Nhóm dùng kết quả chấm của DRES cho QA và giới hạn phân tích hạng ảnh ở KIS.
+
+Phép ghép giữ cố định câu, nội dung từng ô, kênh, cách hợp nhất và độ sâu danh sách. Mỗi nhánh có 96 lượt theo gợi ý, 16 lượt Sum năm ô, 16 lượt Geo ở mốc nộp, 16 lượt Geo năm ô và 10 lượt chẩn đoán ở độ sâu 500. Mười hai lượt còn lại không thuộc tập ghép KIS dùng để tính hạng. Trọng số SPLADE bằng 0 ở cả hai nhánh. Do mốc nộp và H6 đã nằm trong chuỗi sáu mốc, việc trích chúng để so sánh không tạo thêm quan sát độc lập.
+
+\subsection{Chỉ số và phương pháp so sánh}
+Gọi $G_q$ là tập ảnh liên quan của câu $q$ và $r_q$ là hạng nhỏ nhất của một phần tử thuộc $G_q$ trong danh sách trả về. Nếu danh sách không chứa ảnh đích, quy ước $r_q=\infty$ và $1/r_q=0$. Với $N=16$ và tối đa 120 ứng viên mỗi câu, nhóm tính
+\begin{equation}
+ \mathrm{MRR}@120=\frac{1}{N}\sum_{q=1}^{N}\frac{1}{r_q},\qquad
+ H@k=\frac{1}{N}\sum_{q=1}^{N}\mathbf{1}\{r_q\leq k\}.
+\end{equation}
+Chỉ số $H@k$ đo tỷ lệ câu có ít nhất một ảnh đích trong $k$ vị trí đầu. Để đánh giá khả năng tiếp cận ảnh đích qua lân cận, gọi $T_q$ là mười ảnh đầu và $t(d)$ là thời điểm ghi hình tính bằng giây. Khoảng cách thời gian nhỏ nhất là
+\begin{equation}
+ D_q=\min_{d\in T_q,\,g\in G_q}|t(d)-t(g)|.
+\end{equation}
+Ở bán kính $\tau$, nhóm đếm số câu thỏa $D_q\leq\tau$. Khi xét khớp trực tiếp, nhóm kiểm tra mã ảnh thuộc $G_q$. Mốc nộp được xác định bằng số gợi ý đã công bố khi nộp đúng, riêng hai câu chưa giải dùng mốc thứ sáu. Cách dựng này không khôi phục đầy đủ màn hình và lựa chọn của người thi.
+
+Với mỗi cấu hình, nhóm tính hiệu nghịch đảo hạng giữa hai nhánh trên từng câu. Khoảng tin cậy 95\% được ước lượng bằng 10\,000 lần lấy mẫu lại có hoàn lại, mỗi lần chọn 16 cặp theo mã câu, với hạt giống 314. Cách ghép cặp giữ nguyên mối liên hệ giữa hai thứ hạng trên cùng đầu vào. Các bước gợi ý của cùng một câu không được xem là những câu độc lập.
+
+\section{Kết quả}
+\subsection{Kết quả chính thức}
+Nhóm đạt 2000 điểm DRES, gồm 1000 điểm KIS và 1000 điểm QA. Theo bảng điểm của giảng viên, trung bình trên 22 câu là 784.36/1000, tính cả hai câu có điểm 0. DRES quy điểm của từng nhóm câu về thang 1000 theo đội dẫn đầu. Vì vậy, 2000 điểm cho biết nhóm dẫn đầu ở cả KIS và QA, không có nghĩa là nhóm giải đúng mọi câu.
+
+Bài giảng của môn học giới thiệu công thức điểm KIS trong VBS là \mbox{$s=\max(0,\,100-50\,t/T-10\,w)$}. Điểm của 20 câu giải được, gồm cả QA, khớp với công thức này khi đổi sang thang 1000, tức \mbox{$1000-500\,t/T-100\,w$}. Trong đó, $t$ là thời gian tới lượt nộp đúng, $T$ là giới hạn 300 giây với KIS hoặc 480 giây với QA, và $w$ là số lần nộp sai trước đó. Câu chưa giải nhận 0 điểm. So với mức tối đa 16\,000 điểm của 16 câu KIS, nhóm mất 2000 điểm ở hai câu chưa giải, khoảng 2066 điểm do thời gian và 300 điểm do ba lần nộp sai ở các câu đã giải.
+
+\begin{table}[!t]
+\caption{Kết quả trên 22 câu thi}\label{tab:exam}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Loại & Đúng/tổng & Đúng lần đầu & Lượt nộp & TB (s)\\\midrule
+KIS & 14/16 & 11 & 24 & 88.53\\
+QA & 6/6 & 5 & 7 & 44.54\\\midrule
+Tổng & 20/22 & 16 & 31 & 75.33\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Thời gian trung bình trong Bảng~\ref{tab:exam} chỉ tính trên các câu có lượt nộp đúng. Trong 20 câu giải được, 16 câu đúng ở lần nộp đầu (80\%). Nếu tính trên cả 22 lượt, tỷ lệ tương ứng là 16/22 (72.73\%). Xét theo từng lượt nộp, có 20 lượt đúng trong 31 lượt (64.52\%). Trung vị thời gian giải trên 20 câu là 68.06 giây. Thời gian trung bình của KIS gần gấp đôi QA (Bảng~\ref{tab:exam}), nhưng số câu QA ít và hai nhiệm vụ có giới hạn thời gian khác nhau.
+
+\begin{table}[!t]
+\caption{Thời điểm nộp sai và sửa đúng tính từ lúc mở câu}\label{tab:retry}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Câu & Sai (s) & Đúng (s) & Khoảng sửa (s)\\\midrule
+KIS06 & 29.585 & 43.111 & 13.526\\
+KIS12 & 73.695 & 98.908 & 25.213\\
+KIS13 & 152.369 & 168.418 & 16.049\\
+QA06 & 35.530 & 54.860 & 19.330\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Tính trên tất cả các câu của từng nhóm, điểm trung bình do giảng viên cung cấp là 727.14 cho KIS và 936.94 cho QA. Nếu bỏ hai câu chưa giải, trung bình KIS tăng lên 831.02. Do hai dạng câu có giới hạn thời gian khác nhau, chênh lệch này không thể quy hoàn toàn cho khả năng truy vấn ảnh. Nhóm giữ cả 16 câu KIS khi báo cáo kết quả chính thức.
+
+\begin{table}[!t]
+\caption{Điểm trung bình của 16 đội theo bảng điểm giảng viên. Số câu giải được ghi trong ngoặc.}\label{tab:teams}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rlrrr@{}}
+\toprule
+Hạng & Đội & 22 câu & KIS & QA\\\midrule
+1 & SangeRen & 784.36 & 727.14 (14) & 936.94 (6)\\
+2 & ChickenGuy & 721.03 & 685.10 (15) & 816.83 (6)\\
+3 & Aries & 672.00 & 627.94 (14) & 789.49 (6)\\
+4 & ramdomly & 655.22 & 627.46 (14) & 729.26 (6)\\
+5 & DSReborn & 608.96 & 556.03 (14) & 750.13 (5)\\
+6 & Matcha Latte & 603.45 & 554.80 (12) & 733.18 (6)\\
+7 & UIT-CueTrace & 590.93 & 504.13 (12) & 822.41 (6)\\
+8 & UIA & 585.52 & 535.28 (13) & 719.48 (6)\\
+9 & N2T & 551.38 & 524.41 (12) & 623.31 (6)\\
+10 & DonanChum & 491.18 & 423.21 (10) & 672.44 (6)\\
+11 & FriedRice & 488.38 & 351.06 (8) & 854.59 (6)\\
+12 & MiguelMiguel & 461.42 & 336.69 (7) & 794.03 (6)\\
+13 & RongChoiw & 444.96 & 345.41 (7) & 710.43 (6)\\
+14 & Solo & 433.71 & 349.48 (8) & 658.34 (5)\\
+15 & Pandora & 432.98 & 346.05 (7) & 664.81 (6)\\
+16 & DoubleH & 432.22 & 350.92 (9) & 649.01 (5)\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Bảng~\ref{tab:teams} so sánh các đội theo cùng bảng điểm. Nhóm đứng đầu ở cả điểm trung bình chung, KIS và QA. ChickenGuy giải được 15 câu KIS, nhiều hơn nhóm một câu, nhưng điểm KIS trung bình thấp hơn 42.04 điểm. Số câu giải được vì vậy chưa đủ để xếp hạng, vì điểm mỗi câu còn phụ thuộc thời gian và số lần nộp sai. Ở QA, 13 đội trả lời đúng cả sáu câu, nên khác biệt giữa các đội này nằm ở điểm từng câu.
+
+Bảng~\ref{tab:retry} cho thấy thời gian giữa hai lần nộp ở bốn trường hợp sửa thành công dao động từ 13.526 đến 25.213 giây.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=east] at (0, 60) {KIS01};\draw[black!25] (0, 60) -- (66, 60);
+\fill[dung] (21.27, 60) circle (1.1mm);
+\node[anchor=east] at (0, 54) {KIS02};\draw[black!25] (0, 54) -- (66, 54);
+\fill[dung] (8.63, 54) circle (1.1mm);
+\node[anchor=east] at (0, 48) {KIS03};\draw[black!25] (0, 48) -- (66, 48);
+\draw[sai,thick,fill=white] (38.17, 49.3) circle (1.1mm);
+\draw[sai,thick,fill=white] (38.70, 46.7) circle (1.1mm);
+\draw[sai,thick,fill=white] (40.50, 48.7) circle (1.1mm);
+\draw[sai,thick,fill=white] (45.55, 48) circle (1.1mm);
+\draw[sai,thick,fill=white] (54.80, 48) circle (1.1mm);
+\node[anchor=east] at (0, 42) {QA01};\draw[black!25] (0, 42) -- (66, 42);
+\fill[dung] (14.00, 42) circle (1.1mm);
+\node[anchor=east] at (0, 36) {KIS04};\draw[black!25] (0, 36) -- (66, 36);
+\draw[sai,thick,fill=white] (36.98, 36) circle (1.1mm);
+\draw[sai,thick,fill=white] (52.69, 36) circle (1.1mm);
+\node[anchor=east] at (0, 30) {KIS05};\draw[black!25] (0, 30) -- (66, 30);
+\fill[dung] (19.14, 30) circle (1.1mm);
+\node[anchor=east] at (0, 24) {QA02};\draw[black!25] (0, 24) -- (66, 24);
+\fill[dung] (2.53, 24) circle (1.1mm);
+\node[anchor=east] at (0, 18) {KIS06};\draw[black!25] (0, 18) -- (66, 18);
+\draw[sai,thick,fill=white] (5.92, 18) circle (1.1mm);
+\fill[dung] (8.62, 18) circle (1.1mm);
+\node[anchor=east] at (0, 12) {KIS07};\draw[black!25] (0, 12) -- (66, 12);
+\fill[dung] (11.66, 12) circle (1.1mm);
+\node[anchor=east] at (0, 6) {KIS08};\draw[black!25] (0, 6) -- (66, 6);
+\fill[dung] (17.06, 6) circle (1.1mm);
+\node[anchor=east] at (0, 0) {QA03};\draw[black!25] (0, 0) -- (66, 0);
+\fill[dung] (7.46, 0) circle (1.1mm);
+\node[anchor=east] at (87, 60) {KIS09};\draw[black!25] (87, 60) -- (153, 60);
+\fill[dung] (95.63, 60) circle (1.1mm);
+\node[anchor=east] at (87, 54) {KIS10};\draw[black!25] (87, 54) -- (153, 54);
+\fill[dung] (101.16, 54) circle (1.1mm);
+\node[anchor=east] at (87, 48) {QA04};\draw[black!25] (87, 48) -- (153, 48);
+\fill[dung] (92.27, 48) circle (1.1mm);
+\node[anchor=east] at (87, 42) {KIS11};\draw[black!25] (87, 42) -- (153, 42);
+\fill[dung] (101.44, 42) circle (1.1mm);
+\node[anchor=east] at (87, 36) {KIS12};\draw[black!25] (87, 36) -- (153, 36);
+\draw[sai,thick,fill=white] (101.74, 36) circle (1.1mm);
+\fill[dung] (106.78, 36) circle (1.1mm);
+\node[anchor=east] at (87, 30) {KIS13};\draw[black!25] (87, 30) -- (153, 30);
+\draw[sai,thick,fill=white] (117.47, 30) circle (1.1mm);
+\fill[dung] (120.68, 30) circle (1.1mm);
+\node[anchor=east] at (87, 24) {QA05};\draw[black!25] (87, 24) -- (153, 24);
+\fill[dung] (100.22, 24) circle (1.1mm);
+\node[anchor=east] at (87, 18) {KIS14};\draw[black!25] (87, 18) -- (153, 18);
+\fill[dung] (114.11, 18) circle (1.1mm);
+\node[anchor=east] at (87, 12) {KIS15};\draw[black!25] (87, 12) -- (153, 12);
+\fill[dung] (119.16, 12) circle (1.1mm);
+\node[anchor=east] at (87, 6) {KIS16};\draw[black!25] (87, 6) -- (153, 6);
+\fill[dung] (98.53, 6) circle (1.1mm);
+\node[anchor=east] at (87, 0) {QA06};\draw[black!25] (87, 0) -- (153, 0);
+\draw[sai,thick,fill=white] (94.11, 0) circle (1.1mm);
+\fill[dung] (97.97, 0) circle (1.1mm);
+\draw[black!35,densely dotted] (0,-2) -- (0, 63);\node at (0,-5) {0};
+\draw[black!35,densely dotted] (12,-2) -- (12, 63);\node at (12,-5) {60};
+\draw[black!35,densely dotted] (24,-2) -- (24, 63);\node at (24,-5) {120};
+\draw[black!35,densely dotted] (36,-2) -- (36, 63);\node at (36,-5) {180};
+\draw[black!35,densely dotted] (48,-2) -- (48, 63);\node at (48,-5) {240};
+\draw[black!35,densely dotted] (60,-2) -- (60, 63);\node at (60,-5) {300};
+\node at (30,-10) {Thời gian từ lúc mở câu (giây)};
+\draw[black!35,densely dotted] (87,-2) -- (87, 63);\node at (87,-5) {0};
+\draw[black!35,densely dotted] (99,-2) -- (99, 63);\node at (99,-5) {60};
+\draw[black!35,densely dotted] (111,-2) -- (111, 63);\node at (111,-5) {120};
+\draw[black!35,densely dotted] (123,-2) -- (123, 63);\node at (123,-5) {180};
+\draw[black!35,densely dotted] (135,-2) -- (135, 63);\node at (135,-5) {240};
+\draw[black!35,densely dotted] (147,-2) -- (147, 63);\node at (147,-5) {300};
+\node at (117,-10) {Thời gian từ lúc mở câu (giây)};
+\end{tikzpicture}
+\caption{Thời điểm của 31 lượt nộp trên DRES. Mỗi hàng bắt đầu từ lúc mở câu tương ứng. Vòng tròn đỏ rỗng biểu thị lượt sai, chấm xanh đặc biểu thị lượt đúng. Hai hàng KIS03 và KIS04 kết thúc mà chưa có kết quả đúng.}\label{fig:attempts}
+\end{figure*}
+
+Hình~\ref{fig:attempts} cho thấy hai tình huống mà giá trị trung bình dễ che khuất. Nhóm có thể sửa ảnh đích trong cùng một mốc gợi ý như ở KIS06, KIS12 và KIS13. Ở KIS03 và KIS04, nhóm tiếp tục nộp sau khi đã nhận thêm gợi ý nhưng vẫn chưa giải được câu. Do đó, cần phân biệt thời gian tìm được ảnh đầu tiên mà người thi tin tưởng với thời gian xác định được một ảnh đích được chấp nhận.
+
+Trong 11 lượt sai, bảy lượt thuộc hai câu không giải được. Bốn lượt còn lại đều được sửa ở lần nộp kế tiếp. Nếu chỉ quan sát các câu đã giải, thời gian sửa sai có vẻ ngắn nhưng phép tính đó bỏ qua hai trường hợp tốn nhiều lần thử nhất. Với câu chưa giải, thời điểm nộp cuối là mốc quan sát cuối của hành vi nộp bài. Không thể dùng mốc này thay cho thời gian tìm được ảnh đích.
+
+Thời gian trung vị tới kết quả đúng là 78.75 giây trên 14 câu KIS giải được và 46.08 giây trên sáu câu QA. Trong nhóm KIS, 11 câu đúng ngay lần đầu có trung vị 72.20 giây. Ba câu phải nộp lại có trung vị 98.91 giây. Chênh lệch này gồm cả độ khó của câu và thời gian thực hiện thao tác mới. Số quan sát ở nhóm nộp lại quá ít để suy ra chi phí cố định cho một lượt sửa.
+
+KIS02 và KIS06 minh họa sự khác biệt giữa thời gian và điểm số. Nhóm giải hai câu lần lượt ở giây 43.161 và 43.111, nhưng đạt 928.07 và 828.15 điểm. Lịch sử nộp ghi một lần sai trước khi giải được KIS06. Nếu xếp hai tình huống ngang nhau theo thời gian, phép đánh giá sẽ bỏ qua gần 100 điểm chênh lệch. Đối với một hệ thống có người lựa chọn, thứ hạng, tốc độ phản hồi và rủi ro nộp nhầm cần được theo dõi riêng.
+
+\subsection{Vì sao nhóm đạt điểm cao}\label{sec:why}
+Nhóm phân tích nhật ký DRES của cả 16 đội. Công thức điểm cho đúng cả 352 điểm trong bảng của giảng viên, nên có thể tách điểm mất của mỗi đội thành ba phần: câu chưa giải, thời gian và nộp sai.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=0.994mm,y=1mm,font=\scriptsize]
+\node[anchor=east,font=\scriptsize\bfseries] at (0,0.00) {SangeRen};
+\fill[black!30] (0.80,-1.35) rectangle ++(7.88,2.7);
+\fill[chinh!75] (8.68,-1.35) rectangle ++(9.24,2.7);
+\fill[nhan] (17.92,-1.35) rectangle ++(1.58,2.7);
+\node[anchor=west] at (19.49,0.00) {216};
+\node[anchor=east] at (0,-3.90) {ChickenGuy};
+\fill[black!30] (0.80,-5.25) rectangle ++(3.94,2.7);
+\fill[chinh!75] (4.74,-5.25) rectangle ++(17.48,2.7);
+\fill[nhan] (22.22,-5.25) rectangle ++(2.76,2.7);
+\node[anchor=west] at (24.98,-3.90) {279};
+\node[anchor=east] at (0,-7.80) {Aries};
+\fill[black!30] (0.80,-9.15) rectangle ++(3.94,2.7);
+\fill[chinh!75] (4.74,-9.15) rectangle ++(15.82,2.7);
+\fill[nhan] (20.56,-9.15) rectangle ++(9.06,2.7);
+\node[anchor=west] at (29.62,-7.80) {328};
+\node[anchor=east] at (0,-11.70) {ramdomly};
+\fill[black!30] (0.80,-13.05) rectangle ++(7.88,2.7);
+\fill[chinh!75] (8.68,-13.05) rectangle ++(15.70,2.7);
+\fill[nhan] (24.37,-13.05) rectangle ++(6.30,2.7);
+\node[anchor=west] at (30.67,-11.70) {345};
+\node[anchor=east] at (0,-15.60) {DSReborn};
+\fill[black!30] (0.80,-16.95) rectangle ++(11.82,2.7);
+\fill[chinh!75] (12.62,-16.95) rectangle ++(14.98,2.7);
+\fill[nhan] (27.61,-16.95) rectangle ++(7.09,2.7);
+\node[anchor=west] at (34.70,-15.60) {391};
+\node[anchor=east] at (0,-19.50) {Matcha Latte};
+\fill[black!30] (0.80,-20.85) rectangle ++(15.76,2.7);
+\fill[chinh!75] (16.56,-20.85) rectangle ++(13.10,2.7);
+\fill[nhan] (29.65,-20.85) rectangle ++(5.51,2.7);
+\node[anchor=west] at (35.16,-19.50) {397};
+\node[anchor=east] at (0,-23.40) {UIT-CueTrace};
+\fill[black!30] (0.80,-24.75) rectangle ++(15.76,2.7);
+\fill[chinh!75] (16.56,-24.75) rectangle ++(13.39,2.7);
+\fill[nhan] (29.95,-24.75) rectangle ++(6.30,2.7);
+\node[anchor=west] at (36.25,-23.40) {409};
+\node[anchor=east] at (0,-27.30) {UIA};
+\fill[black!30] (0.80,-28.65) rectangle ++(7.88,2.7);
+\fill[chinh!75] (8.68,-28.65) rectangle ++(19.35,2.7);
+\fill[nhan] (28.03,-28.65) rectangle ++(9.06,2.7);
+\node[anchor=west] at (37.09,-27.30) {414};
+\node[anchor=east] at (0,-31.20) {N2T};
+\fill[black!30] (0.80,-32.55) rectangle ++(11.82,2.7);
+\fill[chinh!75] (12.62,-32.55) rectangle ++(17.90,2.7);
+\fill[nhan] (30.52,-32.55) rectangle ++(9.85,2.7);
+\node[anchor=west] at (40.36,-31.20) {449};
+\node[anchor=east] at (0,-35.10) {DonanChum};
+\fill[black!30] (0.80,-36.45) rectangle ++(23.63,2.7);
+\fill[chinh!75] (24.43,-36.45) rectangle ++(14.95,2.7);
+\fill[nhan] (39.38,-36.45) rectangle ++(5.51,2.7);
+\node[anchor=west] at (44.90,-35.10) {509};
+\node[anchor=east] at (0,-39.00) {FriedRice};
+\fill[black!30] (0.80,-40.35) rectangle ++(27.58,2.7);
+\fill[chinh!75] (28.38,-40.35) rectangle ++(10.06,2.7);
+\fill[nhan] (38.44,-40.35) rectangle ++(7.09,2.7);
+\node[anchor=west] at (45.53,-39.00) {512};
+\node[anchor=east] at (0,-42.90) {MiguelMiguel};
+\fill[black!30] (0.80,-44.25) rectangle ++(31.51,2.7);
+\fill[chinh!75] (32.31,-44.25) rectangle ++(10.43,2.7);
+\fill[nhan] (42.75,-44.25) rectangle ++(4.72,2.7);
+\node[anchor=west] at (47.47,-42.90) {539};
+\node[anchor=east] at (0,-46.80) {RongChoiw};
+\fill[black!30] (0.80,-48.15) rectangle ++(35.46,2.7);
+\fill[chinh!75] (36.26,-48.15) rectangle ++(8.31,2.7);
+\fill[nhan] (44.57,-48.15) rectangle ++(4.33,2.7);
+\node[anchor=west] at (48.90,-46.80) {555};
+\node[anchor=east] at (0,-50.70) {Solo};
+\fill[black!30] (0.80,-52.05) rectangle ++(35.46,2.7);
+\fill[chinh!75] (36.26,-52.05) rectangle ++(11.66,2.7);
+\fill[nhan] (47.91,-52.05) rectangle ++(1.97,2.7);
+\node[anchor=west] at (49.88,-50.70) {566};
+\node[anchor=east] at (0,-54.60) {Pandora};
+\fill[black!30] (0.80,-55.95) rectangle ++(35.46,2.7);
+\fill[chinh!75] (36.26,-55.95) rectangle ++(10.14,2.7);
+\fill[nhan] (46.40,-55.95) rectangle ++(3.54,2.7);
+\node[anchor=west] at (49.94,-54.60) {567};
+\node[anchor=east] at (0,-58.50) {DoubleH};
+\fill[black!30] (0.80,-59.85) rectangle ++(27.58,2.7);
+\fill[chinh!75] (28.38,-59.85) rectangle ++(13.29,2.7);
+\fill[nhan] (41.67,-59.85) rectangle ++(9.06,2.7);
+\node[anchor=west] at (50.73,-58.50) {568};
+\fill[black!30] (-14,-64.70) rectangle ++(3,2.4);\node[anchor=west] at (-10.6,-63.50) {Chưa giải};
+\fill[chinh!75] (12,-64.70) rectangle ++(3,2.4);\node[anchor=west] at (15.4,-63.50) {Thời gian};
+\fill[nhan] (36,-64.70) rectangle ++(3,2.4);\node[anchor=west] at (39.4,-63.50) {Nộp sai};
+\node at (24,-68.50) {(a) Điểm mất trung bình mỗi câu};
+\node[anchor=east] at (91.00,1.20) {QA02};
+\draw[black!15] (92.00,1.20)--(158.00,1.20);
+\draw[chinh!45,line width=0.9pt] (93.72,1.20)--(95.04,1.20);
+\draw[black!65,fill=white,semithick] (95.04,1.20) circle (0.85);
+\fill[chinh] (93.72,1.20) circle (0.85);
+\node[anchor=east] at (91.00,-1.56) {KIS06};
+\draw[black!15] (92.00,-1.56)--(158.00,-1.56);
+\draw[sai!45,line width=0.9pt] (101.50,-1.56)--(97.94,-1.56);
+\draw[black!65,fill=white,semithick] (97.94,-1.56) circle (0.85);
+\fill[chinh] (101.50,-1.56) circle (0.85);
+\node[anchor=east] at (91.00,-4.31) {QA04};
+\draw[black!15] (92.00,-4.31)--(158.00,-4.31);
+\draw[chinh!45,line width=0.9pt] (95.63,-4.31)--(100.05,-4.31);
+\draw[black!65,fill=white,semithick] (100.05,-4.31) circle (0.85);
+\fill[chinh] (95.63,-4.31) circle (0.85);
+\node[anchor=east] at (91.00,-7.07) {KIS09};
+\draw[black!15] (92.00,-7.07)--(158.00,-7.07);
+\draw[sai!45,line width=0.9pt] (101.50,-7.07)--(101.04,-7.07);
+\draw[black!65,fill=white,semithick] (101.04,-7.07) circle (0.85);
+\fill[chinh] (101.50,-7.07) circle (0.85);
+\node[anchor=east] at (91.00,-9.83) {QA06};
+\draw[black!15] (92.00,-9.83)--(158.00,-9.83);
+\draw[chinh!45,line width=0.9pt] (99.52,-9.83)--(104.01,-9.83);
+\draw[black!65,fill=white,semithick] (104.01,-9.83) circle (0.85);
+\fill[chinh] (99.52,-9.83) circle (0.85);
+\node[anchor=east] at (91.00,-12.58) {QA03};
+\draw[black!15] (92.00,-12.58)--(158.00,-12.58);
+\draw[chinh!45,line width=0.9pt] (97.15,-12.58)--(104.94,-12.58);
+\draw[black!65,fill=white,semithick] (104.94,-12.58) circle (0.85);
+\fill[chinh] (97.15,-12.58) circle (0.85);
+\node[anchor=east] at (91.00,-15.34) {KIS11};
+\draw[black!15] (92.00,-15.34)--(158.00,-15.34);
+\draw[sai!45,line width=0.9pt] (107.91,-15.34)--(106.45,-15.34);
+\draw[black!65,fill=white,semithick] (106.45,-15.34) circle (0.85);
+\fill[chinh] (107.91,-15.34) circle (0.85);
+\node[anchor=east] at (91.00,-18.09) {KIS16};
+\draw[black!15] (92.00,-18.09)--(158.00,-18.09);
+\draw[chinh!45,line width=0.9pt] (104.67,-18.09)--(114.24,-18.09);
+\draw[black!65,fill=white,semithick] (114.24,-18.09) circle (0.85);
+\fill[chinh] (104.67,-18.09) circle (0.85);
+\node[anchor=east] at (91.00,-20.85) {KIS10};
+\draw[black!15] (92.00,-20.85)--(158.00,-20.85);
+\draw[chinh!45,line width=0.9pt] (107.58,-20.85)--(114.70,-20.85);
+\draw[black!65,fill=white,semithick] (114.70,-20.85) circle (0.85);
+\fill[chinh] (107.58,-20.85) circle (0.85);
+\node[anchor=east] at (91.00,-23.61) {KIS03};
+\draw[black!15] (92.00,-23.61)--(158.00,-23.61);
+\draw[black!65,fill=white,semithick] (116.68,-23.61) circle (0.85);
+\node[sai,font=\scriptsize\bfseries] at (160.40,-23.61) {$\times$};
+\node[anchor=east] at (91.00,-26.36) {QA01};
+\draw[black!15] (92.00,-26.36)--(158.00,-26.36);
+\draw[chinh!45,line width=0.9pt] (101.64,-26.36)--(125.92,-26.36);
+\draw[black!65,fill=white,semithick] (125.92,-26.36) circle (0.85);
+\fill[chinh] (101.64,-26.36) circle (0.85);
+\node[anchor=east] at (91.00,-29.12) {KIS14};
+\draw[black!15] (92.00,-29.12)--(158.00,-29.12);
+\draw[chinh!45,line width=0.9pt] (121.83,-29.12)--(128.43,-29.12);
+\draw[black!65,fill=white,semithick] (128.43,-29.12) circle (0.85);
+\fill[chinh] (121.83,-29.12) circle (0.85);
+\node[anchor=east] at (91.00,-31.88) {KIS07};
+\draw[black!15] (92.00,-31.88)--(158.00,-31.88);
+\draw[chinh!45,line width=0.9pt] (104.80,-31.88)--(134.70,-31.88);
+\draw[black!65,fill=white,semithick] (134.70,-31.88) circle (0.85);
+\fill[chinh] (104.80,-31.88) circle (0.85);
+\node[anchor=east] at (91.00,-34.63) {KIS13};
+\draw[black!15] (92.00,-34.63)--(158.00,-34.63);
+\draw[chinh!45,line width=0.9pt] (129.03,-34.63)--(136.02,-34.63);
+\draw[black!65,fill=white,semithick] (136.02,-34.63) circle (0.85);
+\fill[chinh] (129.03,-34.63) circle (0.85);
+\node[anchor=east] at (91.00,-37.39) {QA05};
+\draw[black!15] (92.00,-37.39)--(158.00,-37.39);
+\draw[chinh!45,line width=0.9pt] (101.11,-37.39)--(139.65,-37.39);
+\draw[black!65,fill=white,semithick] (139.65,-37.39) circle (0.85);
+\fill[chinh] (101.11,-37.39) circle (0.85);
+\node[anchor=east] at (91.00,-40.15) {KIS12};
+\draw[black!15] (92.00,-40.15)--(158.00,-40.15);
+\draw[chinh!45,line width=0.9pt] (113.78,-40.15)--(144.73,-40.15);
+\draw[black!65,fill=white,semithick] (144.73,-40.15) circle (0.85);
+\fill[chinh] (113.78,-40.15) circle (0.85);
+\node[anchor=east] at (91.00,-42.90) {KIS02};
+\draw[black!15] (92.00,-42.90)--(158.00,-42.90);
+\draw[chinh!45,line width=0.9pt] (101.50,-42.90)--(145.53,-42.90);
+\draw[black!65,fill=white,semithick] (145.53,-42.90) circle (0.85);
+\fill[chinh] (101.50,-42.90) circle (0.85);
+\node[anchor=east] at (91.00,-45.66) {KIS08};
+\draw[black!15] (92.00,-45.66)--(158.00,-45.66);
+\draw[chinh!45,line width=0.9pt] (110.74,-45.66)--(148.76,-45.66);
+\draw[black!65,fill=white,semithick] (148.76,-45.66) circle (0.85);
+\fill[chinh] (110.74,-45.66) circle (0.85);
+\node[anchor=east] at (91.00,-48.42) {KIS15};
+\draw[black!15] (92.00,-48.42)--(158.00,-48.42);
+\draw[chinh!45,line width=0.9pt] (127.38,-48.42)--(149.95,-48.42);
+\draw[black!65,fill=white,semithick] (149.95,-48.42) circle (0.85);
+\fill[chinh] (127.38,-48.42) circle (0.85);
+\node[anchor=east] at (91.00,-51.17) {KIS01};
+\draw[black!15] (92.00,-51.17)--(158.00,-51.17);
+\draw[chinh!45,line width=0.9pt] (115.43,-51.17)--(158.00,-51.17);
+\draw[black!65,fill=white,semithick] (158.00,-51.17) circle (0.85);
+\fill[chinh] (115.43,-51.17) circle (0.85);
+\node[anchor=east] at (91.00,-53.93) {KIS04};
+\draw[black!15] (92.00,-53.93)--(158.00,-53.93);
+\draw[black!65,fill=white,semithick] (158.00,-53.93) circle (0.85);
+\node[sai,font=\scriptsize\bfseries] at (160.40,-53.93) {$\times$};
+\node[anchor=east] at (91.00,-56.68) {KIS05};
+\draw[black!15] (92.00,-56.68)--(158.00,-56.68);
+\draw[chinh!45,line width=0.9pt] (113.05,-56.68)--(158.00,-56.68);
+\draw[black!65,fill=white,semithick] (158.00,-56.68) circle (0.85);
+\fill[chinh] (113.05,-56.68) circle (0.85);
+\draw[black!55,densely dashed] (80.00,-27.74)--(158.00,-27.74);
+\node[rotate=90,black!65] at (163.2,-13.08) {11 câu dễ};\node[rotate=90,black!65] at (163.2,-44.50) {11 câu khó};
+\node at (92.00,-59.28) {0};
+\node at (108.50,-59.28) {25};
+\node at (125.00,-59.28) {50};
+\node at (141.50,-59.28) {75};
+\node at (158.00,-59.28) {100};
+\fill[chinh] (88,-62.68) circle (0.85);\node[anchor=west] at (89,-62.68) {SangeRen};\draw[black!65,fill=white,semithick] (109,-62.68) circle (0.85);\node[anchor=west] at (110,-62.68) {Trung vị 15 đội khác};\node[sai,font=\scriptsize\bfseries] at (142,-62.68) {$\times$};\node[anchor=west] at (143,-62.68) {Nhóm chưa giải};
+\node at (125,-68.50) {(b) Phần trăm thời gian đã dùng khi nộp đúng};
+\end{tikzpicture}
+\caption{Vì sao nhóm hơn điểm. (a) Điểm mất của 16 đội, tách theo ba nguyên nhân. (b) 22 câu xếp từ dễ đến khó theo thời gian của 15 đội còn lại. Đội chưa giải được tính là dùng hết giờ. Càng về bên trái càng nhanh.}\label{fig:why}
+\end{figure*}
+
+\textit{Lợi thế chính là tốc độ.} ChickenGuy và Aries đều giải 21 câu, nhiều hơn nhóm một câu. Nhóm vẫn đứng đầu vì mất ít điểm thời gian hơn. Tính trung bình mỗi câu, nhóm mất 106.6 điểm vì thời gian, còn ChickenGuy mất 201.7 điểm (Hình~\ref{fig:why}a). Trên 20 câu cả hai đội cùng giải được, nhóm nhanh hơn ở 17 câu. Nếu giữ nguyên số câu đúng và số lần nộp sai nhưng nộp ở thời gian trung vị của các đội khác, điểm trung bình của nhóm chỉ còn 697.69, thấp hơn ChickenGuy.
+
+\textit{Nhóm nộp sai ít.} Có 16 trong 20 câu đúng ngay lần đầu, nhiều nhất trong các đội. Ở các câu đã giải, nhóm mất 18.2 điểm mỗi câu vì nộp sai, so với 104.5 điểm của Aries.
+
+\textit{Khoảng cách đến từ các câu khó.} Nhóm xếp độ khó theo thời gian trung vị của 15 đội còn lại, không dùng kết quả của mình (Hình~\ref{fig:why}b). Ở 11 câu dễ, nhóm đạt 828.4 điểm và chỉ đứng thứ 5. Ở 11 câu khó, nhóm đạt 740.3 điểm và đứng đầu. Đội đứng thứ hai ở phần này đạt 579.7, trung bình 15 đội còn lại là 328.1. Khi lấy 6, 8 hoặc 14 câu khó nhất, nhóm vẫn đứng đầu. Với câu dễ, đội nào cũng tìm ra nhanh nên hệ thống ít tạo khác biệt.
+
+\textit{Liên hệ với hệ thống.} Các trường định lượng trong STRUCT cho phép thu hẹp tập ứng viên trước khi người dùng đối chiếu những chi tiết khó biểu diễn bằng từ khóa.
+
+Nhật ký thời gian không xác định được kênh nào quyết định việc lựa chọn. Vì vậy, nhóm phân tích riêng ảnh hưởng của xếp hạng lại trên các cặp có cùng đầu vào.
+
+\subsection{Ảnh hưởng của từng gợi ý}
+Từ H1 đến H6, số câu có ảnh đích trong mười kết quả đầu tăng từ 3 lên 10. Ở từng mốc, hai nhánh có cùng số câu đạt ngưỡng này nhưng MRR khác nhau. Số câu theo bán kính thời gian của nhánh bật được trình bày trong Bảng~\ref{tab:hints}. Chẳng hạn, từ H4 đến H5, nhánh bật xếp lại giữ nguyên chín câu trong mười vị trí đầu, trong khi MRR tăng từ 0.3890 lên 0.4901.
+
+\begin{table}[!t]
+\caption{Độ phủ trên 16 câu KIS theo bán kính thời gian}\label{tab:hints}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Mốc & Top 10 & $\pm15$ s & $\pm60$ s & $\pm120$ s\\\midrule
+H1&3&7&8&8\\H2&6&8&9&10\\H3&6&8&10&11\\H4&9&9&11&12\\H5&9&9&12&12\\H6&10&10&13&14\\\midrule
+Mốc nộp&4&7&8&10\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Tại mốc nộp, 4 câu có ảnh đúng ngay trong danh sách. Mở rộng 15 giây đưa tổng số lên 7 câu, 60 giây lên 8 câu và 120 giây lên 10 câu. Ba trong sáu cơ hội tăng thêm nằm ngay trong khoảng 15 giây đầu. Vì người thi phải xem từng ảnh, nhóm đề xuất mở một dải ngắn trước rồi cho phép mở rộng nếu chưa thấy đúng thời điểm.
+
+Trong 80 bước chuyển giữa hai mốc liên tiếp của nhánh xếp lại, có 8 lần ảnh đích vào top 10, 32 lần giữ được vị trí trong nhóm, 39 lần ở ngoài cả hai mốc và một lần rời nhóm. Đó là KIS02, từ hạng 7 ở H2 xuống 11 ở H3 rồi trở lại hạng 2 ở H4. Khi thi, nhóm đã giải câu này ở H1.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=east] at (0, 49) {KIS01};
+\node at (5, 56) {H1};
+\node at (15, 56) {H2};
+\node at (25, 56) {H3};
+\node at (35, 56) {H4};
+\node at (45, 56) {H5};
+\node at (55, 56) {H6};
+\node at (65, 56) {$|G_q|$};
+\draw (0, 53)--(70, 53);\draw (60, 53)--(60,-3);
+\node[minimum width=8mm,minimum height=5.5mm] at (5, 49) {80};
+\node[minimum width=8mm,minimum height=5.5mm] at (15, 49) {43};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (25, 49) {13};
+\node[minimum width=8mm,minimum height=5.5mm] at (35, 49) {23};
+\node[minimum width=8mm,minimum height=5.5mm] at (45, 49) {30};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (55, 49) {8};
+\node at (65, 49) {3};
+\node[anchor=east] at (0, 42) {KIS02};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (5, 42) {14};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (15, 42) {7};
+\node[minimum width=8mm,minimum height=5.5mm] at (25, 42) {11};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (35, 42) {2};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (45, 42) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (55, 42) {1};
+\node at (65, 42) {9};
+\node[anchor=east] at (0, 35) {KIS03};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (5, 35) {1};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (15, 35) {4};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (25, 35) {3};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (35, 35) {1};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (45, 35) {2};
+\node[fill=chinh!22,draw,thick,minimum width=8mm,minimum height=5.5mm] at (55, 35) {2};
+\node at (65, 35) {32};
+\node[anchor=east] at (0, 28) {KIS04};
+\node[minimum width=8mm,minimum height=5.5mm] at (5, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (15, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (25, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (35, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (45, 28) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (55, 28) {---};
+\node at (65, 28) {1};
+\node[anchor=east] at (0, 21) {KIS05};
+\node[minimum width=8mm,minimum height=5.5mm] at (5, 21) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (15, 21) {56};
+\node[minimum width=8mm,minimum height=5.5mm] at (25, 21) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (35, 21) {63};
+\node[minimum width=8mm,minimum height=5.5mm] at (45, 21) {60};
+\node[minimum width=8mm,minimum height=5.5mm] at (55, 21) {27};
+\node at (65, 21) {2};
+\node[anchor=east] at (0, 14) {KIS06};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (5, 14) {---};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (15, 14) {4};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (25, 14) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (35, 14) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (45, 14) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (55, 14) {1};
+\node at (65, 14) {1};
+\node[anchor=east] at (0, 7) {KIS07};
+\node[minimum width=8mm,minimum height=5.5mm] at (5, 7) {17};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (15, 7) {27};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (25, 7) {4};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (35, 7) {5};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (45, 7) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (55, 7) {1};
+\node at (65, 7) {2};
+\node[anchor=east] at (0, 0) {KIS08};
+\node[minimum width=8mm,minimum height=5.5mm] at (5, 0) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (15, 0) {17};
+\node[minimum width=8mm,minimum height=5.5mm] at (25, 0) {16};
+\node[minimum width=8mm,minimum height=5.5mm] at (35, 0) {14};
+\node[minimum width=8mm,minimum height=5.5mm] at (45, 0) {24};
+\node[minimum width=8mm,minimum height=5.5mm] at (55, 0) {30};
+\node at (65, 0) {1};
+\node[anchor=east] at (87, 49) {KIS09};
+\node at (92, 56) {H1};
+\node at (102, 56) {H2};
+\node at (112, 56) {H3};
+\node at (122, 56) {H4};
+\node at (132, 56) {H5};
+\node at (142, 56) {H6};
+\node at (152, 56) {$|G_q|$};
+\draw (87, 53)--(157, 53);\draw (147, 53)--(147,-3);
+\node[fill=chinh!22,draw,thick,minimum width=8mm,minimum height=5.5mm] at (92, 49) {5};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (102, 49) {3};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (112, 49) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (122, 49) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (132, 49) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (142, 49) {1};
+\node at (152, 49) {1};
+\node[anchor=east] at (87, 42) {KIS10};
+\node[minimum width=8mm,minimum height=5.5mm] at (92, 42) {83};
+\node[fill=chinh!22,draw,thick,minimum width=8mm,minimum height=5.5mm] at (102, 42) {6};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (112, 42) {4};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (122, 42) {4};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (132, 42) {4};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (142, 42) {1};
+\node at (152, 42) {2};
+\node[anchor=east] at (87, 35) {KIS11};
+\node[minimum width=8mm,minimum height=5.5mm] at (92, 35) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (102, 35) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (112, 35) {49};
+\node[fill=chinh!22,minimum width=8mm,minimum height=5.5mm] at (122, 35) {7};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (132, 35) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (142, 35) {1};
+\node at (152, 35) {49};
+\node[anchor=east] at (87, 28) {KIS12};
+\node[minimum width=8mm,minimum height=5.5mm] at (92, 28) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (102, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (112, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (122, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (132, 28) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (142, 28) {---};
+\node at (152, 28) {2};
+\node[anchor=east] at (87, 21) {KIS13};
+\node[minimum width=8mm,minimum height=5.5mm] at (92, 21) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (102, 21) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (112, 21) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (122, 21) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (132, 21) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (142, 21) {74};
+\node at (152, 21) {1};
+\node[anchor=east] at (87, 14) {KIS14};
+\node[minimum width=8mm,minimum height=5.5mm] at (92, 14) {26};
+\node[minimum width=8mm,minimum height=5.5mm] at (102, 14) {49};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (112, 14) {23};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (122, 14) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (132, 14) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (142, 14) {1};
+\node at (152, 14) {4};
+\node[anchor=east] at (87, 7) {KIS15};
+\node[minimum width=8mm,minimum height=5.5mm] at (92, 7) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (102, 7) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (112, 7) {---};
+\node[draw,thick,minimum width=8mm,minimum height=5.5mm] at (122, 7) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (132, 7) {---};
+\node[minimum width=8mm,minimum height=5.5mm] at (142, 7) {57};
+\node at (152, 7) {1};
+\node[anchor=east] at (87, 0) {KIS16};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (92, 0) {1};
+\node[fill=chinh,text=white,draw,double=white,double distance=0.5mm,thin,minimum width=8mm,minimum height=5.5mm] at (102, 0) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (112, 0) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (122, 0) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (132, 0) {1};
+\node[fill=chinh,text=white,minimum width=8mm,minimum height=5.5mm] at (142, 0) {1};
+\node at (152, 0) {1};
+\end{tikzpicture}
+\caption{Hạng tốt nhất của ảnh đúng khi phát lại với Sum và xếp hạng lại. Nền xanh đậm ứng với hạng 1, nền xanh nhạt ứng với hạng 2--10, dấu gạch biểu thị chưa tìm thấy trong 120 ảnh. Viền đánh dấu mốc nộp dùng trong phép phát lại. Cột cuối ghi số ảnh hợp lệ của câu.}\label{fig:ranks}
+\end{figure*}
+
+\subsection{Khác biệt giữa các câu}
+Hình~\ref{fig:ranks} đặt sáu mốc gợi ý của mỗi câu cạnh nhau. Mốc nộp ứng với gợi ý khi nhóm giải được câu hoặc mốc cuối đối với hai câu chưa giải. Đây là điểm cắt dùng để dựng đầu vào phát lại. Các ô sau điểm cắt thể hiện kết quả nếu chờ thêm gợi ý. Chẳng hạn, ở KIS06, nhóm đã nộp đúng từ H1 mặc dù truy vấn phát lại tại H1 không tìm thấy đích trong 120 kết quả. Thứ hạng phát lại vì thế không thể thay cho lịch sử thao tác của người thi.
+
+Mốc cuối có nhiều thông tin hơn nhưng có thể làm giảm hạng nếu điều kiện mới phù hợp với nhiều khung nền. Vì vậy, nhóm so sánh thứ hạng tại từng mốc với thứ hạng khi người dùng quyết định nộp.
+\subsection{Tác động của xếp hạng lại}
+Bảng~\ref{tab:pair} trình bày năm phép so sánh trên cùng 16 câu. Đầu vào năm ô sử dụng mô tả được tổ chức lại theo ô, khác với chuỗi truy vấn tích lũy đến H6. Với Sum ở H6, số câu có ảnh đúng đứng đầu tăng từ 7 lên 8. Với Sum năm ô, số này giảm từ 8 xuống 7. Cùng bộ xếp hạng có thể cho kết quả trái chiều tùy cách tổ chức thông tin.
+
+\begin{table}[!t]
+\caption{MRR trên 16 câu KIS và số câu ở hạng đầu trước và sau khi xếp lại}\label{tab:pair}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Đầu vào & Tắt & Bật & $\Delta$MRR & Top 1\\\midrule
+Sum, mốc nộp&0.1461&0.1358&$-0.0103$&$1\to1$\\
+Sum, H6&0.4994&0.5454&$+0.0460$&$7\to8$\\
+Sum, năm ô&0.5353&0.5056&$-0.0297$&$8\to7$\\
+Geo, mốc nộp&0.1726&0.1181&$-0.0544$&$2\to1$\\
+Geo, năm ô&0.4329&0.4606&$+0.0277$&$5\to6$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[!t]
+\centering\small
+\setlength{\unitlength}{1mm}
+\begin{picture}(149, 53)
+\put(94, 9){\line(0, 1){43}}
+\put(44, 9){\line(1, 0){100}}
+\put(46, 8){\line(0, 1){2}}\put(46, 3){\makebox(0, 0){$-0.15$}}
+\put(62, 8){\line(0, 1){2}}\put(62, 3){\makebox(0, 0){$-0.10$}}
+\put(78, 8){\line(0, 1){2}}\put(78, 3){\makebox(0, 0){$-0.05$}}
+\put(94, 8){\line(0, 1){2}}\put(94, 3){\makebox(0, 0){$0$}}
+\put(110, 8){\line(0, 1){2}}\put(110, 3){\makebox(0, 0){$0.05$}}
+\put(126, 8){\line(0, 1){2}}\put(126, 3){\makebox(0, 0){$0.10$}}
+\put(142, 8){\line(0, 1){2}}\put(142, 3){\makebox(0, 0){$0.15$}}
+\put(0, 48){\makebox(0, 0)[l]{Sum, mốc nộp}}{\color{chinh}\linethickness{0.9pt}\put(84.912, 48){\line(1, 0){9.504}}\put(84.912, 47){\line(0, 1){2}}\put(94.416, 47){\line(0, 1){2}}\put(90.704, 48){\circle*{1.7}}}
+\put(0, 40){\makebox(0, 0)[l]{Sum, H6}}{\color{chinh}\linethickness{0.9pt}\put(93.040, 40){\line(1, 0){46.048}}\put(93.040, 39){\line(0, 1){2}}\put(139.088, 39){\line(0, 1){2}}\put(108.720, 40){\circle*{1.7}}}
+\put(0, 32){\makebox(0, 0)[l]{Sum, năm ô}}{\color{chinh}\linethickness{0.9pt}\put(64.112, 32){\line(1, 0){30.944}}\put(64.112, 31){\line(0, 1){2}}\put(95.056, 31){\line(0, 1){2}}\put(84.496, 32){\circle*{1.7}}}
+\put(0, 24){\makebox(0, 0)[l]{Geo, mốc nộp}}{\color{nhan}\linethickness{0.9pt}\put(47.632, 24){\line(1, 0){46.048}}\put(47.632, 23){\line(0, 1){2}}\put(93.680, 23){\line(0, 1){2}}\put(76.592, 24){\circle*{1.7}}}
+\put(0, 16){\makebox(0, 0)[l]{Geo, năm ô}}{\color{nhan}\linethickness{0.9pt}\put(86.192, 16){\line(1, 0){39.872}}\put(86.192, 15){\line(0, 1){2}}\put(126.064, 15){\line(0, 1){2}}\put(102.864, 16){\circle*{1.7}}}
+\end{picture}
+\caption{Chênh lệch MRR khi bật xếp hạng lại. Mỗi điểm là hiệu trung bình trên 16 câu KIS. Màu xanh là Sum, màu cam là Geo. Đoạn ngang biểu diễn khoảng tin cậy 95\% ghép cặp. Giá trị dương có lợi cho nhánh bật.}\label{fig:ci}
+\end{figure*}
+
+Ở cấu hình Sum năm ô, bốn câu tăng hạng, mười câu giữ nguyên và hai câu giảm hạng. Riêng KIS09 từ hạng 1 xuống 2 làm MRR toàn tập giảm $(1-1/2)/16=0.03125$. Mức giảm này lớn hơn độ giảm chung 0.0297. Với người dùng chỉ đủ thời gian xem một ảnh, mất vị trí đầu đáng chú ý hơn nhiều thay đổi ở cuối danh sách.
+
+Bốn trong năm khoảng tin cậy ở Hình~\ref{fig:ci} chứa 0. Riêng Geo tại mốc nộp có khoảng từ $-0.1449$ đến $-0.0010$. Với cỡ mẫu 16 câu và năm phép so sánh chưa hiệu chỉnh đa kiểm định, bằng chứng hiện có chưa đủ để khuyến nghị bật xếp hạng lại cho mọi loại truy vấn.
+
+\subsection{Ảnh nào thay đổi sau khi xếp lại?}
+Một thay đổi ở ảnh đầu tiên không nhất thiết làm thay đổi hạng của ảnh đích. Nhóm so sánh hai danh sách trên mỗi cặp gợi ý bằng hai chỉ báo. Chỉ báo thứ nhất đếm số câu thay ảnh đầu. Chỉ báo thứ hai lấy số mã chung trong hai danh sách mười ảnh đầu rồi chia cho mười. Chỉ báo sau không phụ thuộc thứ tự bên trong nhóm.
+
+\begin{table}[!t]
+\caption{Biến động khi bật xếp hạng lại trên 16 câu mỗi mốc}\label{tab:turnover}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Mốc & MRR tắt & MRR bật & Đổi ảnh đầu & Chung (\%)\\\midrule
+H1 & 0.1570 & 0.1496 & 9 & 83.13\\
+H2 & 0.1471 & 0.1438 & 4 & 88.75\\
+H3 & 0.2505 & 0.2580 & 4 & 85.63\\
+H4 & 0.3978 & 0.3890 & 2 & 82.50\\
+H5 & 0.4584 & 0.4901 & 1 & 85.63\\
+H6 & 0.4994 & 0.5454 & 1 & 89.38\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Trong 96 cặp ở Bảng~\ref{tab:turnover}, 21 cặp thay ảnh đầu và 77 cặp thay ít nhất một mã trong mười vị trí đầu. Tuy nhiên, ở cả 96 cặp, chỉ báo có ít nhất một ảnh hợp lệ trong mười vị trí đầu đều giữ nguyên. Nói cách khác, việc thay ảnh trong vùng xem đầu diễn ra thường xuyên hơn thay đổi khả năng tìm thấy ảnh đích ở ngưỡng này.
+
+Ở H1, chín câu đổi ảnh đầu, trong khi hạng ảnh hợp lệ tốt nhất chỉ tăng ở hai câu và giảm ở hai câu. Ở H6, chỉ một câu đổi ảnh đầu nhưng MRR tăng rõ hơn. Trên cả sáu mốc, hạng tốt nhất cải thiện 16 lần, giữ nguyên 68 lần và giảm 12 lần. Hai trường hợp đều thiếu ảnh hợp lệ trong danh sách giới hạn được tính là không đổi. Không thể suy ra rằng hạng thực ngoài ngưỡng cũng giống nhau.
+
+Trên toàn bộ 154 cặp KIS, trường hợp duy nhất đổi trạng thái có ảnh đích trong mười kết quả đầu là KIS02 với Geo năm ô, từ hạng 10 xuống hạng 13. Ở ngưỡng 50, không có cặp nào chuyển qua biên. Điều này phù hợp với phạm vi tác động của bước xếp hạng lại. Muốn cải thiện các câu vắng ảnh đích trong 50 vị trí đầu, cần thay đổi bước tạo ứng viên hoặc mở rộng tập được xét.
+
+\subsection{Độ nhạy theo từng câu}
+Khoảng tin cậy mô tả biến động khi lấy mẫu lại từ tập câu hiện có. Để xác định câu nào có ảnh hưởng lớn, nhóm tính thêm hiệu MRR sau khi lần lượt bỏ một cặp. Gọi $d_q$ là nghịch đảo hạng khi bật trừ nghịch đảo hạng khi tắt. Với mỗi câu $i$, hiệu trung bình trên các câu còn lại là
+\begin{equation}
+\Delta_{-i}=\frac{16\Delta-d_i}{15},
+\quad \Delta=\frac{1}{16}\sum_{q=1}^{16} d_q .
+\end{equation}
+Hai cột cuối Bảng~\ref{tab:loo} ghi cực trị của 16 giá trị này. Các cực trị cho biết kết luận có thay đổi khi loại một quan sát hay không. Chúng không phải hai đầu của khoảng tin cậy.
+
+\begin{table}[!t]
+\caption{Hiệu MRR khi lần lượt bỏ một câu KIS}\label{tab:loo}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Đầu vào & Đủ 16 câu & Nhỏ nhất & Lớn nhất\\\midrule
+Sum, mốc nộp &$-0.0103$&$-0.0120$&$-0.0021$\\
+Sum, H6 &$+0.0460$&$-0.0009$&$+0.0503$\\
+Sum, năm ô &$-0.0297$&$-0.0326$&$+0.0017$\\
+Geo, mốc nộp &$-0.0544$&$-0.0586$&$-0.0136$\\
+Geo, năm ô &$+0.0277$&$-0.0038$&$+0.0407$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Với Sum ở H6, riêng KIS02 chuyển từ hạng 4 lên hạng 1. Đóng góp của câu này vào hiệu trung bình là $(1-1/4)/16=0.046875$, lớn hơn cả mức tăng trên toàn bộ tập. Khi bỏ KIS02, hiệu trung bình của 15 câu còn lại xấp xỉ $-0.0009$. Mức tăng MRR ở H6 chủ yếu đến từ việc đưa một ảnh đích vốn đã ở gần đầu lên vị trí thứ nhất.
+
+Với Geo tại mốc nộp, KIS01 chuyển từ hạng 1 xuống hạng 3. Dù bỏ câu này, chênh lệch vẫn âm ở mức $-0.0136$. Cả hai cấu hình tại mốc nộp đều giữ dấu âm khi bỏ bất kỳ một câu. Quan sát này giới hạn trong 16 câu đang xét. Các tập con có 15 câu chồng lấn gần như hoàn toàn, nên không thể xem chúng là 16 lần kiểm chứng độc lập.
+
+\subsection{Độ sâu của danh sách}
+\begin{table}[!t]
+\caption{Số câu có ảnh đích theo độ sâu khi bật xếp hạng lại}\label{tab:depth}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Đầu vào & Top 1 & Top 10 & Top 50 & Top 120\\\midrule
+Sum, H6 & 8 & 10 & 12 & 14\\
+Sum, năm ô & 7 & 9 & 14 & 16\\
+Geo, năm ô & 6 & 9 & 14 & 15\\\bottomrule
+\end{tabular*}
+\end{table}
+Bảng~\ref{tab:depth} cho thấy thứ tự ưu tiên giữa các cấu hình phụ thuộc vào số ảnh mà người dùng có thể kiểm tra. Sum ở H6 dẫn đầu trong mười ảnh đầu. Khi mở tới 50 ảnh, hai cấu hình năm ô đều tìm thêm được hai câu so với H6. Đến độ sâu 120, Sum năm ô có ảnh đích cho cả 16 câu. Tỷ lệ này không bảo đảm người dùng sẽ nhận ra ảnh đúng trong thời gian thi.
+
+Hai câu bị thiếu ở H6 là KIS04 và KIS12. Với Sum năm ô, hai ảnh đích lần lượt ở hạng 14 và 109. Ở chiều ngược lại, KIS02 từ hạng 1 xuống 14 và KIS08 từ hạng 30 xuống 76. Việc chia ô có thể cải thiện độ phủ ở cuối danh sách nhưng đẩy một số ảnh đích ra khỏi vùng xem đầu tiên. Do nội dung được diễn đạt lại khi chia ô, chưa thể tách riêng ảnh hưởng của số ô khỏi lựa chọn từ vựng.
+
+\section{Phân tích sai số và thảo luận}
+\subsection{Phân biệt sai số định vị và sai số lựa chọn}
+KIS03 có 32 ảnh đích và năm lần nộp sai. KIS04 có một ảnh đích và hai lần nộp sai. Hai câu chiếm bảy trong 11 lượt nộp sai của nhóm. Khi mở rộng danh sách chẩn đoán lên 500 ứng viên, kênh chữ đã đưa một ảnh đúng lên đầu ở cả hai câu. Tuy nhiên, hai trường hợp khác nhau về số ảnh được chấp nhận và cách thứ hạng thay đổi khi kết hợp với hình ảnh.
+
+\begin{table}[!t]
+\caption{Hạng của ảnh đích khi phát lại với 500 ứng viên}\label{tab:error}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Câu & Chữ & Hình & Sum năm ô & H6\\\midrule
+KIS03&1&3&1&2\\KIS04&1&16&14&142\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Bảng~\ref{tab:error} cho thấy hai dạng sai số cần xử lý khác nhau. Khi ảnh đích đã ở gần đầu danh sách, chi phí còn lại nằm ở việc phân biệt các khung gần giống nhau. Khi ảnh đích ở sâu, thay đổi cách trình bày vài kết quả đầu chưa đủ. Hệ thống cần giữ thêm ứng viên từ từng kênh trước khi hợp nhất.
+\subsection{Đối chiếu thứ hạng với điểm thi}
+\begin{table*}[!t]
+\caption{Điểm từng câu KIS và kết quả phát lại Sum có xếp hạng lại tại mốc nộp}\label{tab:diagnosis}
+\centering\footnotesize
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Câu & Điểm & Mốc & Hạng & Khoảng cách (s)\\\midrule
+KIS01 & 822.73 & H3 & 13 & 576\\
+KIS02 & 928.07 & H1 & 14 & 8\\
+KIS03 & 0.00 & H6 & 2 & 0\\
+KIS04 & 0.00 & H6 & --- & 74\\
+KIS05 & 840.51 & H2 & 56 & 2955\\
+KIS06 & 828.15 & H1 & --- & 6532\\
+KIS07 & 902.86 & H2 & 27 & 1878\\
+KIS08 & 857.81 & H2 & 17 & 69\\\bottomrule
+\end{tabular*}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\textwidth}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Câu & Điểm & Mốc & Hạng & Khoảng cách (s)\\\midrule
+KIS09 & 928.05 & H1 & 5 & 0\\
+KIS10 & 881.98 & H2 & 6 & 0\\
+KIS11 & 879.67 & H2 & --- & 4\\
+KIS12 & 735.15 & H2 & --- & 55\\
+KIS13 & 619.30 & H4 & --- & 3493\\
+KIS14 & 774.10 & H3 & 23 & 4\\
+KIS15 & 732.00 & H4 & --- & 250\\
+KIS16 & 903.89 & H2 & 1 & 0\\\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table*}
+
+Kết quả tại thời điểm nộp phản ánh cả quá trình người dùng thay đổi truy vấn và duyệt lân cận. Thứ hạng trong một cấu hình cố định chỉ đo khả năng truy hồi của cấu hình đó. Một lượt có điểm cao vẫn có thể có hạng thấp khi phát lại.
+\subsection{Giới hạn khi đếm đối tượng}
+Các đối tượng bị che khuất hoặc chỉ xuất hiện ở mép ảnh dễ bị bỏ sót. Ngược lại, nhiều hộp cùng phủ một đối tượng có thể làm tăng số đếm. Giao diện cần cho phép đối chiếu hộp bao với khung hình gốc. Kết quả 6/6 ở QA phản ánh cả thao tác kiểm tra của người dùng và khả năng hỗ trợ của hệ thống.
+\subsection{Chi phí duyệt theo thời gian}
+Để ước lượng số ảnh cần xem, nhóm lấy hợp các cửa sổ quanh mười kết quả đầu của nhánh Sum bật xếp hạng lại. Gọi $\mathcal{D}$ là toàn bộ 5000 mã có mốc thời gian. Với bán kính $w$ giây, tập ảnh có thể tiếp cận là
+\begin{equation}
+U_q(w)=\bigcup_{v\in L_q[1:10]}
+\{u\in\mathcal{D}: |t_u-t_v|\le w\}.
+\end{equation}
+Một ảnh nằm trong nhiều cửa sổ chỉ được tính một lần. Nhóm dùng giờ và số giây trong giờ để tính thời điểm tuyệt đối, nhờ đó giữ được các cặp ở hai phía của ranh giới giờ. Mỗi câu đóng góp một kích thước tập $|U_q(w)|$ và một chỉ báo $G_q\cap U_q(w)\ne\emptyset$.
+
+\begin{table}[!t]
+\caption{Độ phủ và số ảnh phân biệt trong cửa sổ thời gian}\label{tab:cost}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Mốc nộp}&\multicolumn{2}{c}{H6}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$w$ (s)& Số câu & Trung vị ảnh & Số câu & Trung vị ảnh\\\midrule
+0&4&10&10&10\\
+7&6&19&10&20\\
+15&7&32.5&10&32\\
+30&7&55.5&11&52.5\\
+60&8&94.5&13&95\\
+90&10&130.5&14&125.5\\
+120&10&179&14&158.5\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Ở mốc nộp, hai câu KIS11 và KIS14 có ảnh đúng cách kết quả gần nhất bốn giây. KIS02 cần tám giây. Ba trường hợp giải thích toàn bộ mức tăng từ bốn lên bảy câu khi mở rộng 15 giây. Tăng gấp đôi bán kính lên 30 giây chưa giúp tìm thêm câu nào dù trung vị số ảnh tăng từ 32.5 lên 55.5. KIS12 là câu tiếp theo đạt ngưỡng với khoảng cách 55 giây.
+
+Từ 60 đến 90 giây, KIS08 và KIS04 lần lượt được bao phủ ở khoảng cách 69 và 74 giây. Khi tăng từ 90 lên 120 giây, trung vị tăng thêm 48.5 ảnh nhưng số câu giữ nguyên. Ở H6 cũng có một đoạn tương tự từ 90 đến 120 giây. Kết quả này cho thấy lợi ích của cửa sổ rộng tập trung vào một số câu cụ thể.
+
+Với KIS04, ảnh đúng ở hạng 142 theo truy vấn H6 vẫn có thể nằm gần một ảnh trong mười kết quả đầu về thời gian. Hai quan sát này cùng đúng vì một phép đo xét vị trí theo điểm và phép kia xét thời điểm chụp. Để tận dụng cơ hội này, người dùng còn phải chọn đúng cụm thời gian và duyệt đủ xa trong cụm đó.
+
+Trong cả hai điều kiện, kích thước tập là số ảnh tối đa cần kiểm tra nếu duyệt hết vùng mở rộng sau khi loại trùng. Người dùng có thể dừng sớm khi tìm được ảnh đích. Nhật ký hiện có không ghi đủ thứ tự xem từng ảnh để ước lượng thời gian dừng. Bảng~\ref{tab:cost} vì thế mô tả quy mô vùng tìm kiếm, không quy đổi số ảnh thành số giây thao tác.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node at (23, 47) {(a) Mốc nộp};
+\draw[black!25] (0, 10.4)--(46, 10.4);\node[anchor=east] at (0, 10.4) {4};
+\draw[black!25] (0, 20.8)--(46, 20.8);\node[anchor=east] at (0, 20.8) {8};
+\draw[black!25] (0, 31.200000000000003)--(46, 31.200000000000003);\node[anchor=east] at (0, 31.200000000000003) {12};
+\draw[black!25] (0, 41.6)--(46, 41.6);\node[anchor=east] at (0, 41.6) {16};
+\draw (0.00, 0)--++(0,-1);\node at (0.00,-3.5) {10};
+\draw (8.36, 0)--++(0,-1);\node at (8.36,-3.5) {30};
+\draw (16.73, 0)--++(0,-1);\node at (16.73,-3.5) {50};
+\draw (29.27, 0)--++(0,-1);\node at (29.27,-3.5) {80};
+\draw (37.64, 0)--++(0,-1);\node at (37.64,-3.5) {100};
+\draw (46.00, 0)--++(0,-1);\node at (46.00,-3.5) {120};
+\draw (0, 42)--(0, 0)--++(46, 0);
+\draw[chinh,very thick] (0, 10.40) -| (1.25, 13.00) -| (1.67, 15.60) -| (2.93, 18.20) -| (5.44, 20.80) -| (7.11, 23.40) -| (19.24, 26.00) -- (46, 26.00);
+\draw[nhan,densely dashed,thick,preaction={draw=white,line width=1.4pt}] (0, 10.40) -| (2.09, 13.00) -| (2.51, 15.60) -| (3.76, 18.20) -| (22.58, 20.80) -| (26.76, 23.40) -- (46, 23.40);
+\node at (80, 47) {(b) Đủ sáu gợi ý};
+\draw[black!25] (57, 10.4)--(103, 10.4);\node[anchor=east] at (57, 10.4) {4};
+\draw[black!25] (57, 20.8)--(103, 20.8);\node[anchor=east] at (57, 20.8) {8};
+\draw[black!25] (57, 31.200000000000003)--(103, 31.200000000000003);\node[anchor=east] at (57, 31.200000000000003) {12};
+\draw[black!25] (57, 41.6)--(103, 41.6);\node[anchor=east] at (57, 41.6) {16};
+\draw (57.00, 0)--++(0,-1);\node at (57.00,-3.5) {10};
+\draw (65.36, 0)--++(0,-1);\node at (65.36,-3.5) {30};
+\draw (73.73, 0)--++(0,-1);\node at (73.73,-3.5) {50};
+\draw (86.27, 0)--++(0,-1);\node at (86.27,-3.5) {80};
+\draw (94.64, 0)--++(0,-1);\node at (94.64,-3.5) {100};
+\draw (103.00, 0)--++(0,-1);\node at (103.00,-3.5) {120};
+\draw (57, 42)--(57, 0)--++(46, 0);
+\draw[chinh,very thick] (57, 26.00) -| (64.11, 28.60) -| (65.36, 31.20) -| (76.65, 33.80) -| (83.76, 36.40) -- (103, 36.40);
+\draw[nhan,densely dashed,thick,preaction={draw=white,line width=1.4pt}] (57, 26.00) -| (73.31, 28.60) -| (74.15, 31.20) -| (85.44, 33.80) -- (103, 33.80);
+\node at (137, 47) {(c) Năm ô};
+\draw[black!25] (114, 10.4)--(160, 10.4);\node[anchor=east] at (114, 10.4) {4};
+\draw[black!25] (114, 20.8)--(160, 20.8);\node[anchor=east] at (114, 20.8) {8};
+\draw[black!25] (114, 31.200000000000003)--(160, 31.200000000000003);\node[anchor=east] at (114, 31.200000000000003) {12};
+\draw[black!25] (114, 41.6)--(160, 41.6);\node[anchor=east] at (114, 41.6) {16};
+\draw (114.00, 0)--++(0,-1);\node at (114.00,-3.5) {10};
+\draw (122.36, 0)--++(0,-1);\node at (122.36,-3.5) {30};
+\draw (130.73, 0)--++(0,-1);\node at (130.73,-3.5) {50};
+\draw (143.27, 0)--++(0,-1);\node at (143.27,-3.5) {80};
+\draw (151.64, 0)--++(0,-1);\node at (151.64,-3.5) {100};
+\draw (160.00, 0)--++(0,-1);\node at (160.00,-3.5) {120};
+\draw (114, 42)--(114, 0)--++(46, 0);
+\draw[chinh,very thick] (114, 23.40) -| (115.67, 28.60) -| (119.85, 31.20) -| (124.87, 33.80) -| (128.64, 36.40) -| (141.60, 39.00) -| (155.40, 41.60) -- (160, 41.60);
+\draw[nhan,densely dashed,thick,preaction={draw=white,line width=1.4pt}] (114, 23.40) -| (117.76, 28.60) -| (131.56, 31.20) -| (137.00, 33.80) -| (159.58, 36.40) -- (160, 36.40);
+\draw[chinh,very thick] (0,-10)--++(10, 0);\node[anchor=west] at (11,-10) {Theo điểm};
+\draw[nhan,densely dashed,thick] (48,-10)--++(10, 0);\node[anchor=west] at (59,-10) {Theo thời gian};
+\node[anchor=east] at (160,-10) {Ngân sách xem ảnh};
+\end{tikzpicture}
+\caption{Số câu trong 16 câu KIS có ít nhất một ảnh đích khi tăng ngân sách từ 10 đến 120 ảnh. Cả ba đầu vào dùng Sum và bật xếp hạng lại. Hai đường cùng xuất phát từ mười ảnh đầu. Các đoạn trùng nhau biểu thị cùng số câu, có thể khác mã câu.}
+\label{fig:budget}
+\end{figure*}
+
+\subsection{So sánh với cùng ngân sách xem ảnh}
+Mở rộng mười kết quả đầu thêm 120 giây cho phép xem trung vị 179 ảnh tại mốc nộp. Vì thế, so sánh trực tiếp độ phủ của tập này với mười ảnh đầu sẽ gộp hai tác động, gồm cách chọn ảnh và số ảnh được xem. Nhóm thực hiện thêm một phép mô phỏng trên nhật ký đã lưu để giữ cố định số ảnh.
+
+Cách thứ nhất duyệt theo điểm từ hạng 1 đến hạng $B$. Cách thứ hai giữ nguyên mười ảnh đầu rồi lần lượt bổ sung ảnh gần nhất về thời gian với một trong mười ảnh đó. Cụ thể, với mỗi mã $u$ chưa được chọn, nhóm tính
+\begin{equation}
+ (d_u,j_u)=\min_{1\le j\le10}
+ \bigl(|t_u-t_{L_q[j]}|,j\bigr).
+\end{equation}
+Phép lấy nhỏ nhất so sánh khoảng cách trước rồi đến hạng của mốc. Các ảnh được sắp theo $(d_u,j_u,t_u,\mathrm{ID}_u)$ cho đến khi đủ $B$ mã phân biệt. Mỗi mốc giữ nguyên trong suốt phép duyệt để tránh việc một ảnh mới đưa quá trình tìm kiếm sang cụm khác. Tập ảnh đích chỉ tham gia ở bước chấm.
+
+Với cách thứ nhất, nhóm đọc hạng hợp lệ đầu tiên trong tệp ghép cặp. Với cách thứ hai, nhóm dùng mười mã từ nhật ký phát lại và thời gian trong danh sách khung. Ở $B=10$, hai cách trùng danh sách theo định nghĩa. Mốc nộp, H6 và truy vấn năm ô là ba đầu vào riêng. Hình~\ref{fig:budget} biểu diễn số câu có ảnh đích ở từng mức ngân sách.
+
+\begin{table}[!t]
+\caption{Độ phủ tại mốc nộp với cùng số ảnh được xem}\label{tab:budget}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Ảnh & Theo điểm & Lân cận & Riêng điểm & Riêng lân cận\\\midrule
+10 & 4 & 4 & 0 & 0\\
+20 & 7 & 7 & 2 & 2\\
+30 & 9 & 7 & 3 & 1\\
+50 & 9 & 7 & 3 & 1\\
+100 & 10 & 9 & 3 & 2\\
+120 & 10 & 9 & 3 & 2\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Tại mốc nộp, mỗi cách đạt 7/16 câu với 20 ảnh, nhưng chỉ có năm câu chung. Duyệt theo điểm tìm thêm KIS01 và KIS08. Duyệt theo thời gian tìm thêm KIS11 và KIS14. Khi tăng lên 50 ảnh, danh sách theo điểm đã chứa KIS14 ở hạng 23 và KIS07 ở hạng 27. Phía lân cận vẫn chỉ có bảy câu. Hai cột cuối Bảng~\ref{tab:budget} cho biết số câu có ảnh đích ở một cách và không có ở cách kia.
+
+KIS12 là trường hợp vùng lân cận có lợi. Ở H6, danh sách theo điểm thiếu ảnh đích trong 120 ảnh, còn phép duyệt thời gian gặp ảnh đích ở vị trí 49. KIS04 cho thấy giới hạn ngược lại. Khoảng cách từ ảnh gần nhất đến ảnh đích là 74 giây, nhưng nếu mở rộng đều quanh cả mười mốc thì phải đến ảnh thứ 136 mới gặp ảnh đích. Khoảng cách nhỏ theo thời gian vẫn có thể tương ứng với nhiều thao tác khi có nhiều mốc.
+
+Khi dùng năm ô, danh sách theo điểm có ảnh đích cho cả 16 câu tại $B=120$, còn cách duyệt thời gian có 14. Đảo thứ tự ưu tiên sớm và muộn giữa hai ảnh cùng khoảng cách và cùng mốc không làm thay đổi tổng số câu ở sáu mức ngân sách trong bảng, trên cả ba đầu vào. Tuy nhiên, thứ tự ảnh trong từng câu có thể khác.
+
+Kết quả giới hạn lợi ích có thể quy cho chiến lược mở rộng đều. Người dùng có thể chọn một mốc giàu thông tin rồi tập trung toàn bộ lượt xem vào đó. Phép mô phỏng không biết mốc mà người dùng sẽ chọn, cũng không tính thời gian đọc một ảnh đông người so với một ảnh trống. Thử nghiệm tiếp theo cần ghi nhận mốc được mở, hướng duyệt, số mã đã hiển thị và thời điểm dừng để so sánh chiến lược có người điều khiển với hai đường cơ sở này.
+
+\subsection{Thời gian phản hồi khi phát lại}
+Nhóm tách thời lượng xử lý một lượt tìm khỏi thời gian từ lúc bắt đầu lượt tìm đến khi nộp. Bảng~\ref{tab:latency} tổng hợp trường thời lượng của 332 lượt tìm theo độ sâu và trạng thái xếp hạng lại. Phân vị 90 được nội suy tuyến tính trên dãy thời lượng đã sắp xếp. Các lượt ở độ sâu 500 tập trung vào chẩn đoán hai câu khó, nên có thành phần truy vấn khác nhóm 120.
+
+\begin{table}[!t]
+\caption{Thời lượng tìm kiếm trong nhật ký phát lại}\label{tab:latency}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rlrrr@{}}
+\toprule
+Độ sâu & Xếp lại & Lượt & Trung vị (s) & P90 (s)\\\midrule
+120 & Tắt & 156 & 3.28 & 11.60\\
+120 & Bật & 156 & 1.76 & 3.14\\
+500 & Tắt & 10 & 2.19 & 5.79\\
+500 & Bật & 10 & 2.37 & 3.22\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Ở độ sâu 120, nhánh bật có trung vị thấp hơn nhánh tắt. Tuy nhiên, hai nhánh chạy thành hai khối liên tiếp, nhánh tắt chạy trước. Trạng thái bộ nhớ đệm, quá trình nạp mô hình và tải máy có thể thay đổi giữa hai khối. Chênh lệch quan sát được chưa xác định chi phí riêng của bộ xếp hạng lại. Ở độ sâu 500, thứ tự trung vị đảo chiều và mỗi khối chỉ có mười lượt.
+
+Một phép đo tiếp theo cần làm nóng cả hai cấu hình, đảo thứ tự chạy trong từng cặp và lặp lại trên cùng thiết bị. Đo riêng thời gian mã hóa, tìm ứng viên và tính điểm lại sẽ giúp xác định thành phần gây chậm. Với truy vấn tương tác, cần theo dõi cả các lượt phản hồi chậm vì chúng có thể chiếm phần lớn thời gian còn lại trước khi gợi ý kế tiếp xuất hiện.
+
+\subsection{Giới hạn của phép đánh giá}
+Độ phủ lân cận tại mốc nộp tăng từ 4/16 lên 10/16, tương ứng 37.5 điểm phần trăm. Đây là số câu có ít nhất một ảnh đích nằm trong vùng có thể duyệt. Phép đo chưa tính thời gian cần để xem từng ảnh, độ tương đồng giữa các khung kế tiếp hoặc quyết định chuyển sang một cụm khác. Vì vậy, không thể quy sáu cơ hội tăng thêm cho sáu lượt nộp đúng trong kỳ thi.
+
+Trọng số kênh khi thi được chỉnh tay và không được lưu. Phép phát lại vì thế không tái tạo đúng cấu hình của từng lượt tìm trong kỳ thi.
+
+Các truy vấn phát lại chia sẻ cùng camera, không gian và tập người. Tính lặp lại này giúp khai thác từ điển vị trí và định danh nhưng cũng giới hạn khả năng khái quát sang căn phòng mới. Ngoài ra, khi người dùng có nhiều gợi ý hơn, cả nội dung lẫn cách chia ô có thể thay đổi. Chênh lệch từ H1 đến H6 phản ánh toàn bộ thay đổi đầu vào, chưa cô lập tác dụng riêng của mỗi gợi ý.
+
+\section{Hướng phát triển và tiêu chí đánh giá}
+\subsection{Giữ ứng viên có bằng chứng riêng}
+KIS04 có ảnh đúng ở đầu kênh chữ nhưng nằm ngoài danh sách gộp tại H6. Có thể dành một phần ngân sách cho các mã đứng đầu từng kênh trước khi điền phần còn lại theo điểm gộp. Mã đã xuất hiện ở hai kênh được giữ một lần. Để tránh việc tăng số ảnh tự làm tăng độ phủ, hai phương án phải trả cùng số mã. Chỉ tiêu chính là số câu có ảnh đích trong 50 ảnh đầu, kèm số câu được thêm và số câu bị mất.
+
+Một hướng khác là điều chỉnh $\alpha$ theo mức đồng thuận giữa các ô và độ đầy đủ của quan hệ. Các dấu hiệu có thể dùng trước khi biết ảnh đích gồm độ giao giữa các danh sách đầu, số ô có ràng buộc người và tỷ lệ ứng viên có quan hệ phù hợp. Mọi ngưỡng cần được chọn trên tập phát triển riêng. Dùng chính KIS02 hoặc KIS04 để vừa đặt ngưỡng vừa báo cáo hiệu quả sẽ thiên lệch về những lỗi đã biết.
+
+\subsection{Chọn mốc và kiểm tra biên sự kiện}
+Dải ảnh theo thời gian giúp định vị những thay đổi nhỏ ở biên sự kiện. Có thể ưu tiên đánh dấu các khung mà số người hoặc trạng thái đồ vật thay đổi giữa hai thời điểm liên tiếp.
+
+Để kiểm tra tác dụng của thay đổi này, có thể so sánh ba giao diện trên cùng danh sách đầu gồm lưới theo điểm, dải lân cận cố định và dải có đánh dấu chuyển trạng thái. Thứ tự giao diện cần được luân phiên giữa người tham gia. Cần tránh cho một người xem lại đúng câu đã giải trên giao diện khác. Ngoài tỷ lệ đúng, nhóm đề xuất đo số ảnh đã xem, thời gian tới lần nộp thành công đầu tiên và số lượt sai trước đó.
+
+\subsection{Chi phí khi mở rộng tập ảnh}
+Giả sử mỗi ảnh lưu một vector toàn cảnh và 15 vector vùng, mỗi vector có $D=1536$ phần tử. Với $N$ ảnh và $b$ byte mỗi phần tử, dung lượng phần vector là $M=N\times16\times D\times b$. Bảng~\ref{tab:memory} dùng GB thập phân và chưa tính vector người, văn bản, ảnh gốc, cấu trúc tìm kiếm hay bộ nhớ tạm. Đây là phép tính dung lượng lý thuyết cho một phương án lưu trữ.
+
+\begin{table}[!t]
+\caption{Dung lượng vector hình ước tính (GB)}\label{tab:memory}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Số ảnh & 32 bit & 16 bit & 8 bit\\\midrule
+5\,000 & 0.492 & 0.246 & 0.123\\
+100\,000 & 9.830 & 4.915 & 2.458\\
+1\,000\,000 & 98.304 & 49.152 & 24.576\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Ở một triệu ảnh, riêng vector toàn cảnh 16 bit chiếm khoảng 3.072 GB. HNSW tổ chức các vector thành đồ thị láng giềng nhiều tầng~\cite{hnsw}. Một lựa chọn khác là IVF-PQ, dùng chỉ mục đảo để thu hẹp tập tìm và lượng tử hóa tích để lưu mã ngắn cho từng vector~\cite{pq}. Sau khi tìm gần đúng trên toàn cảnh, hệ thống có thể đọc vector vùng theo mã của ứng viên. Chi phí đọc giảm khi thu hẹp tập ứng viên, nhưng ảnh chứa một vật nhỏ có thể bị loại từ vòng toàn cảnh. Cần đo tỷ lệ giữ ảnh đích sau bước này theo nhóm câu về người, vật nhỏ và toàn cảnh trước khi so sánh độ trễ.
+
+Nếu chia kho theo ngày và camera, một truy vấn không có thông tin thời gian cần tìm trên nhiều phần. Thứ hạng trong từng phần chưa chắc phản ánh cùng mức tương đồng. Một phương án là lấy một tập ứng viên từ mỗi phần rồi tính lại điểm bằng cùng bộ mã hóa. Phép so sánh với tìm toàn bộ cần báo cáo cả bộ nhớ cực đại và thời gian phản hồi ở phân vị 95, gồm thời gian đọc đặc trưng từ đĩa.
+
+\subsection{Mở rộng sang video}
+Với video liên tục, cần lưu thời điểm bắt đầu và kết thúc của sự kiện cùng các khung đại diện. Trong một cảnh quay cố định, nhiều hành động thay đổi mà không có chuyển cảnh. Vì vậy, bộ phát hiện chuyển cảnh cần kết hợp với tín hiệu thay đổi tư thế, tương tác và trạng thái đồ vật. Âm thanh và chữ xuất hiện trong video có thể bổ sung hai nguồn tìm kiếm nếu dữ liệu có các tín hiệu này.
+
+Đối với câu yêu cầu một đoạn, nhóm đề xuất đo tỷ lệ giao trên hợp giữa hai khoảng thời gian dự đoán và tham chiếu. Đối với câu hỏi về thứ tự, cần kiểm tra thêm chủ thể và thứ tự các mốc. Một đoạn dài có thể chứa cả hai hành động nhưng vẫn gán nhầm người thực hiện. Những đề xuất này cần một tập video có nhãn thời gian riêng trước khi đánh giá.
+
+\section{Khả năng tái lập kết quả}
+\subsection{Đối chiếu bài thi}
+Nhóm đối chiếu bảng kết quả từng câu với lịch sử nộp theo mã câu và số thứ tự lần thử. Thời gian giải được tính bằng thời điểm đầu tiên có phán quyết đúng trừ thời điểm mở câu. Với hai câu không có phán quyết đúng, nhóm giữ điểm 0 khi tính bình quân và để trống thời gian giải. Theo cách này, tổng số lượt trong Hình~\ref{fig:attempts} bằng tổng số lần thử của 22 dòng kết quả.
+
+Nhóm kiểm tra tổng số lượt nộp, thời gian và điểm theo hai loại nhiệm vụ. Các chỉ số ở cấp đội được tính từ toàn bộ 22 dòng, bao gồm các dòng có điểm bằng 0.
+
+\subsection{Đối chiếu phép phát lại}
+Với mỗi cấu hình, nhóm lưu hạng trước và sau khi xếp lại. Tỷ lệ trong mười vị trí đầu được tính bằng cách đếm số trường hợp có hạng không quá 10 rồi chia cho tổng số trường hợp.
+
+Bảng hạng ghép cặp gồm 80 dòng cho năm cấu hình trên 16 câu. Khi tính nghịch đảo hạng, ô thiếu do ảnh nằm ngoài danh sách nhận giá trị 0. Khi kiểm tra ảnh hưởng của một câu, nhóm bỏ cả hai hạng tương ứng trước khi lấy trung bình. Các bảng được tính từ giá trị chưa làm tròn, nên hiệu của hai số hiển thị có thể lệch một đơn vị ở chữ số cuối.
+
+\href{https://github.com/JH111334/ds314-castle5000}{Kho mã nguồn của nhóm} cung cấp bảng điểm, thứ hạng và chương trình kiểm tra. Tệp \texttt{evaluation/summary.py} tính điểm trung bình và MRR từ CSV. Tệp \texttt{evaluation/verify\_t4.py} đối chiếu thứ tự kết quả trên hai môi trường GPU.
+
+\subsection{Phạm vi kiểm chứng của các phép đo}
+Các phép đo hình học sử dụng tọa độ hộp từ danh sách người và hai tập cửa sổ. Phân bố mật độ người sử dụng trường số đếm của STRUCT, còn độ lặp của hoạt động sử dụng nhãn trên nút người trong đồ thị. Việc thay nguồn giữa các phép đo làm thay đổi mẫu số. Đặc biệt, các hộp thiếu tên vẫn tham gia phép đo diện tích nhưng không cung cấp bằng chứng xác định nhân vật.
+
+Khả năng duyệt theo thời gian được đo trên toàn bộ 5.000 ảnh. Giữ nguyên danh mục ảnh giúp các phép so sánh dùng chung trục thời gian.
+
+Các bảng thời gian và độ phủ là thống kê lưu tại thời điểm đo. Từ CSV đi kèm có thể tính lại điểm và MRR theo cấu hình. Thời gian phản hồi phụ thuộc phần cứng và tải hệ thống.
+
+\subsection{Độ ổn định trên hai máy chủ Tesla T4}
+Nhóm kiểm tra xem cùng một truy vấn có trả về cùng thứ tự ảnh khi chuyển từ Kaggle sang Modal hay không. Hai máy chủ chạy cùng phiên bản mã nguồn với Transformers 4.57.6. Kaggle dùng PyTorch 2.11.0 với CUDA 13.0, còn Modal dùng PyTorch 2.8.0 với CUDA 12.8. Mỗi máy chủ nạp đủ 5000 ảnh, 4950 mô tả, 4950 đồ thị tương tác và hai bộ vector người 1152 và 1536 chiều. SPLADE dùng từ điển dự phòng với trọng số bằng 0.
+
+Nhóm giữ nguyên hai gợi ý “a man in a blue shirt” và “washing dishes near the sink” trong sáu lượt tìm ở Bảng~\ref{tab:t4}. Mỗi lượt trả về 120 mã ảnh phân biệt. Khi đối chiếu theo vị trí, cả sáu cặp danh sách đều trùng nhau từ hạng 1 đến hạng 120.
+
+\begin{table}[!ht]
+\caption{Thời gian xử lý và số vị trí trùng khớp trên hai máy chủ Tesla T4}\label{tab:t4}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Lượt tìm & Kaggle (ms) & Modal (ms) & Trùng hạng\\\midrule
+Hình & 257.1 & 221.8 & 120/120\\
+Chữ & 265.1 & 226.1 & 120/120\\
+Sum & 359.8 & 264.3 & 120/120\\
+Sum xếp lại & 372.2 & 637.1 & 120/120\\
+Geo xếp lại & 372.5 & 266.2 & 120/120\\
+Sum lặp lại & 900.9 & 262.1 & 120/120\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Trên cả hai máy chủ, khi bật xếp hạng lại với $\alpha=0.35$ cho Sum, 47 trong 50 vị trí đầu thay đổi. Tập 50 ảnh đầu và thứ tự từ hạng 51 đến 120 giữ nguyên. Sau lượt Geo, nhóm tắt xếp hạng lại và trở về Sum. Cả hai máy chủ đều khôi phục đúng thứ tự ban đầu.
+
+Hai lượt Sum trên Kaggle trả cùng kết quả nhưng mất 359.8 và 900.9~ms. Mỗi số đo là thời gian xử lý một lượt tại máy chủ. Một cặp gợi ý chưa đủ để so sánh tốc độ hai nền tảng hay đánh giá độ chính xác truy hồi. Nhóm lưu \href{https://github.com/JH111334/ds314-castle5000/tree/main/evaluation/results}{kết quả} từng lượt kèm mã băm của danh sách có thứ tự để đối chiếu độc lập.
+
+\section{Khai báo sử dụng công cụ AI}
+Bảng~\ref{tab:ai} phân biệt việc sử dụng AI để chuẩn bị dữ liệu, phát triển phần mềm và trình bày kết quả. Các mô hình truy hồi và nhận dạng được mô tả ở phần phương pháp.
+
+\begin{table}[!t]
+\caption{Vai trò của các công cụ AI}\label{tab:ai}
+\centering\footnotesize
+\begin{tabular}{@{}p{20mm}p{62mm}@{}}
+\toprule
+Công cụ & Phần việc\\\midrule
+Qwen3-VL-4B & Thử sinh mô tả ảnh trong bước xử lý dữ liệu ban đầu. Số người trong STRUCT lấy từ Florence-2.\\[1mm]
+Qwen3.5-9B & Suy ra tương tác người--vật và người--người dựa trên ảnh và các vị trí do YOLO11x-Pose cung cấp.\\[1mm]
+Codex & Nghiên cứu kỹ thuật truy hồi, so sánh phương án theo thời gian, bộ nhớ GPU và tài nguyên tính toán. Viết lại và sửa lỗi mô tả theo lô, hỗ trợ lập trình, kiểm thử, phân tích nhật ký và tính lại các chỉ số. Hỗ trợ soạn thảo báo cáo, công thức, bảng và hình.\\[1mm]
+Claude & Hỗ trợ viết mã cho từ điển, thuộc tính và định danh người. Hỗ trợ xây dựng truy vấn đánh giá, đếm người trên 27 khung đối chiếu, tổng hợp mã, tính lại bảng, rà soát lỗi, biên tập báo cáo và slide. Soạn nháp Mục~II và tìm tài liệu.\\[1mm]
+Antigravity & Hỗ trợ tích hợp mã nguồn và tổng hợp tài liệu thuyết trình của nhóm.\\\bottomrule
+\end{tabular}
+\end{table}
+
+Bản nộp bổ sung quy trình tạo mô tả tiếng Việt bằng Qwen3-VL-30B-A3B-Instruct~\cite{qwen30}. Quy trình lưu mã ảnh, mã băm của ảnh và lời nhắc và kết quả theo từng khung. Nhóm đã kiểm tra việc ghép 4950 khung sinh hoạt và tách 50 bảng màu. Các kết quả truy hồi trong báo cáo sử dụng chỉ mục lưu từ kỳ thi. Chưa có kết quả thực nghiệm thay thế mô tả bằng đầu ra của mô hình 30B.
+
+Nhóm dùng điểm của giảng viên và phản hồi DRES để đối chiếu kết quả thi. Nhãn do AI hỗ trợ tạo, kể cả phần đếm người trên mẫu nhỏ, có thể sai và không tương đương với đánh giá độc lập của con người.
+
+\section{Kết luận}
+Nhóm xây dựng hệ thống truy vấn trên 5000 ảnh, kết hợp đặc trưng thị giác theo vùng, mô tả tiếng Việt, định danh người và quan hệ tương tác. Kết quả thi đạt 20/22 câu, trong đó 16 câu đúng ngay lần nộp đầu. Nhóm đứng đầu nhờ tốc độ và số lần nộp sai thấp, rõ nhất ở 11 câu khó. Trên 16 câu KIS phát lại, ảnh hưởng của bước xếp hạng lại phụ thuộc vào cách gộp và lượng thông tin sẵn có. Với Sum tại mốc nộp, số câu có ảnh đích trong mười vị trí đầu giữ nguyên ở bốn câu. Mở rộng lân cận đến 120 giây cho phép tiếp cận ảnh đích của thêm sáu câu.
+
+Trên 12\,793 hộp người, chuyển từ chín vùng theo độ sâu sang 15 cửa sổ theo vị trí và bề mặt làm tỷ lệ hộp nằm trọn trong một vùng tăng từ 48.90\% lên 90.24\%. Tỷ lệ này đo khả năng giữ cơ thể trong vùng cắt. Để xác định mức đóng góp vào kết quả thi cần giữ nguyên bộ mã hóa và truy vấn khi thay bố trí cửa sổ.
+
+Kết quả phát lại cho thấy lợi ích của bước xếp hạng lại phụ thuộc mạnh vào từng câu. Ở H6, mức tăng do KIS02 lớn hơn tổng mức tăng MRR của Sum. Trong khi đó, ở mốc nộp, cả Sum và Geo đều giảm MRR khi bật xếp hạng lại. Trên tập câu này, điều đáng ưu tiên là giữ lại những ứng viên có bằng chứng riêng từ từng kênh và giúp người dùng nhận ra thời điểm hành động thay đổi.
+
+Khi giới hạn số ảnh được xem, duyệt đều theo thời gian chưa cho độ phủ cao hơn danh sách theo điểm tại các ngân sách khảo sát ở mốc nộp. Hai cách tìm được các tập câu khác nhau. KIS12 cho thấy giá trị của ảnh kế cận khi ảnh đích nằm ngoài danh sách, còn KIS03 cho thấy nhiều ảnh gần nhau vẫn cần được phân biệt theo trạng thái. Khi thi, nhóm chọn cách duyệt theo từng câu, nên phép mô phỏng với hai cách duyệt cố định chưa phản ánh hết thao tác thực tế. Kết quả này đặt ưu tiên vào việc giữ nhiều nguồn ứng viên, giải thích vì sao ảnh được xếp cao và hỗ trợ người dùng kiểm tra biên sự kiện.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\footnotesize
+\raggedright
+\bibitem{siglip} M. Tschannen et al., “SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features,” \href{https://arxiv.org/abs/2502.14786}{\textit{arXiv:2502.14786}}, 2025.
+\bibitem{radio} M. Ranzinger, G. Heinrich, J. Kautz, and P. Molchanov, “AM-RADIO: Agglomerative Vision Foundation Model -- Reduce All Domains Into One,” \href{https://arxiv.org/abs/2312.06709}{\textit{arXiv:2312.06709}}, 2023.
+\bibitem{bm25} S. Robertson and H. Zaragoza, “The Probabilistic Relevance Framework: BM25 and Beyond,” \textit{Foundations and Trends in Information Retrieval}, vol. 3, no. 4, pp. 333--389, 2009, \href{https://doi.org/10.1561/1500000019}{doi: 10.1561/1500000019}.
+\bibitem{splade} T. Formal, B. Piwowarski, and S. Clinchant, “SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking,” \href{https://arxiv.org/abs/2107.05720}{\textit{arXiv:2107.05720}}, 2021.
+\bibitem{bge} J. Chen, S. Xiao, P. Zhang, K. Luo, D. Lian, and Z. Liu, “M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation,” \href{https://arxiv.org/abs/2402.03216}{\textit{arXiv:2402.03216}}, 2024.
+\bibitem{rrf} G. V. Cormack, C. L. A. Clarke, and S. Buettcher, “Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods,” in \textit{Proc. SIGIR}, 2009, pp. 758--759, \href{https://doi.org/10.1145/1571941.1572114}{doi: 10.1145/1571941.1572114}.
+\bibitem{hnsw} Y. A. Malkov and D. A. Yashunin, “Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs,” \href{https://arxiv.org/abs/1603.09320}{\href{https://arxiv.org/abs/1603.09320}{\textit{arXiv:1603.09320}}}, 2016.
+\bibitem{pq} H. Jégou, M. Douze, and C. Schmid, “Product Quantization for Nearest Neighbor Search,” \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 33, no. 1, pp. 117--128, 2011, \href{https://doi.org/10.1109/TPAMI.2010.57}{doi: 10.1109/TPAMI.2010.57}.
+\bibitem{cradio} M. Ranzinger et al., “C-RADIOv4 (Tech Report),” \href{https://arxiv.org/abs/2601.17237}{\textit{arXiv:2601.17237}}, 2026.
+\bibitem{castle} L. Rossetto et al., “The CASTLE 2024 Dataset: Advancing the Art of Multimodal Understanding,” in \textit{Proc. ACM Multimedia}, 2025, pp. 12629--12635, \href{https://doi.org/10.1145/3746027.3758199}{doi: 10.1145/3746027.3758199}.
+\bibitem{dres} L. Rossetto, R. Gasser, L. Sauter, A. Bernstein, and H. Schuldt, “A System for Interactive Multimedia Retrieval Evaluations,” in \textit{Proc. MultiMedia Modeling (MMM)}, 2021, \href{https://doi.org/10.1007/978-3-030-67835-7_33}{doi: 10.1007/978-3-030-67835-7\_33}.
+\bibitem{vbs} J. Lokoč et al., “Interactive video retrieval in the age of effective joint embedding deep models: lessons from the 11th VBS,” \textit{Multimedia Systems}, vol. 29, no. 6, pp. 3481--3504, 2023, \href{https://doi.org/10.1007/s00530-023-01143-5}{doi: 10.1007/s00530-023-01143-5}.
+\bibitem{florence} B. Xiao et al., “Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks,” in \textit{Proc. CVPR}, 2024, pp. 4818--4829.
+\bibitem{yolo} G. Jocher and J. Qiu, “Ultralytics YOLO11,” version 11.0.0, 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+\bibitem{qwen} Qwen Team, “Qwen3.5-9B,” 2026. [Online]. Available: \url{https://huggingface.co/Qwen/Qwen3.5-9B}
+\bibitem{spladev3} C. Lassance, H. Déjean, T. Formal, and S. Clinchant, “SPLADE-v3: New baselines for SPLADE,” \href{https://arxiv.org/abs/2403.06789}{\textit{arXiv:2403.06789}}, 2024.
+\bibitem{envit5} C. Ngo et al., “MTet: Multi-domain Translation for English and Vietnamese,” \href{https://arxiv.org/abs/2210.05610}{\textit{arXiv:2210.05610}}, 2022.
+\bibitem{vibro} K. Schall, N. Hezel, K. Jung, and K. U. Barthel, “Vibro: Video Browsing with Semantic and Visual Image Embeddings,” in \textit{Proc. MultiMedia Modeling (MMM)}, 2023, pp. 665--670, doi: \href{https://doi.org/10.1007/978-3-031-27077-2_56}{10.1007/978-3-031-27077-2\_56}.
+\bibitem{visione} G. Amato et al., “VISIONE 5.0: Enhanced User Interface and AI Models for VBS2024,” in \textit{Proc. MultiMedia Modeling (MMM)}, 2024, pp. 332--339, doi: \href{https://doi.org/10.1007/978-3-031-53302-0_29}{10.1007/978-3-031-53302-0\_29}.
+\bibitem{memento} N. Alam and Y. Graham, “Memento: a prototype search engine for LSC 2021,” \textit{Multimedia Tools and Applications}, 2023, doi: \href{https://doi.org/10.1007/s11042-023-15067-9}{10.1007/s11042-023-15067-9}.
+\bibitem{vbs22post} K. Schall et al., “Interactive multimodal video search: an extended post-evaluation for the VBS 2022 competition,” \textit{Int. J. Multimedia Information Retrieval}, vol. 13, no. 2, art. 15, 2024, doi: \href{https://doi.org/10.1007/s13735-024-00325-9}{10.1007/s13735-024-00325-9}.
+\bibitem{vbs24} L. Rossetto, K. Schoeffmann, C. Gurrin, J. Lokoč, and W. Bailer, “Results of the 2024 Video Browser Showdown,” \href{https://arxiv.org/abs/2502.15683}{\textit{arXiv:2502.15683}}, 2024.
+\bibitem{qwen30} Qwen Team, “Qwen3-VL-30B-A3B-Instruct,” 2025. [Online]. Available: \url{https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct}
+\end{thebibliography}
+\end{document}

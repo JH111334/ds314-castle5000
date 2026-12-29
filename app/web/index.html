@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyframe search - FinalizingFE</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Thanh tìm kiếm dọc">
+    <div class="side-head">
+      <div id="channel" class="seg full" role="tablist" title="Kênh tìm (phím T)">
+        <button type="button" data-ch="img">Hình</button>
+        <button type="button" data-ch="txt">Chữ</button>
+        <button type="button" data-ch="both">Hình+Chữ</button>
+      </div>
+      <button id="mode" type="button" class="btn strong" title="Đổi loại câu (KIS, TKIS, QA)">TKIS</button>
+    </div>
+
+    <details class="quick-split">
+      <summary>Tách nhanh câu mô tả thành các ô gợi ý</summary>
+      <div class="split-row">
+        <textarea id="expandInput" rows="2" placeholder="Dán câu mô tả dài để tự tách 3-5 ô…" spellcheck="false"></textarea>
+        <button id="expandBtn" type="button" class="btn-mini">Tách ô</button>
+      </div>
+    </details>
+
+    <form id="search" class="side-form" autocomplete="off">
+      <div class="side-guide">Thanh tìm dọc: <code>Enter</code> tìm · <code>Shift+Enter</code> xuống dòng · <code>↑↓</code> đổi ô · <code>Ctrl+Space</code> bật/tắt</div>
+      <div id="subs" class="subs">
+        <div class="subfield">
+          <div class="subhead"><input type="checkbox" class="suben" checked title="Bật/tắt ô gợi ý 1"><span class="subidx">Ô 1</span><span class="spacer"></span><select class="subw" title="Mức quan trọng ô 1 (1.0-1.5×)"><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><button type="button" class="sublang" data-lang="vi" title="Đổi ngôn ngữ ô 1 (VI/EN · Alt+L)">VI</button></div>
+          <textarea class="subinput" rows="2" placeholder="Chủ thể / người: vd thầy Linh ở bồn rửa, hai người đang nói chuyện" spellcheck="false"></textarea>
+        </div>
+        <div class="subfield">
+          <div class="subhead"><input type="checkbox" class="suben" checked title="Bật/tắt ô gợi ý 2"><span class="subidx">Ô 2</span><span class="spacer"></span><select class="subw" title="Mức quan trọng ô 2 (1.0-1.5×)"><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><button type="button" class="sublang" data-lang="vi" title="Đổi ngôn ngữ ô 2 (VI/EN · Alt+L)">VI</button></div>
+          <textarea class="subinput" rows="2" placeholder="Hành động / tương tác (HOI): vd cúi xuống mở tủ lạnh, cầm chảo quay mặt bếp" spellcheck="false"></textarea>
+        </div>
+        <div class="subfield">
+          <div class="subhead"><input type="checkbox" class="suben" checked title="Bật/tắt ô gợi ý 3"><span class="subidx">Ô 3</span><span class="spacer"></span><select class="subw" title="Mức quan trọng ô 3 (1.0-1.5×)"><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><button type="button" class="sublang" data-lang="vi" title="Đổi ngôn ngữ ô 3 (VI/EN · Alt+L)">VI</button></div>
+          <textarea class="subinput" rows="2" placeholder="Vị trí / vật / trang phục: vd áo thun xanh, quần xám, đặt bình nước lên bàn" spellcheck="false"></textarea>
+        </div>
+        <div class="subfield">
+          <div class="subhead"><input type="checkbox" class="suben" checked title="Bật/tắt ô gợi ý 4"><span class="subidx">Ô 4</span><span class="spacer"></span><select class="subw" title="Mức quan trọng ô 4 (1.0-1.5×)"><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><button type="button" class="sublang" data-lang="vi" title="Đổi ngôn ngữ ô 4 (VI/EN · Alt+L)">VI</button></div>
+          <textarea class="subinput" rows="2" placeholder="Pha sau (E2) hoặc chi tiết bổ sung: vd sau đó đi nói chuyện với cô áo trắng" spellcheck="false"></textarea>
+        </div>
+        <div class="subfield">
+          <div class="subhead"><input type="checkbox" class="suben" checked title="Bật/tắt ô gợi ý 5"><span class="subidx">Ô 5</span><span class="spacer"></span><select class="subw" title="Mức quan trọng ô 5 (1.0-1.5×)"><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><button type="button" class="sublang" data-lang="vi" title="Đổi ngôn ngữ ô 5 (VI/EN · Alt+L)">VI</button></div>
+          <textarea class="subinput" rows="2" placeholder="Ngữ cảnh giờ / chi tiết phụ (tuỳ chọn): vd lúc 13 giờ, buổi tối" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <button class="btn-search" type="submit" title="Tìm (Enter)"><span data-icon="search"></span><span>Tìm kiếm</span></button>
+    </form>
+
+    <details id="visualEngineGroup" class="side-group" open>
+      <summary>Model Thị Giác &amp; Phương Thức Vùng <span id="visualDimTag" class="tag-pill">--</span></summary>
+      <div class="side-sliders">
+        <div id="visualBackend" class="seg small full" title="Chuyển trực tiếp giữa C-RADIOv4-H (1536D) và SigLIP2 NaFlex (1152D)">
+          <button type="button" data-vb="c_radio_v4_h_siglip2g">C-RADIOv4-H</button>
+          <button type="button" data-vb="siglip2_naflex">SigLIP2</button>
+        </div>
+        <div id="regionMethod" class="seg small full" title="Cách trích xuất vùng: Crop+Encode (Cách A) hoặc Spatial Feature Map Pooling (Cách B)">
+          <button type="button" data-rm="crop">Cách A · Crop</button>
+          <button type="button" data-rm="spatial">Cách B · Spatial</button>
+        </div>
+        <div id="visualStatusNote" class="muted vis-note">Đang nạp thông tin backend thị giác…</div>
+      </div>
+    </details>
+
+    <details id="visGroup" class="side-group" open>
+      <summary>Người + Vùng + Khung</summary>
+      <div id="visWeightsBox" class="side-sliders">
+        <label class="srow" id="vwRow-person" title="Trọng số nhánh Người (roster + crop visual)">
+          <span>Người</span><input id="vw-person" type="range" min="0" max="2" step="0.05" value="1.20"><b id="vwVal-person">1.20</b>
+        </label>
+        <label class="srow" id="vwRow-region" title="Trọng số nhánh Vùng (15 ô / 9 vùng)">
+          <span>Vùng</span><input id="vw-region" type="range" min="0" max="2" step="0.05" value="0.80"><b id="vwVal-region">0.80</b>
+        </label>
+        <label class="srow" id="vwRow-global" title="Trọng số nhánh Toàn khung">
+          <span>Khung</span><input id="vw-global" type="range" min="0" max="2" step="0.05" value="0.30"><b id="vwVal-global">0.30</b>
+        </label>
+      </div>
+      <div id="lamBox" class="side-sliders" hidden>
+        <label class="srow" title="Tỉ lệ toàn khung : vùng khi Gộp (mặc định 20:80). Phím [ và ]">
+          <span>Khung:Vùng</span>
+          <input id="lam" type="range" min="0" max="1" step="0.1" value="0.8" aria-label="Tỉ lệ vùng khi gộp">
+          <b id="lamVal">20:80</b>
+        </label>
+      </div>
+    </details>
+
+    <details id="rerankGroup" class="side-group" open>
+      <summary>Reranker 2-Stage &amp; HOI-SG <span class="sum-pills"><span id="hoiSgTag" class="tag-pill">HOI:--</span><span id="rerankModeTag" class="tag-pill">sẵn sàng</span></span></summary>
+      <div id="rerankBox" class="side-sliders">
+        <label id="rerankToggleBox" class="toggle-chip wide" title="Bật/tắt Stage-2 Reranker trên Top-N ứng viên">
+          <input id="rerankToggle" type="checkbox" checked>
+          <span>Bật Reranker tầng 2</span>
+        </label>
+        <div class="side-foot-row">
+          <span class="seglabel">Top-N rerank</span>
+          <select id="rerankTopN" class="mini-sel" title="Số ứng viên đầu đưa qua Reranker tầng 2">
+            <option value="30">Top 30</option>
+            <option value="50" selected>Top 50</option>
+            <option value="100">Top 100</option>
+          </select>
+        </div>
+        <label class="srow" id="rerankAlphaRow" title="Mức pha trộn điểm Reranker tầng 2 (0.05-1.00)">
+          <span>Mức Rerank</span>
+          <input id="rerankAlpha" type="range" min="0.05" max="1" step="0.05" value="0.35">
+          <b id="rerankAlphaVal">0.35</b>
+        </label>
+      </div>
+    </details>
+
+    <details id="temporalGroup" class="side-group">
+      <summary>Liên kết thời gian (E1 → E2) <span id="temporalTag" class="tag-pill">tắt</span></summary>
+      <div class="side-sliders">
+        <label class="toggle-chip wide" id="temporalToggleBox" title="Bật khi câu hỏi có diễn biến trước/sau theo thời gian (phím L)">
+          <input id="temporalToggle" type="checkbox">
+          <span>Bật liên kết E1 → E2</span>
+        </label>
+        <div class="side-foot-row">
+          <span class="seglabel">Cửa sổ tối thiểu</span>
+          <select id="temporalMinGap" class="mini-sel" title="Khoảng cách thời gian tối thiểu giữa E1 và E2">
+            <option value="1" selected>1 giây</option>
+            <option value="3">3 giây</option>
+            <option value="5">5 giây</option>
+            <option value="10">10 giây</option>
+            <option value="15">15 giây</option>
+            <option value="30">30 giây</option>
+          </select>
+        </div>
+        <div class="side-foot-row">
+          <span class="seglabel">Cửa sổ tối đa</span>
+          <select id="temporalMaxGap" class="mini-sel" title="Khoảng cách thời gian tối đa giữa E1 và E2">
+            <option value="15">15 giây</option>
+            <option value="30">30 giây</option>
+            <option value="60">60 giây</option>
+            <option value="120" selected>120 giây</option>
+            <option value="300">300 giây</option>
+            <option value="600">600 giây</option>
+          </select>
+        </div>
+        <div class="side-foot-row">
+          <span class="seglabel">Mốc trả về</span>
+          <select id="temporalAnchor" class="mini-sel" title="Mặc định trả E1 (mốc đầu) kèm nút nhảy nhanh sang E2">
+            <option value="first" selected>Trả E1 (mốc đầu)</option>
+            <option value="last">Trả E2 (mốc sau)</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <details id="weightsBox" class="side-group" open>
+      <summary>Trọng số Chữ, Người Query &amp; Liên họ <span id="spladeBadge" class="tag-pill"></span></summary>
+      <div class="side-sliders">
+        <label class="srow" id="ws-person_query" title="Đánh trọng số người cao hơn khi tách từ query (0.5-4.0×)">
+          <span>Ng.Query</span>
+          <input id="w-person_query" data-wch="person_query" type="range" min="0.5" max="4" step="0.1" value="2.20" aria-label="Trọng số người từ query">
+          <b id="wv-person_query">2.20</b>
+        </label>
+        <div id="sourceToggles" class="source-stack">
+          <label class="srow wslider" id="ws-struct" title="Trọng số STRUCT tiếng Việt (mặc định 0.65)">
+            <span>STRUCT</span>
+            <input id="w-struct" data-wch="struct" type="range" min="0" max="2" step="0.05" value="0.65" aria-label="Trọng số STRUCT">
+            <b id="wv-struct">0.65</b>
+          </label>
+          <label class="srow wslider" id="ws-bge" title="Trọng số BGE-M3 ngữ nghĩa (mặc định 0.50)">
+            <span>BGE-M3</span>
+            <input id="w-bge" data-wch="bge" type="range" min="0" max="2" step="0.05" value="0.50" aria-label="Trọng số BGE-M3">
+            <b id="wv-bge">0.50</b>
+          </label>
+          <label class="srow wslider" id="ws-splade" title="Trọng số SPLADE-v3 mở rộng thưa (mặc định 0)">
+            <span>SPLADE</span>
+            <input id="w-splade" data-wch="splade" type="range" min="0" max="2" step="0.05" value="0" aria-label="Trọng số SPLADE">
+            <b id="wv-splade">0.00</b>
+          </label>
+          <label class="srow wslider" id="ws-bm25" title="Trọng số BM25 caption + bigram tiếng Việt (mặc định 0.30)">
+            <span>BM25</span>
+            <input id="w-bm25" data-wch="bm25" type="range" min="0" max="2" step="0.05" value="0.30" aria-label="Trọng số BM25">
+            <b id="wv-bm25">0.30</b>
+          </label>
+        </div>
+        <div id="tmWeightBox" class="source-stack">
+          <label class="srow wslider" id="ws-tm" title="Trọng số họ Chữ + Metadata (0.00-1.00; mặc định 0.25)">
+            <span>Chữ+Meta</span>
+            <input id="tmWeightRange" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Trọng số Chữ + Metadata">
+            <b id="tmWeightVal">0.25</b>
+          </label>
+          <div class="seg small full">
+            <span id="tmWeight" class="seg-inner full"><button type="button" data-tmw="0.1">0.1</button><button type="button" data-tmw="0.25">0.25</button><button type="button" data-tmw="0.5">0.5</button></span>
+          </div>
+          <label class="srow wslider" id="ws-siglip2" title="Trọng số kênh Hình (0.00-2.00; mặc định 1.00)">
+            <span>Hình</span>
+            <input id="w-siglip2" data-wch="siglip2" type="range" min="0" max="2" step="0.05" value="1.00" aria-label="Trọng số kênh Hình">
+            <b id="wv-siglip2">1.00</b>
+          </label>
+        </div>
+        <div class="side-actions">
+          <button type="button" id="resetWeightsBtn" class="btn-mini" title="Khôi phục trọng số chuẩn">Mặc định</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="side-foot">
+      <div id="hardFiltersBar" class="side-actions filter-bar">
+        <label id="hardStructBox" class="toggle-chip" title="Lọc giao slot STRUCT (tắt mặc định để tránh rớt ảnh thiếu slot)">
+          <input id="hardStruct" type="checkbox">
+          <span>Lọc STRUCT</span>
+        </label>
+        <label id="hardHourBox" class="toggle-chip" title="Chỉ giữ frame đúng giờ nêu rõ trong query (vd lúc 8 giờ)">
+          <input id="hardHour" type="checkbox">
+          <span>Lọc giờ</span>
+        </label>
+      </div>
+      <div class="side-foot-row">
+        <span class="seglabel">Số ảnh</span>
+        <span id="count" class="seg small" title="Số ảnh trả về mỗi lần tìm">
+          <button type="button" data-k="50">50</button><button type="button" data-k="120">120</button>
+          <button type="button" data-k="200">200</button><button type="button" data-k="500">500</button>
+        </span>
+      </div>
+      <div class="side-foot-row">
+        <span class="seglabel">Gộp câu con</span>
+        <span id="combine" class="seg small" title="Nhân: ảnh phải khớp đều mọi ô. Cộng: một ô rất khớp bù được ô kém (phím G)">
+          <button type="button" data-combine="sum">Cộng</button><button type="button" data-combine="geo">Nhân</button>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="top">
+      <div class="tools">
+        <button id="sidebarToggle" type="button" class="btn icon-only" title="Ẩn/hiện thanh tìm bên trái" aria-label="Ẩn hoặc hiện thanh tìm bên trái"><span data-icon="sliders"></span></button>
+        <span id="visCtrls" class="group">
+          <span id="searchMode" class="seg" title="Cách chấm điểm kênh hình (phím 1-5, Alt+1-5 khi đang gõ)">
+            <button type="button" data-mode="global" title="So với cả khung hình (1)">Toàn khung</button>
+            <button type="button" data-mode="regional" title="So với từng vùng, lấy vùng khớp nhất (2)">Vùng</button>
+            <button type="button" data-mode="fusion" title="Cộng điểm toàn khung và vùng theo tỉ lệ (3)">Gộp</button>
+            <button type="button" data-mode="nguoi" title="So riêng từng người được nhắc trong câu (4)">Người</button>
+            <button type="button" data-mode="hybrid" title="Kết hợp Người + Vùng + Toàn khung theo 3 thanh trượt ưu tiên (5)">Ng+Cảnh</button>
+          </span>
+          <span id="rsetBox" class="seg small" title="Bộ vùng: Cả 2 (9 vùng + 15 ô), 15 cửa sổ hoặc 9 vùng (phím V)">
+            <button type="button" data-rset="both">Cả 2</button><button type="button" data-rset="win15">15 ô</button><button type="button" data-rset="reg9">9 vùng</button>
+          </span>
+        </span>
+        <span class="sep" id="visSep"></span>
+        <button id="refineBtn" type="button" class="btn ghost" title="Giữ các ảnh đang hiện làm ứng viên; câu tìm tiếp theo chỉ xếp hạng trong chúng (F). Backspace quay lại"><span data-icon="filter"></span>Tìm trong kết quả</button>
+        <span class="spacer"></span>
+        <span id="logBadge" class="btn chip" title="Trạng thái ghi nhật ký tìm kiếm &amp; nộp bài JSONL">LOG:--</span>
+        <span id="timer" class="btn chip" title="Thời gian còn lại của câu đang chạy">--</span>
+        <button id="queueBtn" class="btn chip" title="Hàng chờ"><span data-icon="bookmark"></span><span id="queueCount">0</span></button>
+        <button id="dresBtn" class="btn chip" title="Đăng nhập và chọn buổi thi DRES">DRES</button>
+      </div>
+
+      <div class="info">
+        <div id="slots" class="slots" hidden></div>
+        <span id="status" class="status"></span>
+      </div>
+      <div id="trWarn" class="trwarn" hidden></div>
+      <div id="slotWarn" class="slotwarn" hidden></div>
+      <div id="trail" class="trail" hidden></div>
+      <div class="dresline">
+        <span id="taskChip" class="tag-pill" hidden></span>
+        <span id="hint" class="hint">Chưa chọn buổi thi DRES.</span>
+      </div>
+
+      <section id="queuePanel" class="panel" hidden>
+        <div id="queueList" class="queue"></div>
+      </section>
+    </header>
+
+    <main>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty">
+        <p>Thanh tìm kiếm nằm bên <b>cột trái</b>: mỗi hàng là một câu con theo chiều dọc từ trên xuống, hỗ trợ bật/tắt ô, nâng trọng số <code>1-1.5×</code>, chuyển <b>VI/EN</b>, 3 thanh trượt <b>Người + Vùng + Khung</b>, ưu tiên <b>Ng.Query</b> và <b>Reranker 2-Stage</b>.</p>
+        <p class="muted">Bấm ảnh để phóng to · khi đang phóng to vẫn bấm <kbd>S</kbd> hoặc nút <b>Nộp</b> để gửi thẳng DRES · <kbd>X</kbd> xem 15 keyframe xung quanh · <kbd>Q</kbd> hàng chờ · <kbd>F</kbd> tìm trong kết quả.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="viewer" class="overlay" hidden>
+  <div class="box viewer">
+    <div class="row vhead">
+      <span id="vTitle" class="vtitle"></span>
+      <span class="spacer"></span>
+      <button class="ib wide" id="vQueue" title="Thêm hàng chờ (Q)"><span data-icon="bookmark"></span> Hàng chờ</button>
+      <button class="ib wide dark" id="vSubmit" title="Nộp lên DRES (S)"><span data-icon="send"></span> Nộp</button>
+      <button class="ib wide" id="vClose" title="Đóng (Esc)"><span data-icon="x"></span></button>
+    </div>
+    <div class="vmain">
+      <button class="ib nav" id="vPrev" title="Keyframe trước (←)"><span data-icon="left"></span></button>
+      <img id="vImg" alt="">
+      <p id="vCaption" hidden></p>
+      <button class="ib nav" id="vNext" title="Keyframe sau (→)"><span data-icon="right"></span></button>
+    </div>
+    <div id="vStrip" class="vstrip"></div>
+    <div class="muted">← → sang keyframe kề · Q hàng chờ · S nộp thẳng DRES · Esc đóng</div>
+  </div>
+</div>
+
+<div id="around" class="overlay" hidden>
+  <div class="box around">
+    <div class="row vhead">
+      <span id="aTime" class="around-time">--:--:--</span>
+      <span id="aSub" class="muted"></span>
+      <span class="spacer"></span>
+      <button class="ib wide" id="aClose" title="Đóng (Esc)"><span data-icon="x"></span></button>
+    </div>
+    <div id="aGrid" class="around-grid"></div>
+    <div class="muted">15 keyframe liền nhau (khoảng ±50 giây) · bấm ảnh để xem lớn · rê chuột rồi Q hàng chờ, S nộp · Esc đóng</div>
+  </div>
+</div>
+
+<aside id="dresPanel" class="drawer" hidden aria-label="DRES">
+  <div class="drawer-head">
+    <b>DRES</b>
+    <span class="spacer"></span>
+    <button id="dresClose" class="btn ghost icon-only" type="button" title="Đóng (Esc)" aria-label="Đóng"><span data-icon="x"></span></button>
+  </div>
+
+  <form id="login" class="dform">
+    <label class="dfield"><span>Tài khoản</span>
+      <input id="user" type="text" placeholder="ví dụ UIA_LeMinhQuan" autocomplete="username"></label>
+    <label class="dfield"><span>Mật khẩu</span>
+      <input id="pass" type="password" autocomplete="current-password"></label>
+    <label class="dfield"><span>Link buổi thi <em>không bắt buộc</em></span>
+      <input id="joinLink" type="text" placeholder="https://dres.2hbread.com/evaluation/viewer/…" spellcheck="false">
+      <small>Mở Viewer của buổi thi trên DRES rồi chép thanh địa chỉ. Bỏ trống thì tự chọn buổi thi đang mở.</small></label>
+    <button class="btn dark">Đăng nhập</button>
+  </form>
+
+  <div id="evalRow" class="dform" hidden>
+    <div class="dcard">
+      <div class="drow"><span>Tài khoản</span><b id="dresUserVal">—</b></div>
+      <div class="drow"><span>Buổi thi</span>
+        <select id="evaluation"></select>
+        <button id="refreshEval" class="btn ghost icon-only" type="button" title="Tải lại danh sách buổi thi" aria-label="Tải lại">↻</button></div>
+      <div class="drow"><span>Task</span><b id="dresTask">—</b></div>
+    </div>
+    <details class="dmore">
+      <summary>Vào buổi thi khác bằng link</summary>
+      <form id="joinForm" class="dinline">
+        <input id="joinLink2" type="text" placeholder="https://dres.2hbread.com/evaluation/viewer/…" spellcheck="false">
+        <button class="btn">Vào</button>
+      </form>
+    </details>
+    <div class="dbtns">
+      <a id="dresViewer" class="btn" target="_blank" rel="noopener">Mở Viewer</a>
+      <button id="logout" class="btn" type="button">Đăng xuất</button>
+    </div>
+  </div>
+
+  <div id="dresMsg" class="dmsg"></div>
+  <p class="muted dnote">Mật khẩu chỉ nằm trong bộ nhớ server, không ghi ra file. Nộp bài: bấm nút gửi dưới ảnh (hoặc phím S kể cả khi đang phóng to).</p>
+</aside>
+
+<div id="submitDlg" class="overlay" hidden>
+  <div class="box sdlg" role="dialog" aria-label="Nộp lên DRES">
+    <div class="shead">
+      <b>Nộp lên DRES</b><span id="sTask" class="stask"></span>
+      <span class="spacer"></span>
+      <button id="sClose" class="btn ghost icon-only" type="button" title="Đóng (Esc)" aria-label="Đóng"><span data-icon="x"></span></button>
+    </div>
+    <div class="sframe"><img id="sImg" alt=""><div><div id="sTime" class="stime"></div><div id="sId" class="muted"></div></div></div>
+    <span id="sKind" class="seg"><button type="button" data-k="KIS">KIS · nộp ảnh này</button><button type="button" data-k="QA">QA · trả lời bằng chữ</button></span>
+    <div id="sKis" class="spane">
+      <p class="muted">Nộp tên ảnh <b id="sKisId"></b> cho task đang chạy. DRES chấm ngay; nộp sai bị trừ điểm.</p>
+      <button id="sSendImg" class="btn dark sbig" type="button">Nộp ảnh này <kbd>Enter</kbd></button>
+    </div>
+    <form id="sQa" class="spane">
+      <input id="sText" type="text" maxlength="200" placeholder="Câu trả lời, ví dụ 3 hoặc red" autocomplete="off">
+      <p class="muted">Chỉ ghi kết quả, ngắn gọn, theo ngôn ngữ của câu hỏi. Mỗi câu trả lời sai bị trừ điểm; nộp lại y hệt thì không bị tính thêm.</p>
+      <button class="btn dark sbig">Nộp câu trả lời <kbd>Enter</kbd></button>
+      <div id="sHistory" class="shist"></div>
+    </form>
+    <div id="sResult" class="sresult"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="cards.js"></script>
+<script src="viewer.js"></script>
+<script src="controls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3760 @@
+{
+  "version": "0.11",
+  "created": "2026-11-22",
+  "based_on": "kitchen_lexicon_v0.10.json",
+  "rules": [
+    "Ghi bằng id trong lexicon và danh sách đóng; không tự đặt từ mới khi chưa thống nhất.",
+    "Từ trong ambiguous_terms không được gán thẳng vào một vật; chọn id cụ thể hoặc để ambiguous.",
+    "Khớp cụm trong phrase_first trước khi tách từ đơn.",
+    "always_present chỉ làm mốc vị trí, không dùng xếp hạng.",
+    "status unverified_identity: không gọi tên cụ thể trong caption/hint.",
+    "approx_box là ước lượng trên ảnh 1280x720; polygon chính thức vẽ trên 10_455, kiểm trên 17_2949.",
+    "Metadata ghi lớp con khi phân biệt được; nếu không thì ghi lớp cha (trường parent). Câu hỏi nói lớp con vẫn khớp lớp cha.",
+    "Vật có fixed_in_zone: không ghi vào class/labels_text khi nằm trong vùng đó (luôn có, không phân biệt frame).",
+    "Vật always_present: không ghi vào class/labels_text; chỉ làm mốc vị trí.",
+    "metadata_class = true: id được phép xuất hiện trong cột class/class_count và labels_text."
+  ],
+  "zones": {
+    "living_room": {
+      "desc": "Phòng khách qua khung cửa phía trên bên trái: sofa chăn caro đỏ, lò sưởi, TV treo tường, laptop trên kệ",
+      "approx_box": [
+        100,
+        20,
+        450,
+        330
+      ],
+      "aliases_vi": [
+        "phòng khách",
+        "sofa"
+      ]
+    },
+    "island": {
+      "desc": "Đảo bếp mặt đá đen giữa ảnh, hình xiên (cần polygon)",
+      "approx_box": [
+        310,
+        200,
+        745,
+        405
+      ],
+      "aliases_vi": [
+        "đảo",
+        "đảo bếp",
+        "mặt đảo",
+        "mặt bàn",
+        "trên bàn",
+        "giữa bàn"
+      ]
+    },
+    "sink": {
+      "desc": "Bồn rửa inox trên đảo, phía phải; vùng con của island",
+      "approx_box": [
+        590,
+        260,
+        720,
+        335
+      ],
+      "parent": "island",
+      "aliases_vi": [
+        "bồn rửa",
+        "chậu rửa",
+        "bồn nước"
+      ]
+    },
+    "stove": {
+      "desc": "Bếp đen hai lò ở tường sau, tường gạch đỏ, máy hút mùi trắng",
+      "approx_box": [
+        725,
+        190,
+        880,
+        360
+      ],
+      "aliases_vi": [
+        "bếp nấu",
+        "bếp lò",
+        "mặt bếp",
+        "lò nấu",
+        "trên bếp",
+        "bếp ga"
+      ]
+    },
+    "back_counter": {
+      "desc": "Mặt bếp đen dọc tường sau, cả hai bên bếp nấu, dưới tủ kính",
+      "approx_box": [
+        620,
+        150,
+        1000,
+        250
+      ],
+      "aliases_vi": [
+        "quầy sau",
+        "quầy nấu",
+        "tường sau"
+      ]
+    },
+    "left_counter": {
+      "desc": "Hốc quầy bên trái: máy pha cà phê, hộp trà đỏ, cốc",
+      "approx_box": [
+        60,
+        380,
+        270,
+        540
+      ],
+      "aliases_vi": [
+        "quầy trái",
+        "quầy trà",
+        "quầy pha trà",
+        "máy pha cà phê"
+      ]
+    },
+    "stools": {
+      "desc": "4 ghế cao trắng dọc cạnh trái đảo; chồng lên island và floor",
+      "approx_box": [
+        280,
+        260,
+        560,
+        530
+      ],
+      "aliases_vi": [
+        "ghế bar",
+        "ghế cao",
+        "ghế đẩu",
+        "ghế trắng",
+        "lưng ghế",
+        "thành ghế"
+      ]
+    },
+    "bins": {
+      "desc": "Hai thùng rác đen/xám ở đầu đảo",
+      "approx_box": [
+        630,
+        360,
+        790,
+        560
+      ],
+      "aliases_vi": [
+        "thùng rác"
+      ]
+    },
+    "fridge_door": {
+      "desc": "Cửa tủ lạnh đen Samsung, chỉ thấy khi mở, ở dưới bên phải",
+      "approx_box": [
+        650,
+        290,
+        990,
+        720
+      ],
+      "aliases_vi": [
+        "cửa tủ lạnh"
+      ]
+    },
+    "tall_cupboard_door": {
+      "desc": "Cánh tủ trắng cao ở mép phải, khi mở che gần hết bếp nấu (08_2233, 15_1567, 16_2733)",
+      "approx_box": [
+        680,
+        0,
+        1170,
+        720
+      ]
+    },
+    "floor": {
+      "desc": "Sàn gạch kem bóng, 3 thảm đỏ",
+      "approx_box": null,
+      "aliases_vi": [
+        "dưới sàn",
+        "trên sàn",
+        "nền gạch",
+        "mặt sàn",
+        "sàn nhà",
+        "gầm đảo",
+        "dưới gầm"
+      ]
+    },
+    "floor_mat_front": {
+      "desc": "Tấm đen trên sàn ở mép dưới; đồ đổi theo giờ: 08h snack, 10h máy nướng, 12h máy nướng + khay nhôm, 13h khay + tô phô mai, 17-20h khay nhôm",
+      "approx_box": [
+        250,
+        600,
+        560,
+        720
+      ],
+      "parent": "floor"
+    },
+    "left_edge": {
+      "desc": "Tấm inox cong sát mép trái (có thể là đồng hồ treo tường)",
+      "approx_box": [
+        0,
+        300,
+        200,
+        720
+      ]
+    },
+    "on_person": {
+      "desc": "Vật đeo/cầm theo người; vị trí lấy theo người",
+      "approx_box": null
+    },
+    "oven_handle": {
+      "desc": "Tay cầm cửa lò dưới bếp nấu, nơi treo khăn caro",
+      "approx_box": [
+        715,
+        215,
+        875,
+        340
+      ],
+      "parent": "stove",
+      "source": "ước lượng từ hộp khăn trên ảnh gold; Claude vẽ kiểm trên 17_2093, 15_2827 (18/11): khớp khăn treo cửa lò",
+      "aliases_vi": [
+        "cửa lò",
+        "tay lò",
+        "tay nắm cửa lò",
+        "cánh cửa lò"
+      ]
+    },
+    "cupboard_door": {
+      "desc": "Tay nắm cửa tủ trắng thấp gần bồn, nơi treo khăn",
+      "approx_box": [
+        585,
+        150,
+        640,
+        230
+      ],
+      "source": "ước lượng từ hộp khăn trên ảnh gold; Claude vẽ kiểm trên 08_1368 (18/11): khớp khăn treo cửa tủ trắng sau đảo",
+      "aliases_vi": [
+        "cánh tủ dưới",
+        "cửa tủ dưới",
+        "cánh tủ",
+        "tay nắm tủ"
+      ]
+    },
+    "window": {
+      "desc": "Cửa sổ phòng khách (dùng cho luật sáng/tối)",
+      "approx_box": [
+        95,
+        105,
+        150,
+        185
+      ]
+    },
+    "tap": {
+      "desc": "Vòi nước và đầu giá bát, nơi vắt khăn cam",
+      "approx_box": [
+        586,
+        235,
+        638,
+        300
+      ],
+      "parent": "sink",
+      "source": "cụm hộp 'tea towel' của OWLv2 trên ảnh gold, Claude xem ảnh 18/11: là khăn cam trên vòi",
+      "aliases_vi": [
+        "vòi nước",
+        "vòi rửa",
+        "cổ vòi",
+        "vòi"
+      ]
+    }
+  },
+  "objects": [
+    {
+      "syn_en": [
+        "island",
+        "island counter",
+        "dining table",
+        "worktop"
+      ],
+      "syn_vi": [
+        "đảo bếp",
+        "quầy bếp",
+        "bàn bếp"
+      ],
+      "category": "fixture",
+      "zone": [
+        "island"
+      ],
+      "mobility": "static",
+      "note": "YOLO 'dining table' (3300 frame) và caption gọi đảo bếp là dining table; trong ảnh không có bàn ăn nào khác.",
+      "id": "kitchen_island",
+      "source": "yolo_alias, caption_alias",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "stool",
+        "high chair",
+        "white chair"
+      ],
+      "syn_vi": [
+        "ghế cao",
+        "ghế đẩu"
+      ],
+      "category": "furniture",
+      "zone": [
+        "stools"
+      ],
+      "mobility": "static",
+      "note": "Đôi khi có khăn caro đỏ vắt trên lưng ghế (tối)",
+      "id": "bar_stool",
+      "source": "yolo_alias",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "kitchen sink",
+        "basin"
+      ],
+      "syn_vi": [
+        "bồn rửa",
+        "chậu rửa"
+      ],
+      "category": "fixture",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "static",
+      "id": "sink",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "tap",
+        "mixer tap"
+      ],
+      "syn_vi": [
+        "vòi nước"
+      ],
+      "category": "fixture",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "static",
+      "id": "faucet",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "stove",
+        "cooker",
+        "oven",
+        "hob",
+        "double oven"
+      ],
+      "syn_vi": [
+        "bếp nấu",
+        "lò nướng"
+      ],
+      "category": "appliance",
+      "zone": [
+        "stove"
+      ],
+      "mobility": "static",
+      "id": "range_cooker",
+      "source": "yolo_alias",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "range hood",
+        "cooker hood"
+      ],
+      "syn_vi": [
+        "máy hút mùi"
+      ],
+      "category": "appliance",
+      "zone": [
+        "stove"
+      ],
+      "mobility": "static",
+      "id": "extractor_hood",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "fridge",
+        "samsung fridge",
+        "fridge door"
+      ],
+      "syn_vi": [
+        "tủ lạnh",
+        "cửa tủ lạnh"
+      ],
+      "category": "appliance",
+      "zone": [
+        "fridge_door"
+      ],
+      "mobility": "static",
+      "note": "Chỉ thấy cửa đen Samsung ở dưới bên phải khi mở; thân tủ ngoài khung. Khi đóng không thấy.",
+      "id": "refrigerator"
+    },
+    {
+      "syn_en": [
+        "electric kettle"
+      ],
+      "syn_vi": [
+        "ấm siêu tốc",
+        "ấm đun nước"
+      ],
+      "category": "appliance",
+      "zone": [
+        "back_counter"
+      ],
+      "mobility": "movable",
+      "id": "kettle",
+      "note": "Ấm inox ở quầy sau. Vật cam ở quầy trái là bình của máy pha cà phê, không phải ấm."
+    },
+    {
+      "syn_en": [
+        "coffee machine"
+      ],
+      "syn_vi": [
+        "máy pha cà phê"
+      ],
+      "category": "appliance",
+      "zone": [
+        "left_counter"
+      ],
+      "mobility": "static",
+      "id": "coffee_maker",
+      "always_present": true
+    },
+    {
+      "syn_en": [],
+      "syn_vi": [
+        "máy nướng bánh mì"
+      ],
+      "category": "appliance",
+      "zone": [
+        "floor_mat_front"
+      ],
+      "mobility": "static",
+      "note": "Đặt trên tấm đen trên sàn ở mép dưới. Có ở 09-12h; từ ~12h bị khay nhôm che hoặc dời đi.",
+      "id": "toaster"
+    },
+    {
+      "syn_en": [
+        "ceiling lamp",
+        "hanging light"
+      ],
+      "syn_vi": [
+        "đèn thả",
+        "đèn treo"
+      ],
+      "category": "fixture",
+      "zone": [
+        "island"
+      ],
+      "mobility": "static",
+      "note": "3 đèn, luôn bật (đo trên 1000 frame).",
+      "id": "pendant_light",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "red tiles",
+        "red wall"
+      ],
+      "syn_vi": [
+        "tường gạch đỏ"
+      ],
+      "category": "fixture",
+      "zone": [
+        "stove",
+        "back_counter"
+      ],
+      "mobility": "static",
+      "note": "Có mặt ở mọi frame; chỉ dùng làm mốc vị trí",
+      "id": "red_tile_backsplash",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "cupboard",
+        "glass cabinet"
+      ],
+      "syn_vi": [
+        "tủ bếp trắng"
+      ],
+      "category": "fixture",
+      "zone": [
+        "back_counter"
+      ],
+      "mobility": "static",
+      "note": "Có mặt ở mọi frame",
+      "id": "white_cabinet",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "bin",
+        "garbage can",
+        "rubbish bin"
+      ],
+      "syn_vi": [
+        "thùng rác"
+      ],
+      "category": "fixture",
+      "zone": [
+        "bins"
+      ],
+      "mobility": "static",
+      "id": "trash_bin",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "rug",
+        "red mat"
+      ],
+      "syn_vi": [
+        "thảm",
+        "thảm đỏ"
+      ],
+      "category": "textile",
+      "zone": [
+        "floor"
+      ],
+      "mobility": "static",
+      "id": "floor_mat",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "couch",
+        "plaid couch"
+      ],
+      "syn_vi": [
+        "sofa",
+        "ghế sofa",
+        "chăn caro đỏ"
+      ],
+      "category": "furniture",
+      "zone": [
+        "living_room"
+      ],
+      "mobility": "static",
+      "id": "sofa",
+      "always_present": true
+    },
+    {
+      "syn_en": [],
+      "syn_vi": [
+        "lò sưởi"
+      ],
+      "category": "fixture",
+      "zone": [
+        "living_room"
+      ],
+      "mobility": "static",
+      "id": "fireplace",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "computer"
+      ],
+      "syn_vi": [
+        "máy tính xách tay",
+        "laptop"
+      ],
+      "category": "electronics",
+      "zone": [
+        "living_room"
+      ],
+      "mobility": "movable",
+      "note": "Trên kệ cạnh lò sưởi, màn hình xanh",
+      "id": "laptop",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "pineapples"
+      ],
+      "syn_vi": [
+        "dứa",
+        "thơm",
+        "khóm"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "note": "2 quả 08-19h; từ 20h còn 1 quả, quả kia thái lát (20_1745). Mốc thời gian.",
+      "id": "pineapple",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "bananas"
+      ],
+      "syn_vi": [
+        "chuối"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "banana"
+    },
+    {
+      "syn_en": [
+        "oranges",
+        "citrus"
+      ],
+      "syn_vi": [
+        "cam",
+        "quýt"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "orange"
+    },
+    {
+      "syn_en": [
+        "lemons",
+        "lime",
+        "limes"
+      ],
+      "syn_vi": [
+        "chanh"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "lemon"
+    },
+    {
+      "syn_en": [
+        "apples"
+      ],
+      "syn_vi": [
+        "táo"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "apple"
+    },
+    {
+      "syn_en": [
+        "greens",
+        "spring onion",
+        "herbs",
+        "chopped vegetables"
+      ],
+      "syn_vi": [
+        "rau",
+        "hành lá",
+        "rau thái"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "vegetables"
+    },
+    {
+      "syn_en": [
+        "grated cheese",
+        "cheese"
+      ],
+      "syn_vi": [
+        "phô mai bào"
+      ],
+      "category": "food",
+      "zone": [
+        "floor_mat_front"
+      ],
+      "mobility": "movable",
+      "id": "shredded_cheese",
+      "note": "Tô phô mai bào màu cam ở mép dưới, 13h.",
+      "parent": "bowl"
+    },
+    {
+      "syn_en": [
+        "crisps",
+        "chips",
+        "popcorn",
+        "packaged goods",
+        "food package"
+      ],
+      "syn_vi": [
+        "bịch snack",
+        "gói bim bim",
+        "bỏng ngô",
+        "đồ ăn đóng gói"
+      ],
+      "category": "food",
+      "zone": [
+        "floor_mat_front",
+        "left_counter",
+        "back_counter"
+      ],
+      "mobility": "movable",
+      "id": "snack_bag",
+      "note": "08h có các gói snack (khoai tây chiên, kẹo gậy) trên tấm đen ở mép dưới."
+    },
+    {
+      "syn_en": [
+        "chopping board",
+        "orange board",
+        "red board",
+        "cutting board",
+        "board"
+      ],
+      "syn_vi": [
+        "thớt"
+      ],
+      "category": "cookware",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "note": "Nhiều tấm màu cam/đỏ; người cầm thớt là sự kiện phân biệt",
+      "id": "cutting_board",
+      "detect_phrase": [
+        "cutting board"
+      ],
+      "verify_group": "board",
+      "metadata_class": false,
+      "measured": "P 8/13 (62%), chưa đạt"
+    },
+    {
+      "syn_en": [
+        "kitchen knife"
+      ],
+      "syn_vi": [
+        "dao"
+      ],
+      "category": "cookware",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "note": "Nhỏ, detector dễ sót",
+      "id": "knife",
+      "detect_phrase": [
+        "kitchen knife"
+      ],
+      "verify_group": "knife",
+      "metadata_class": true,
+      "measured": "P 6/6, ít mẫu"
+    },
+    {
+      "syn_en": [
+        "pot",
+        "large pot",
+        "saucepan",
+        "steel pot",
+        "cooking pot",
+        "stainless steel pot",
+        "big pot"
+      ],
+      "syn_vi": [
+        "nồi kim loại",
+        "nồi nhôm",
+        "nồi inox",
+        "xoong",
+        "nồi"
+      ],
+      "category": "cookware",
+      "zone": [
+        "stove",
+        "island"
+      ],
+      "mobility": "movable",
+      "note": "Nồi trên bếp hay trên đảo thay đổi theo giờ",
+      "id": "stock_pot",
+      "detect_phrase": [
+        "steel cooking pot"
+      ],
+      "verify_group": "pot",
+      "metadata_class": true,
+      "measured": "P 20/20"
+    },
+    {
+      "syn_en": [
+        "pan",
+        "skillet",
+        "wok"
+      ],
+      "syn_vi": [
+        "chảo rán",
+        "chảo"
+      ],
+      "category": "cookware",
+      "zone": [
+        "stove",
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "frying_pan",
+      "detect_phrase": [
+        "frying pan"
+      ],
+      "verify_group": "dishware",
+      "metadata_class": true,
+      "measured": "P 6/6"
+    },
+    {
+      "syn_en": [
+        "glass dish",
+        "pyrex",
+        "glass tray"
+      ],
+      "syn_vi": [
+        "khay thủy tinh",
+        "khay nướng"
+      ],
+      "category": "cookware",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "baking_dish",
+      "parent": "glass"
+    },
+    {
+      "syn_en": [
+        "plates"
+      ],
+      "syn_vi": [
+        "dĩa",
+        "đĩa"
+      ],
+      "category": "tableware",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "plate",
+      "detect_phrase": [
+        "plate"
+      ],
+      "verify_group": "dishware",
+      "metadata_class": true,
+      "measured": "P 20/23"
+    },
+    {
+      "syn_en": [
+        "mug",
+        "mugs",
+        "coffee mug",
+        "coffee cup",
+        "tea cup"
+      ],
+      "syn_vi": [
+        "cốc sứ",
+        "tách",
+        "cốc"
+      ],
+      "category": "tableware",
+      "zone": [
+        "island",
+        "left_counter"
+      ],
+      "mobility": "movable",
+      "id": "mug",
+      "source": "yolo_alias",
+      "parent": "cup",
+      "detect_phrase": [
+        "mug"
+      ],
+      "verify_group": "drink",
+      "metadata_class": false,
+      "measured": "P 10/14 (71%), chờ luật vùng",
+      "note": "Quầy trái: 10h không có cốc, 11h 1 cốc, 13h 2 cốc, từ ~15h có ấm trà (kiểm 8 frame 18/11) → cốc ở quầy trái thay đổi theo giờ, có giá trị phân biệt. Dễ nhầm: ấm trà, hộp trắng cao (chồng cốc giấy) ở quầy trái."
+    },
+    {
+      "syn_en": [
+        "drying rack",
+        "red dish rack"
+      ],
+      "syn_vi": [
+        "giá úp bát",
+        "rổ úp chén"
+      ],
+      "category": "tableware",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "movable",
+      "id": "dish_rack",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "washing up liquid",
+        "soap"
+      ],
+      "syn_vi": [
+        "nước rửa chén",
+        "chai xanh"
+      ],
+      "category": "cleaning",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "movable",
+      "id": "dish_soap",
+      "always_present": true,
+      "parent": "bottle"
+    },
+    {
+      "syn_en": [
+        "orange cloth",
+        "towel on tap"
+      ],
+      "syn_vi": [
+        "khăn màu cam",
+        "khăn cam"
+      ],
+      "category": "textile",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "movable",
+      "note": "Không cố định: dữ liệu OWLv2 5000 ảnh (hộp 'tea towel' trong vùng tap) cho thấy có ở 11h 74%, 19h 55%, 17–18h ~30%, gần 0% ở 8h, 10h, 13h → đổi theo giờ, có thể là cue (hint nhắc 4 lần). Chưa đo precision → experimental. Hộp tea_towel trong vùng tap vẫn đổi nhãn thành orange_towel (không tính là tea_towel).",
+      "id": "orange_towel",
+      "always_present": true,
+      "parent": "towel",
+      "metadata_class": false
+    },
+    {
+      "syn_en": [
+        "checked towel",
+        "red white towel",
+        "dish towel",
+        "tea towel",
+        "checkered cloth",
+        "checked cloth",
+        "red checked towel",
+        "checkered towel",
+        "red and white towel"
+      ],
+      "syn_vi": [
+        "khăn ca rô",
+        "khăn caro",
+        "khăn sọc",
+        "khăn lau",
+        "khăn kẻ",
+        "khăn"
+      ],
+      "category": "textile",
+      "zone": [
+        "stove",
+        "stools"
+      ],
+      "mobility": "movable",
+      "note": "Treo tay lò; buổi tối có khăn vắt lưng ghế",
+      "id": "tea_towel",
+      "parent": "towel",
+      "detect_phrase": [
+        "tea towel"
+      ],
+      "verify_group": "towel",
+      "metadata_class": true,
+      "measured": "P 22/23, đếm lệch ≤1 32/34"
+    },
+    {
+      "syn_en": [
+        "water jug",
+        "5 litre bottle",
+        "water bottle",
+        "large water bottle",
+        "plastic water bottle",
+        "empty water bottle",
+        "plastic bottle",
+        "big bottle"
+      ],
+      "syn_vi": [
+        "chai nước suối",
+        "vỏ chai nhựa",
+        "bình nhựa",
+        "chai nước",
+        "bình nước",
+        "chai nhựa",
+        "vỏ chai"
+      ],
+      "category": "container",
+      "zone": [
+        "floor",
+        "floor_mat_front",
+        "island"
+      ],
+      "mobility": "movable",
+      "note": "Bình 5 lít nắp xanh. Vài bình rỗng đứng trên sàn cạnh thùng rác từ ~10h.",
+      "id": "water_bottle",
+      "parent": "bottle",
+      "detect_phrase": [
+        "large plastic water bottle"
+      ],
+      "verify_group": "bottle",
+      "metadata_class": true,
+      "measured": "P 24/24, đếm lệch ≤1 24/26"
+    },
+    {
+      "syn_en": [
+        "foil tray",
+        "roasting tray"
+      ],
+      "syn_vi": [
+        "khay nhôm"
+      ],
+      "category": "cookware",
+      "zone": [
+        "floor_mat_front"
+      ],
+      "mobility": "movable",
+      "note": "Xuất hiện từ ~12h trên tấm đen ở mép dưới.",
+      "id": "aluminium_tray"
+    },
+    {
+      "syn_en": [
+        "kitchen roll"
+      ],
+      "syn_vi": [
+        "giấy lau bếp"
+      ],
+      "category": "cleaning",
+      "zone": [
+        "left_counter"
+      ],
+      "mobility": "movable",
+      "id": "paper_towel"
+    },
+    {
+      "syn_en": [
+        "cell phone",
+        "smartphone",
+        "mobile"
+      ],
+      "syn_vi": [
+        "điện thoại"
+      ],
+      "category": "electronics",
+      "zone": [
+        "on_person"
+      ],
+      "mobility": "movable",
+      "note": "Rất nhỏ; YOLO chỉ thấy 5 ảnh",
+      "id": "phone"
+    },
+    {
+      "syn_en": [
+        "black apron"
+      ],
+      "syn_vi": [
+        "tạp dề"
+      ],
+      "category": "wearable",
+      "zone": [
+        "on_person"
+      ],
+      "mobility": "movable",
+      "id": "apron",
+      "detect_phrase": [
+        "black apron"
+      ],
+      "verify_group": "apron",
+      "metadata_class": false,
+      "measured": "P 6/17, chuyển thành thuộc tính người"
+    },
+    {
+      "syn_en": [
+        "headband camera",
+        "head-mounted camera",
+        "headset",
+        "camera headband"
+      ],
+      "syn_vi": [
+        "camera đeo đầu",
+        "băng đô camera"
+      ],
+      "category": "wearable",
+      "zone": [
+        "on_person"
+      ],
+      "mobility": "movable",
+      "note": "Gần như ai cũng đeo; trông như mũ lưỡi trai/mũ len đen (có đèn nhỏ, dây cáp). Không phân biệt người hay frame.",
+      "id": "head_camera",
+      "often_misnamed_as": [
+        "cap",
+        "hat",
+        "beanie",
+        "mũ"
+      ]
+    },
+    {
+      "syn_en": [
+        "flat cap",
+        "newsboy cap"
+      ],
+      "syn_vi": [
+        "mũ nồi"
+      ],
+      "category": "wearable",
+      "zone": [
+        "on_person"
+      ],
+      "mobility": "movable",
+      "note": "Mũ nồi thật thấy ở người áo len sọc (16_2011) và người áo xám (17_563). Phần lớn 'mũ' khác là băng đô camera.",
+      "id": "flat_cap",
+      "status": "verified_rare"
+    },
+    {
+      "syn_en": [
+        "noodles",
+        "bowl of noodles"
+      ],
+      "syn_vi": [
+        "mì",
+        "bát mì",
+        "tô mì",
+        "bún"
+      ],
+      "category": "food",
+      "zone": [
+        "island",
+        "sink"
+      ],
+      "mobility": "movable",
+      "note": "Bát trắng đựng sợi/hạt trắng, buổi tối Detector chỉ ra 'bowl' → ghi lớp cha bowl.",
+      "id": "noodle_bowl",
+      "parent": "bowl",
+      "metadata_class": false
+    },
+    {
+      "syn_en": [
+        "fruit plate",
+        "bowl of fruit",
+        "fruit basket"
+      ],
+      "syn_vi": [
+        "rổ trái cây",
+        "đĩa trái cây"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "id": "fruit_plate",
+      "parent": "bowl"
+    },
+    {
+      "syn_en": [
+        "glass bowl",
+        "mixing bowl"
+      ],
+      "syn_vi": [
+        "âu thủy tinh",
+        "âu trộn"
+      ],
+      "category": "tableware",
+      "zone": [
+        "island",
+        "sink"
+      ],
+      "mobility": "movable",
+      "id": "glass_mixing_bowl",
+      "parent": "bowl",
+      "metadata_class": false,
+      "note": "Detector chỉ ra 'bowl' → ghi lớp cha bowl."
+    },
+    {
+      "syn_en": [
+        "oil bottle",
+        "sauce bottle"
+      ],
+      "syn_vi": [
+        "chai rượu",
+        "chai dầu"
+      ],
+      "category": "container",
+      "zone": [
+        "back_counter"
+      ],
+      "mobility": "movable",
+      "id": "wine_oil_bottle",
+      "parent": "bottle"
+    },
+    {
+      "syn_en": [
+        "yellow box",
+        "yellow object",
+        "block of butter",
+        "butter"
+      ],
+      "syn_vi": [
+        "vật màu vàng",
+        "hộp vàng"
+      ],
+      "category": "cleaning",
+      "zone": [
+        "island",
+        "sink"
+      ],
+      "mobility": "movable",
+      "note": "Khối chữ nhật vàng có nhãn ở đầu trái đảo, có mặt 09-20h; chưa rõ là gì (Hao: không giống miếng rửa chén). Không gọi tên cụ thể. B028 gọi là 'block of butter'. Claude xem 15_2393, 17_2949 (18/11): khối chữ nhật vàng có nhãn, giống gói bơ hoặc miếng rửa, không xác định được → giữ unverified, câu hỏi 'butter'/'yellow block' đều trỏ về đây.",
+      "id": "yellow_block",
+      "status": "unverified_identity",
+      "always_present": true
+    },
+    {
+      "syn_en": [
+        "note",
+        "yellow notice",
+        "COVID notice",
+        "notebook page",
+        "pink note",
+        "printed table",
+        "magnet"
+      ],
+      "syn_vi": [
+        "giấy dán tủ lạnh",
+        "thông báo vàng",
+        "trang sổ",
+        "giấy hồng",
+        "tờ bảng",
+        "nam châm"
+      ],
+      "category": "other",
+      "zone": [
+        "fridge_door"
+      ],
+      "mobility": "static",
+      "note": "Giấy trên cửa tủ lạnh tăng dần theo giờ (đã kiểm 8 frame): 08-09h chỉ thông báo COVID vàng; 11-13h thêm trang sổ lò xo trắng + nam châm hình hộp bỏng ngô đỏ; 15h thêm giấy hồng + nam châm ảnh nhỏ màu xanh; 16h trở đi thêm tờ giấy trắng lớn in bảng + nam châm tròn trắng, che một phần thông báo vàng. Dùng được làm mốc thời gian.",
+      "timeline": {
+        "08-09": [
+          "yellow notice"
+        ],
+        "11-13": [
+          "yellow notice",
+          "notebook page + red popcorn magnet"
+        ],
+        "15": [
+          "yellow notice",
+          "notebook page",
+          "pink note + blue magnet"
+        ],
+        "16-20": [
+          "yellow notice (partly covered)",
+          "notebook page",
+          "pink note",
+          "large printed table sheet + white magnet"
+        ]
+      },
+      "id": "fridge_notes"
+    },
+    {
+      "id": "tv_wall",
+      "syn_en": [
+        "tv",
+        "television"
+      ],
+      "syn_vi": [
+        "ti vi"
+      ],
+      "category": "electronics",
+      "zone": [
+        "living_room"
+      ],
+      "mobility": "static",
+      "always_present": true,
+      "note": "TV đen treo trên lò sưởi, luôn tắt (Hao: có thể đoán là TV)."
+    },
+    {
+      "id": "drinking_glass",
+      "syn_en": [
+        "wine glass",
+        "drinking glass",
+        "water glass",
+        "tumbler",
+        "glasses of wine"
+      ],
+      "syn_vi": [
+        "cốc thủy tinh",
+        "ly thủy tinh",
+        "ly"
+      ],
+      "category": "tableware",
+      "zone": [
+        "island",
+        "left_counter"
+      ],
+      "mobility": "movable",
+      "parent": "glass",
+      "detect_phrase": [
+        "drinking glass"
+      ],
+      "verify_group": "drink",
+      "metadata_class": true,
+      "measured": "P 8/9, ít mẫu",
+      "note": "Ly chân cao trên đảo cạnh dứa; quầy trái không thấy ly (kiểm 8 frame)."
+    },
+    {
+      "id": "glass_jug",
+      "syn_en": [
+        "glass jug",
+        "jug",
+        "pitcher"
+      ],
+      "syn_vi": [
+        "bình thủy tinh"
+      ],
+      "category": "tableware",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "parent": "glass"
+    },
+    {
+      "id": "wooden_chair",
+      "syn_en": [
+        "wooden chair",
+        "red seat chair"
+      ],
+      "syn_vi": [
+        "ghế gỗ",
+        "ghế gỗ mặt đỏ"
+      ],
+      "category": "furniture",
+      "zone": [
+        "floor"
+      ],
+      "mobility": "movable",
+      "note": "Được mang vào cuối ngày, ngay trước khi chỉnh camera."
+    },
+    {
+      "id": "food_container",
+      "syn_en": [
+        "food container",
+        "tray of food",
+        "takeaway box"
+      ],
+      "syn_vi": [
+        "hộp đồ ăn",
+        "khay đồ ăn"
+      ],
+      "category": "container",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable"
+    },
+    {
+      "id": "sliced_meat",
+      "syn_en": [
+        "sliced meat",
+        "raw meat",
+        "meat"
+      ],
+      "syn_vi": [
+        "thịt thái lát",
+        "thịt sống"
+      ],
+      "category": "food",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable"
+    },
+    {
+      "id": "pink_bag",
+      "syn_en": [
+        "pink bag",
+        "plastic bag"
+      ],
+      "syn_vi": [
+        "túi nhựa hồng"
+      ],
+      "category": "other",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "movable",
+      "certainty": "khá chắc"
+    },
+    {
+      "id": "pink_brush",
+      "syn_en": [
+        "pink brush",
+        "dish brush"
+      ],
+      "syn_vi": [
+        "bàn chải hồng"
+      ],
+      "category": "cleaning",
+      "zone": [
+        "sink"
+      ],
+      "mobility": "movable",
+      "certainty": "khá chắc"
+    },
+    {
+      "id": "grater",
+      "syn_en": [
+        "grater",
+        "box grater"
+      ],
+      "syn_vi": [
+        "cái nạo"
+      ],
+      "category": "cookware",
+      "zone": [
+        "stove"
+      ],
+      "mobility": "movable"
+    },
+    {
+      "id": "leaflet",
+      "syn_en": [
+        "leaflet",
+        "magazine",
+        "flyer"
+      ],
+      "syn_vi": [
+        "tờ rơi",
+        "tạp chí"
+      ],
+      "category": "other",
+      "zone": [
+        "floor_mat_front"
+      ],
+      "mobility": "static"
+    },
+    {
+      "id": "eating_bowl",
+      "syn_en": [
+        "small bowl"
+      ],
+      "syn_vi": [
+        "bát ăn"
+      ],
+      "category": "tableware",
+      "zone": [
+        "on_person",
+        "island"
+      ],
+      "mobility": "movable",
+      "note": "Bát nhỏ người cầm khi ăn tối 20h. Detector chỉ ra 'bowl' → ghi lớp cha bowl.",
+      "parent": "bowl",
+      "metadata_class": false
+    },
+    {
+      "id": "teapot",
+      "syn_en": [
+        "teapot"
+      ],
+      "syn_vi": [
+        "ấm trà"
+      ],
+      "category": "tableware",
+      "zone": [
+        "left_counter"
+      ],
+      "mobility": "movable",
+      "certainty": "khá chắc",
+      "note": "Ấm trà trắng hoa văn cam trên quầy trái từ ~15h; không có ở 10h, 12h. Mốc thời gian."
+    },
+    {
+      "id": "bread_bag",
+      "syn_en": [
+        "bread",
+        "Doorsteps bread"
+      ],
+      "syn_vi": [
+        "túi bánh mì"
+      ],
+      "category": "food",
+      "zone": [
+        "left_counter"
+      ],
+      "mobility": "movable"
+    },
+    {
+      "id": "scissors",
+      "syn_en": [
+        "scissors"
+      ],
+      "syn_vi": [
+        "kéo"
+      ],
+      "category": "cookware",
+      "zone": [
+        "island"
+      ],
+      "mobility": "movable",
+      "certainty": "khá chắc"
+    },
+    {
+      "id": "left_edge_object",
+      "syn_en": [
+        "wall clock",
+        "steel object"
+      ],
+      "syn_vi": [
+        "đồng hồ treo tường",
+        "vật inox mép trái"
+      ],
+      "category": "fixture",
+      "zone": [
+        "left_edge"
+      ],
+      "mobility": "static",
+      "always_present": true,
+      "status": "unverified_identity",
+      "note": "Tấm inox cong cao sát mép trái ảnh, đứng yên cả ngày. Hao đoán là đồng hồ treo tường. Chỉ làm mốc, không ghi, không caption."
+    },
+    {
+      "id": "bowl",
+      "category": "parent",
+      "syn_en": [
+        "bowl",
+        "bowls",
+        "basin bowl"
+      ],
+      "syn_vi": [
+        "chén",
+        "bát",
+        "tô",
+        "âu"
+      ],
+      "children": [
+        "glass_mixing_bowl",
+        "noodle_bowl",
+        "eating_bowl",
+        "fruit_plate",
+        "shredded_cheese"
+      ],
+      "metadata_class": true,
+      "detect_phrase": [
+        "bowl"
+      ],
+      "verify_group": "dishware",
+      "note": "Lớp cha theo độ mịn của detector/từ chung trong câu hỏi."
+    },
+    {
+      "id": "towel",
+      "category": "parent",
+      "syn_en": [
+        "towel",
+        "towels",
+        "cloth",
+        "cloths",
+        "tea towel",
+        "dish cloth",
+        "kitchen towel",
+        "hand towel"
+      ],
+      "syn_vi": [
+        "khăn"
+      ],
+      "children": [
+        "tea_towel",
+        "orange_towel"
+      ],
+      "metadata_class": false,
+      "detect_phrase": [],
+      "verify_group": "towel",
+      "note": "Lớp cha theo độ mịn của detector/từ chung trong câu hỏi."
+    },
+    {
+      "id": "bottle",
+      "category": "parent",
+      "syn_en": [
+        "bottle",
+        "bottles"
+      ],
+      "syn_vi": [
+        "chai",
+        "bình"
+      ],
+      "children": [
+        "water_bottle",
+        "wine_oil_bottle",
+        "dish_soap"
+      ],
+      "metadata_class": false,
+      "detect_phrase": [],
+      "verify_group": null,
+      "note": "Lớp cha theo độ mịn của detector/từ chung trong câu hỏi."
+    },
+    {
+      "id": "glass",
+      "category": "parent",
+      "syn_en": [
+        "glass",
+        "glasses"
+      ],
+      "syn_vi": [
+        "ly",
+        "cốc thủy tinh",
+        "đồ thủy tinh"
+      ],
+      "children": [
+        "drinking_glass",
+        "glass_jug",
+        "glass_mixing_bowl",
+        "baking_dish"
+      ],
+      "metadata_class": false,
+      "detect_phrase": [],
+      "verify_group": null,
+      "note": "Lớp cha theo độ mịn của detector/từ chung trong câu hỏi."
+    },
+    {
+      "id": "cup",
+      "category": "parent",
+      "syn_en": [
+        "cup",
+        "cups"
+      ],
+      "syn_vi": [
+        "cốc",
+        "tách"
+      ],
+      "children": [
+        "mug",
+        "drinking_glass"
+      ],
+      "metadata_class": false,
+      "detect_phrase": [],
+      "verify_group": null,
+      "note": "Lớp cha theo độ mịn của detector/từ chung trong câu hỏi."
+    },
+    {
+      "id": "egg",
+      "syn_en": [
+        "egg",
+        "eggs"
+      ],
+      "syn_vi": [
+        "trứng"
+      ],
+      "category": "food",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Trứng bác trong chảo trên đảo, 09h. Thường là nội dung của frying_pan, không phải vật riêng.",
+      "zone": [
+        "island"
+      ]
+    },
+    {
+      "id": "ladle",
+      "syn_en": [
+        "ladle"
+      ],
+      "syn_vi": [
+        "muôi",
+        "vá"
+      ],
+      "category": "cookware",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Muôi trên thớt đỏ, 09h.",
+      "zone": [
+        "island"
+      ]
+    },
+    {
+      "id": "colander",
+      "syn_en": [
+        "colander",
+        "strainer",
+        "sieve"
+      ],
+      "syn_vi": [
+        "rổ",
+        "cái rây"
+      ],
+      "category": "cookware",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Rổ inox đựng rau xanh, 13h.",
+      "zone": [
+        "island"
+      ]
+    },
+    {
+      "id": "spatula",
+      "syn_en": [
+        "spatula",
+        "turner"
+      ],
+      "syn_vi": [
+        "xẻng nấu",
+        "sạn"
+      ],
+      "category": "cookware",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Xẻng gỗ trong chảo, 09h.",
+      "zone": [
+        "island"
+      ]
+    },
+    {
+      "id": "chicken",
+      "syn_en": [
+        "chicken",
+        "raw chicken"
+      ],
+      "syn_vi": [
+        "thịt gà"
+      ],
+      "category": "food",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Đĩa gà sống trên đảo, 18h.",
+      "zone": [
+        "island"
+      ]
+    },
+    {
+      "id": "juice",
+      "syn_en": [
+        "juice",
+        "juice carton",
+        "carton"
+      ],
+      "syn_vi": [
+        "nước ép",
+        "hộp nước ép"
+      ],
+      "category": "food",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Ly nhỏ nước cam người cầm; thực chất là drinking_glass có nước cam.",
+      "zone": [
+        "on_person"
+      ]
+    },
+    {
+      "id": "qr_code",
+      "syn_en": [
+        "QR code",
+        "QR"
+      ],
+      "syn_vi": [
+        "mã QR"
+      ],
+      "category": "other",
+      "mobility": "movable",
+      "status": "from_hint_reviewed",
+      "metadata_class": false,
+      "note": "Mã QR xanh trên màn hình laptop người cầm sát camera, 08h.",
+      "zone": [
+        "on_person"
+      ]
+    }
+  ],
+  "ambiguous_terms": {
+    "counter": [
+      "kitchen_island",
+      "zone:back_counter",
+      "zone:left_counter"
+    ],
+    "table": [
+      "kitchen_island"
+    ],
+    "chair": [
+      "bar_stool",
+      "wooden_chair"
+    ],
+    "bowl": [
+      "bowl"
+    ],
+    "bottle": [
+      "bottle"
+    ],
+    "glass": [
+      "drinking_glass",
+      "glass_jug",
+      "glass_mixing_bowl",
+      "baking_dish"
+    ],
+    "dish": [
+      "plate",
+      "baking_dish"
+    ],
+    "fruit": [
+      "fruit_plate",
+      "banana",
+      "orange",
+      "lemon",
+      "apple",
+      "pineapple"
+    ],
+    "screen": [
+      "laptop",
+      "tv_wall"
+    ],
+    "paper": [
+      "fridge_notes",
+      "leaflet",
+      "paper_towel"
+    ],
+    "cap": [
+      "head_camera",
+      "flat_cap"
+    ],
+    "hat": [
+      "head_camera",
+      "flat_cap"
+    ],
+    "mũ": [
+      "head_camera",
+      "flat_cap"
+    ],
+    "plaid": [
+      "sofa",
+      "tea_towel",
+      "clothing:red_plaid",
+      "clothing:bluegrey_plaid"
+    ],
+    "board": [
+      "cutting_board",
+      "dish_rack"
+    ],
+    "bếp": [
+      "range_cooker",
+      "zone:kitchen_whole"
+    ],
+    "towel": [
+      "towel"
+    ],
+    "cloth": [
+      "towel",
+      "sofa"
+    ],
+    "cup": [
+      "cup"
+    ]
+  },
+  "phrase_first": [
+    "dish soap",
+    "dish rack",
+    "washing dishes",
+    "cutting board",
+    "fruit plate",
+    "water bottle",
+    "glass jug",
+    "glass bowl",
+    "wine glass",
+    "plaid blanket",
+    "camera headband"
+  ],
+  "yolo_map": {
+    "person": {
+      "to": "person"
+    },
+    "chair": {
+      "to": "bar_stool",
+      "also": [
+        "wooden_chair"
+      ]
+    },
+    "dining table": {
+      "to": "kitchen_island"
+    },
+    "bowl": {
+      "to": "ambiguous:bowl"
+    },
+    "cup": {
+      "to": "mug"
+    },
+    "bottle": {
+      "to": "ambiguous:bottle"
+    },
+    "oven": {
+      "to": "range_cooker"
+    },
+    "sink": {
+      "to": "sink",
+      "note": "32/37 frame ở 16h, chưa rõ vì sao"
+    },
+    "couch": {
+      "to": "sofa",
+      "note": "Thực tế ~ 'có người ngồi sofa' (Hao xác nhận 7/7 frame)"
+    },
+    "tv": {
+      "to": "tv_wall",
+      "note": "chưa kiểm khung"
+    },
+    "laptop": {
+      "to": "laptop",
+      "note": "6/21 frame ở 08h trùng sự kiện giơ laptop có mã QR"
+    },
+    "cell phone": {
+      "to": "phone",
+      "note": "chưa kiểm"
+    },
+    "teddy bear": {
+      "to": null
+    },
+    "handbag": {
+      "to": null
+    },
+    "wine glass": {
+      "to": "drinking_glass"
+    },
+    "bench": {
+      "to": null
+    },
+    "frisbee": {
+      "to": null
+    }
+  },
+  "actions": [
+    {
+      "id": "chopping",
+      "en": "chopping on board",
+      "vi": "thái trên thớt",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "washing",
+      "en": "washing at sink",
+      "vi": "rửa ở bồn",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "cooking_stove",
+      "en": "cooking at stove",
+      "vi": "nấu ở bếp",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "holding_towel",
+      "en": "holding a towel",
+      "vi": "cầm khăn",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "at_fridge",
+      "en": "opening or looking into fridge",
+      "vi": "mở/nhìn tủ lạnh",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "opening_drawer",
+      "en": "opening a drawer",
+      "vi": "kéo ngăn kéo",
+      "status": "chắc"
+    },
+    {
+      "id": "carrying",
+      "en": "carrying an object",
+      "vi": "cầm/mang đồ",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "pouring",
+      "en": "pouring",
+      "vi": "rót",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "cup_near_mouth",
+      "en": "cup near mouth",
+      "vi": "đưa cốc lên miệng",
+      "status": "Hao: chưa chắc đang uống"
+    },
+    {
+      "id": "holding_bowl",
+      "en": "holding a bowl",
+      "vi": "cầm bát",
+      "status": "Hao: frame tĩnh, chưa chắc đang ăn"
+    },
+    {
+      "id": "scraping_bin",
+      "en": "scraping food into bin",
+      "vi": "gạt đồ ăn vào thùng rác",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "crouching",
+      "en": "crouching",
+      "vi": "ngồi xổm",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "kneeling",
+      "en": "kneeling, bending knees",
+      "vi": "khuỵu gối",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "pointing",
+      "en": "pointing",
+      "vi": "chỉ tay",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "walking",
+      "en": "walking",
+      "vi": "đi",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "talking",
+      "en": "standing and talking",
+      "vi": "đứng nói chuyện",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "sitting_stool",
+      "en": "sitting on bar stool",
+      "vi": "ngồi ghế cao",
+      "status": "chắc"
+    },
+    {
+      "id": "sitting_sofa",
+      "en": "sitting on sofa",
+      "vi": "ngồi sofa",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "using_phone",
+      "en": "looking at phone",
+      "vi": "xem điện thoại",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "holding_cup",
+      "en": "holding a cup",
+      "vi": "cầm cốc",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "hands_in_pockets",
+      "en": "hands in pockets",
+      "vi": "đút tay túi quần",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "at_camera",
+      "en": "close to or adjusting camera",
+      "vi": "sát/chỉnh camera",
+      "status": "Hao xác nhận"
+    },
+    {
+      "id": "bending_over",
+      "en": "bending over",
+      "vi": "cúi người",
+      "status": "Hao duyệt 04/11/2026"
+    }
+  ],
+  "clothing": {
+    "top_type": [
+      "tshirt",
+      "button_shirt",
+      "polo",
+      "sports_jersey",
+      "sweater",
+      "hoodie",
+      "zip_fleece",
+      "longsleeve_top",
+      "jacket"
+    ],
+    "top_color": [
+      "white",
+      "cream",
+      "grey",
+      "black",
+      "navy",
+      "bright_blue",
+      "light_blue",
+      "dark"
+    ],
+    "top_pattern": [
+      "plain",
+      "red_plaid",
+      "bluegrey_plaid",
+      "cream_brown_stripe",
+      "logo_print",
+      "text_print"
+    ],
+    "bottom": [
+      "jeans",
+      "black_trousers",
+      "beige_trousers",
+      "brown_trousers",
+      "khaki",
+      "black_shorts",
+      "long_black_skirt",
+      "grey_trousers"
+    ],
+    "accessory": [
+      "apron_black",
+      "waist_bag",
+      "crossbody_strap",
+      "glasses",
+      "head_camera",
+      "flat_cap"
+    ],
+    "footwear": [
+      "sliders_bw",
+      "white_sneakers",
+      "socks_only"
+    ]
+  },
+  "scene_states": {
+    "fridge_open": "cửa tủ lạnh mở (giấy dán là mốc giờ, xem fridge_notes)",
+    "tall_cupboard_open": "cánh tủ trắng cao mở",
+    "drawer_open": "ngăn kéo mở",
+    "island_state": [
+      "tidy",
+      "dirty_dishes",
+      "food_prepared",
+      "cooking"
+    ],
+    "pot_location": [
+      "stove",
+      "island"
+    ],
+    "towels_on_oven": "khăn caro treo tay lò (từ ~15h)",
+    "towels_on_stools": "khăn caro vắt lưng ghế cao (tối)",
+    "floor_mat_items": "đồ trên tấm đen mép dưới, đổi theo giờ",
+    "window": [
+      "dark",
+      "daylight"
+    ],
+    "living_room_occupied": "có người ở phòng khách",
+    "camera_blocked": "người/vật sát camera",
+    "test_card": "màn hình test, loại khỏi index",
+    "pineapple_count": [
+      2,
+      1
+    ],
+    "teapot_on_left_counter": "ấm trà trắng hoa văn cam, từ ~15h",
+    "water_bottles_state": [
+      "standing",
+      "lying",
+      "none"
+    ]
+  },
+  "lighting": [
+    "tối ngoài cửa sổ lúc sáng sớm (08h, trước bình minh tháng 12 ở Ireland)",
+    "sáng ban ngày qua cửa sổ phòng khách (~09-15h)",
+    "tối, đèn vàng, cửa sổ tối (từ ~16h)"
+  ],
+  "crowding": [
+    "empty kitchen",
+    "1 person",
+    "small group 2-4",
+    "crowded 5+"
+  ],
+  "open_questions": [
+    "yellow_block là gì (rõ nhất 15_2393)",
+    "Chạy lại YOLO lưu bbox để kiểm tv, sink (tập trung 16h)",
+    "Polygon vùng: ai vẽ",
+    "Áp dụng 4 sửa bộ test (B013, B020, B028, B037) thành v0.9?",
+    "yellow_block có phải bơ không (B028)"
+  ],
+  "clothing_notes": {
+    "dark": "Áo tối màu, không phân biệt được đen hay navy (ánh sáng, quay lưng). Hao duyệt 04/11/2026."
+  },
+  "person_where": {
+    "island_near": {
+      "zone": "island",
+      "vi": "cạnh trái đảo, phía ghế cao, gần camera",
+      "new": true
+    },
+    "island_far": {
+      "zone": "island",
+      "vi": "phía xa của đảo, giữa đảo và tủ trắng",
+      "new": true
+    },
+    "sink": {
+      "zone": "sink",
+      "vi": "tại bồn rửa trên đảo"
+    },
+    "stove": {
+      "zone": "stove",
+      "vi": "tại bếp nấu"
+    },
+    "back_counter": {
+      "zone": "back_counter",
+      "vi": "tại quầy sau"
+    },
+    "left_counter": {
+      "zone": "left_counter",
+      "vi": "tại quầy trái"
+    },
+    "fridge": {
+      "zone": "fridge_door",
+      "vi": "tại tủ lạnh"
+    },
+    "bins": {
+      "zone": "bins",
+      "vi": "tại thùng rác"
+    },
+    "living_room": {
+      "zone": "living_room",
+      "vi": "trong phòng khách"
+    },
+    "doorway": {
+      "zone": "living_room",
+      "vi": "khung cửa giữa bếp và phòng khách",
+      "new": true
+    },
+    "near_camera": {
+      "zone": null,
+      "vi": "sát camera, mép trái hoặc mép dưới ảnh",
+      "new": true
+    }
+  },
+  "person_where_note": "Vị trí của người, mịn hơn zone (Hao duyệt 04/11/2026). Dùng trong metadata v2.",
+  "detect_competitors": {
+    "teapot": "teapot",
+    "leaflet": "paper leaflet",
+    "aluminium_tray": "aluminium foil tray",
+    "dish_soap": "dish soap bottle",
+    "floor_mat": "red floor mat",
+    "sofa": "red checked blanket",
+    "dish_rack": "red dish rack",
+    "toaster": "toaster",
+    "wine_oil_bottle": "wine bottle",
+    "kettle": "kettle",
+    "white_box": "tall white box"
+  },
+  "zone_rules": [
+    "Hộp tea_towel có tâm trong vùng tap → orange_towel (ghi riêng, không cộng vào tea_towel).",
+    "Gán vùng cho vật: tâm hộp nằm trong approx_box; nhiều vùng thì chọn vùng nhỏ nhất (vùng con trước vùng cha)."
+  ],
+  "review": {
+    "by": "Claude (Hao ủy quyền duyệt 18/11/2026 18:15)",
+    "checked": [
+      "Vùng oven_handle, cupboard_door vẽ trên 3 ảnh gold: khớp chỗ treo khăn",
+      "Cụm hộp khăn ở x 586–638, y 235–300 là khăn cam trên vòi → thêm vùng tap + luật đổi nhãn",
+      "Quầy trái 8 frame 08–20h: cốc thay đổi theo giờ → bỏ fixed_in_zone của mug (bản nháp sai)",
+      "7 vật mới: bằng chứng là ảnh đích TKIS đã được Hao duyệt hint; chưa có detector",
+      "yellow_block: xem 2 ảnh, không xác định được là bơ",
+      "18/11 tối: dữ liệu OWLv2 5000 ảnh cho thấy khăn cam không có ở mọi frame → bỏ fixed_in_zone của orange_towel",
+      "18/11 22:30: places đo trên 13.729 hộp người: 96% nằm gọn (≥90% diện tích) trong cửa sổ của place mình, 98.5% trong ít nhất một cửa sổ (9 vùng ước lượng của Khanh: 69%); 12% điểm chân sát ranh giới (d1/d2>0.8); hệ số phóng về 384 px tối đa 1.81",
+      "19/11 00:10: Hao xác nhận chỉ Thầy Linh (giảng viên) có thể được gọi tên trong đề"
+    ],
+    "not_checked": [
+      "approx_box các vùng cũ (island, stove...) vẫn là ước lượng v0.5, chưa có polygon"
+    ]
+  },
+  "places": {
+    "living_room": {
+      "desc": "Phòng khách sau khung cửa trái: sofa chăn caro, lò sưởi",
+      "aliases_en": [
+        "living room",
+        "sofa",
+        "couch",
+        "fireplace",
+        "tv"
+      ],
+      "object_zones": [
+        "living_room",
+        "window"
+      ],
+      "feet_center": [
+        256.7,
+        228.4
+      ],
+      "embed_window": [
+        128,
+        84,
+        375,
+        288
+      ],
+      "adjacent": [
+        "doorway",
+        "island_far_left"
+      ],
+      "aliases_vi": [
+        "phòng khách",
+        "sofa",
+        "ghế sofa",
+        "lò sưởi",
+        "tivi",
+        "ti vi",
+        "rèm cửa"
+      ]
+    },
+    "doorway": {
+      "desc": "Lối giữa phòng khách và bếp, cạnh quầy trái (thảm đỏ)",
+      "aliases_en": [
+        "doorway",
+        "door",
+        "entrance",
+        "between the rooms"
+      ],
+      "object_zones": [
+        "floor"
+      ],
+      "feet_center": [
+        249.1,
+        373.7
+      ],
+      "embed_window": [
+        117,
+        105,
+        371,
+        437
+      ],
+      "adjacent": [
+        "stools_side",
+        "living_room",
+        "island_far_left"
+      ],
+      "aliases_vi": [
+        "cửa ra vào",
+        "khung cửa",
+        "lối đi",
+        "hành lang",
+        "cửa phòng khách",
+        "cửa bên hông",
+        "giữa hai phòng"
+      ]
+    },
+    "island_far_left": {
+      "desc": "Phía xa đảo, đầu trái (cạnh trái cây, gần phòng khách)",
+      "aliases_en": [
+        "far end of the island",
+        "left end of the island",
+        "behind the island",
+        "at the island"
+      ],
+      "object_zones": [
+        "island"
+      ],
+      "feet_center": [
+        429.3,
+        222.9
+      ],
+      "embed_window": [
+        309,
+        59,
+        535,
+        240
+      ],
+      "adjacent": [
+        "island_far_center",
+        "living_room",
+        "doorway"
+      ],
+      "aliases_vi": [
+        "đầu xa đảo",
+        "đầu trái đảo",
+        "phía xa đảo",
+        "sau đảo",
+        "phía sau đảo",
+        "bên kia đảo",
+        "đằng sau bàn"
+      ]
+    },
+    "island_far_center": {
+      "desc": "Phía xa đảo, giữa (dứa, giá bát)",
+      "aliases_en": [
+        "behind the island",
+        "at the island",
+        "far side of the island"
+      ],
+      "object_zones": [
+        "island",
+        "back_counter"
+      ],
+      "feet_center": [
+        569.7,
+        246.5
+      ],
+      "embed_window": [
+        465,
+        56,
+        675,
+        268
+      ],
+      "adjacent": [
+        "sink_side",
+        "island_far_left",
+        "stove_front"
+      ],
+      "aliases_vi": [
+        "sau đảo",
+        "phía sau đảo",
+        "bên kia đảo",
+        "phía xa đảo",
+        "bên kia bàn",
+        "đằng sau bàn"
+      ]
+    },
+    "sink_side": {
+      "desc": "Phía xa đảo, bên phải: bồn rửa, vòi, sát bếp nấu",
+      "aliases_en": [
+        "at the sink",
+        "by the sink",
+        "at the tap",
+        "washing up",
+        "at the stove"
+      ],
+      "object_zones": [
+        "sink",
+        "tap",
+        "cupboard_door"
+      ],
+      "feet_center": [
+        703.5,
+        273.3
+      ],
+      "embed_window": [
+        590,
+        54,
+        843,
+        315
+      ],
+      "adjacent": [
+        "stove_front",
+        "island_far_center"
+      ],
+      "aliases_vi": [
+        "bồn rửa",
+        "chậu rửa",
+        "bồn nước",
+        "vòi nước",
+        "rửa đồ",
+        "rửa bát",
+        "rửa tay",
+        "rửa chén"
+      ]
+    },
+    "stove_front": {
+      "desc": "Trước bếp nấu và đầu phải đảo",
+      "aliases_en": [
+        "at the stove",
+        "at the oven",
+        "at the cooker",
+        "by the hob",
+        "right end of the island"
+      ],
+      "object_zones": [
+        "stove",
+        "oven_handle"
+      ],
+      "feet_center": [
+        763.2,
+        374.9
+      ],
+      "embed_window": [
+        617,
+        70,
+        888,
+        432
+      ],
+      "adjacent": [
+        "sink_side",
+        "right_counter",
+        "fridge_bins"
+      ],
+      "aliases_vi": [
+        "bếp nấu",
+        "bếp lò",
+        "lò nấu",
+        "lò nướng",
+        "bếp ga",
+        "trước bếp",
+        "họng bếp",
+        "đầu phải đảo"
+      ]
+    },
+    "right_counter": {
+      "desc": "Quầy phải cạnh bếp nấu, trước tủ lạnh",
+      "aliases_en": [
+        "counter on the right",
+        "next to the stove",
+        "by the fridge"
+      ],
+      "object_zones": [
+        "back_counter",
+        "fridge_door"
+      ],
+      "feet_center": [
+        905.3,
+        416.9
+      ],
+      "embed_window": [
+        747,
+        72,
+        1058,
+        488
+      ],
+      "adjacent": [
+        "fridge_bins",
+        "stove_front",
+        "sink_side"
+      ],
+      "aliases_vi": [
+        "quầy bên phải",
+        "quầy phải",
+        "cạnh bếp",
+        "hông tủ lạnh",
+        "cạnh tủ lạnh"
+      ]
+    },
+    "fridge_bins": {
+      "desc": "Tủ lạnh (cửa mở ở phải) và thùng rác đầu đảo",
+      "aliases_en": [
+        "fridge",
+        "refrigerator",
+        "bins",
+        "trash",
+        "by the bins"
+      ],
+      "object_zones": [
+        "bins",
+        "fridge_door",
+        "floor"
+      ],
+      "feet_center": [
+        839.8,
+        539.5
+      ],
+      "embed_window": [
+        634,
+        105,
+        1025,
+        625
+      ],
+      "adjacent": [
+        "right_counter",
+        "stove_front",
+        "foreground_right"
+      ],
+      "aliases_vi": [
+        "tủ lạnh",
+        "thùng rác"
+      ]
+    },
+    "stools_side": {
+      "desc": "Cạnh ghế cao, mép gần của đảo bên trái, quầy trái",
+      "aliases_en": [
+        "stools",
+        "bar stools",
+        "near end of the island",
+        "left counter",
+        "coffee"
+      ],
+      "object_zones": [
+        "stools",
+        "left_counter"
+      ],
+      "feet_center": [
+        327.6,
+        493.8
+      ],
+      "embed_window": [
+        142,
+        122,
+        485,
+        563
+      ],
+      "adjacent": [
+        "doorway",
+        "foreground_left",
+        "foreground_center"
+      ],
+      "aliases_vi": [
+        "ghế bar",
+        "ghế cao",
+        "ghế đẩu",
+        "ghế trắng",
+        "quầy trái",
+        "quầy trà",
+        "quầy pha trà",
+        "máy pha cà phê",
+        "đầu gần đảo"
+      ]
+    },
+    "foreground_left": {
+      "desc": "Sát camera bên trái (quầy trái, máy nướng)",
+      "aliases_en": [
+        "foreground",
+        "near the camera",
+        "close to the camera",
+        "bottom left"
+      ],
+      "object_zones": [
+        "floor_mat_front",
+        "left_counter"
+      ],
+      "feet_center": [
+        305.1,
+        647.0
+      ],
+      "embed_window": [
+        12,
+        166,
+        523,
+        719
+      ],
+      "adjacent": [
+        "stools_side",
+        "foreground_center"
+      ],
+      "aliases_vi": [
+        "tiền cảnh",
+        "gần camera",
+        "sát camera",
+        "góc dưới bên trái"
+      ]
+    },
+    "foreground_center": {
+      "desc": "Sát camera giữa",
+      "aliases_en": [
+        "foreground",
+        "near the camera",
+        "close to the camera",
+        "bottom of the frame"
+      ],
+      "object_zones": [
+        "floor_mat_front",
+        "floor"
+      ],
+      "feet_center": [
+        530.6,
+        631.9
+      ],
+      "embed_window": [
+        301,
+        134,
+        739,
+        719
+      ],
+      "adjacent": [
+        "foreground_right",
+        "foreground_left",
+        "stools_side"
+      ],
+      "aliases_vi": [
+        "tiền cảnh",
+        "gần camera",
+        "sát camera",
+        "giữa tiền cảnh",
+        "phía dưới khung hình"
+      ]
+    },
+    "foreground_right": {
+      "desc": "Sát camera bên phải (thảm đỏ trước tủ lạnh)",
+      "aliases_en": [
+        "foreground",
+        "near the camera",
+        "bottom right"
+      ],
+      "object_zones": [
+        "floor",
+        "bins"
+      ],
+      "feet_center": [
+        705.2,
+        661.9
+      ],
+      "embed_window": [
+        502,
+        133,
+        941,
+        719
+      ],
+      "adjacent": [
+        "foreground_center",
+        "fridge_bins",
+        "stove_front"
+      ],
+      "aliases_vi": [
+        "tiền cảnh",
+        "gần camera",
+        "sát camera",
+        "góc dưới bên phải"
+      ]
+    }
+  },
+  "surface_windows": {
+    "surf_island": {
+      "desc": "Mặt đảo (vật trên đảo)",
+      "embed_window": [
+        300,
+        128,
+        760,
+        473
+      ],
+      "object_zones": [
+        "island",
+        "sink",
+        "tap"
+      ]
+    },
+    "surf_stove_back": {
+      "desc": "Bếp nấu + quầy sau (nồi, chảo, khăn tay lò)",
+      "embed_window": [
+        600,
+        110,
+        1040,
+        440
+      ],
+      "object_zones": [
+        "stove",
+        "back_counter",
+        "oven_handle"
+      ]
+    },
+    "surf_left_counter": {
+      "desc": "Quầy trái góc cà phê (cốc, ấm trà)",
+      "embed_window": [
+        40,
+        300,
+        300,
+        560
+      ],
+      "object_zones": [
+        "left_counter"
+      ]
+    }
+  },
+  "place_rules": [
+    "Người: điểm chân = (giữa cạnh dưới hộp); place = tâm cụm gần nhất. Nếu d1/d2 > 0.8 (12% người) ghi thêm place thứ hai, trọng số w1 = d2/(d1+d2).",
+    "Người sau đảo bị che chân: điểm chân là mép dưới phần thấy được (≈ mép đảo); các place island_far_* và sink_side đã tính theo đúng hiện tượng này.",
+    "Câu hỏi: cụm nơi chốn → place qua aliases_en; place kề (adjacent) được cộng ít điểm (lọc mềm).",
+    "Kênh region: nhúng mỗi embed_window (places + surface_windows), đệm thành gần vuông, không ép méo; lấy max theo frame; cửa sổ mang đúng id place."
+  ],
+  "named_people": {
+    "thay_linh": {
+      "names": [
+        "Thầy Linh",
+        "thầy Linh",
+        "Linh",
+        "Mr Linh",
+        "teacher Linh"
+      ],
+      "role": "giảng viên bộ môn DS314, có trong dữ liệu",
+      "appearance_en": "a short man with glasses wearing a bright blue long-sleeve top and jeans",
+      "appearance_vi": "người đàn ông nhỏ con đeo kính, mặc áo xanh dương sáng dài tay (sweater hoặc áo dài tay), quần jeans",
+      "seen_in": [
+        "19_3410.jpg",
+        "20_1531.jpg"
+      ],
+      "use": "query rewrite thay tên bằng appearance_vi cho kênh hình; từ 23/11 STRUCT có people.items[].person (bộ phân loại 12 người), thầy Linh = người 1, slot persons đọc 'thầy Linh' thành person 1"
+    }
+  },
+  "numbers_vi": {
+    "một": 1,
+    "hai": 2,
+    "ba": 3,
+    "bốn": 4,
+    "năm": 5,
+    "sáu": 6,
+    "bảy": 7,
+    "tám": 8,
+    "chín": 9,
+    "mười": 10,
+    "vài": 3,
+    "mấy": 3
+  },
+  "query_vi": {
+    "struct_objects": [
+      "bowl",
+      "cutting_board",
+      "drinking_glass",
+      "frying_pan",
+      "mug",
+      "orange_towel",
+      "plate",
+      "stock_pot",
+      "tea_towel",
+      "water_bottle"
+    ],
+    "counted_objects": [
+      "water_bottle",
+      "tea_towel",
+      "plate"
+    ],
+    "zone_alias": {
+      "floor": [
+        "floor",
+        "bins",
+        "floor_mat_front"
+      ],
+      "bins": [
+        "bins",
+        "floor"
+      ],
+      "sink": [
+        "sink",
+        "tap"
+      ],
+      "tap": [
+        "tap",
+        "sink"
+      ],
+      "stools": [
+        "stools",
+        "island"
+      ],
+      "island": [
+        "island",
+        "stools",
+        "sink"
+      ]
+    },
+    "person_words": [
+      "người",
+      "đàn ông",
+      "phụ nữ",
+      "cô gái",
+      "chàng trai",
+      "thanh niên",
+      "nhân vật",
+      "chủ thể",
+      "anh ấy",
+      "cô ấy",
+      "anh ta",
+      "mặc",
+      "đứng",
+      "ngồi",
+      "cúi",
+      "quay lưng",
+      "bước",
+      "đi qua",
+      "nấu",
+      "thái",
+      "thầy linh",
+      "thầy"
+    ],
+    "person_nouns": [
+      "người đàn ông",
+      "đàn ông",
+      "phụ nữ",
+      "cô gái",
+      "chàng trai",
+      "thanh niên",
+      "nhân vật",
+      "chủ thể",
+      "người"
+    ],
+    "not_doorway": [
+      "cửa tủ lạnh",
+      "cửa lò",
+      "cánh cửa",
+      "cửa tủ",
+      "cửa kính",
+      "cánh tủ"
+    ],
+    "classifiers": [
+      "chiếc",
+      "cái",
+      "quả",
+      "tờ",
+      "tấm",
+      "vỏ",
+      "bó",
+      "cây",
+      "miếng",
+      "chồng"
+    ],
+    "empty_kitchen": [
+      "không có ai",
+      "không thấy ai",
+      "không một ai",
+      "không có người",
+      "vắng người",
+      "vắng vẻ",
+      "yên ắng"
+    ],
+    "empty_place_words": [
+      "bếp",
+      "gian bếp",
+      "khu bếp",
+      "căn bếp",
+      "khung hình",
+      "phòng"
+    ],
+    "crowd": [
+      "đông người",
+      "chật kín",
+      "nhiều người",
+      "nhóm đông",
+      "đông đúc"
+    ],
+    "fridge_words": [
+      "tủ lạnh"
+    ],
+    "paper_words": [
+      "tờ giấy",
+      "tờ thông báo",
+      "tờ"
+    ],
+    "note": "Slot cho STRUCT đọc thẳng từ tiếng Việt; place của NGƯỜI chỉ lấy trong câu có từ chỉ người.",
+    "crowd_count": 7
+  },
+  "rewrite_vi": {
+    "drop_patterns": [
+      ",?\\s*(?:đội|đeo)\\s+(?:mũ|nón)(?: (?:lưỡi trai|nồi|len|lưỡi|sẫm|đen|trắng|xám|xanh|tối màu|màu \\w+))*(?: gắn camera)?",
+      ",?\\s*đeo\\s+(?:camera|thiết bị gắn \\w+)",
+      "\\s*(?:có |in )?(?:logo |hàng |dòng )?chữ(?: \\w+)?(?: màu \\w+)? [A-Z0-9]{2,}\\b"
+    ],
+    "synonyms": {
+      "chậu rửa": "bồn rửa",
+      "dĩa": "đĩa",
+      "ca rô": "caro",
+      "kẻ ca rô": "caro"
+    }
+  },
+  "glossary_vi_en": [
+    [
+      "đảo bếp",
+      "kitchen island"
+    ],
+    [
+      "bồn rửa",
+      "sink"
+    ],
+    [
+      "vòi nước",
+      "tap"
+    ],
+    [
+      "bếp nấu",
+      "stove"
+    ],
+    [
+      "bếp lò",
+      "stove"
+    ],
+    [
+      "lò nướng",
+      "oven"
+    ],
+    [
+      "tủ lạnh",
+      "fridge"
+    ],
+    [
+      "thùng rác",
+      "bins"
+    ],
+    [
+      "quầy trà",
+      "tea counter"
+    ],
+    [
+      "quầy trái",
+      "left counter"
+    ],
+    [
+      "quầy",
+      "counter"
+    ],
+    [
+      "ghế bar",
+      "bar stools"
+    ],
+    [
+      "ghế đẩu",
+      "bar stools"
+    ],
+    [
+      "ghế cao",
+      "bar stools"
+    ],
+    [
+      "phòng khách",
+      "living room"
+    ],
+    [
+      "lò sưởi",
+      "fireplace"
+    ],
+    [
+      "tiền cảnh",
+      "foreground"
+    ],
+    [
+      "cửa tủ lạnh",
+      "fridge door"
+    ],
+    [
+      "cánh tủ cao",
+      "tall cupboard door"
+    ],
+    [
+      "thớt",
+      "cutting board"
+    ],
+    [
+      "nồi inox",
+      "steel pot"
+    ],
+    [
+      "chảo",
+      "frying pan"
+    ],
+    [
+      "bình nước",
+      "water bottle"
+    ],
+    [
+      "khăn caro",
+      "checked towel"
+    ],
+    [
+      "khăn cam",
+      "orange towel"
+    ],
+    [
+      "ấm trà",
+      "teapot"
+    ],
+    [
+      "đĩa",
+      "plate"
+    ],
+    [
+      "bát",
+      "bowl"
+    ],
+    [
+      "dứa",
+      "pineapple"
+    ],
+    [
+      "áo len",
+      "sweater"
+    ],
+    [
+      "áo len sọc",
+      "striped sweater"
+    ],
+    [
+      "áo khoác",
+      "jacket"
+    ],
+    [
+      "sơ mi caro",
+      "checked shirt"
+    ],
+    [
+      "áo thi đấu",
+      "sports jersey"
+    ],
+    [
+      "áo thun",
+      "T-shirt"
+    ],
+    [
+      "áo phông",
+      "T-shirt"
+    ],
+    [
+      "quần jeans",
+      "jeans"
+    ],
+    [
+      "quần bò",
+      "jeans"
+    ],
+    [
+      "quần kaki",
+      "khaki trousers"
+    ],
+    [
+      "tạp dề",
+      "apron"
+    ],
+    [
+      "đeo kính",
+      "wearing glasses"
+    ],
+    [
+      "tóc dài",
+      "long-haired"
+    ],
+    [
+      "quay lưng",
+      "with their back to the camera"
+    ],
+    [
+      "áo khoác hoodie",
+      "hoodie"
+    ],
+    [
+      "áo hoodie",
+      "hoodie"
+    ],
+    [
+      "hoodie",
+      "hoodie"
+    ],
+    [
+      "áo sơ mi",
+      "shirt"
+    ],
+    [
+      "sơ mi",
+      "shirt"
+    ],
+    [
+      "sơ mi kẻ caro",
+      "checked shirt"
+    ],
+    [
+      "áo caro",
+      "checked shirt"
+    ],
+    [
+      "caro",
+      "checked"
+    ],
+    [
+      "dài tay",
+      "long-sleeved"
+    ],
+    [
+      "tay dài",
+      "long-sleeved"
+    ],
+    [
+      "ngắn tay",
+      "short-sleeved"
+    ],
+    [
+      "tay ngắn",
+      "short-sleeved"
+    ],
+    [
+      "quần đùi",
+      "shorts"
+    ],
+    [
+      "quần short",
+      "shorts"
+    ],
+    [
+      "váy dài",
+      "long skirt"
+    ],
+    [
+      "quần tây",
+      "trousers"
+    ],
+    [
+      "áo len dài tay",
+      "long-sleeved sweater"
+    ],
+    [
+      "quầy pha trà",
+      "tea counter"
+    ],
+    [
+      "ghế quầy bar",
+      "bar stools"
+    ],
+    [
+      "quầy bar",
+      "bar counter"
+    ],
+    [
+      "tủ kính",
+      "glass cabinet"
+    ],
+    [
+      "cửa tủ",
+      "cupboard door"
+    ],
+    [
+      "đèn thả",
+      "pendant lights"
+    ],
+    [
+      "mặt bàn",
+      "countertop"
+    ]
+  ],
+  "pronouns_vi": {
+    "anh ấy": "người đàn ông đó",
+    "anh ta": "người đàn ông đó",
+    "anh này": "người đàn ông này",
+    "cậu ấy": "chàng trai đó",
+    "ông ấy": "người đàn ông đó",
+    "cô ấy": "người phụ nữ đó",
+    "chị ấy": "người phụ nữ đó",
+    "cô ta": "người phụ nữ đó",
+    "chị ta": "người phụ nữ đó",
+    "bà ấy": "người phụ nữ đó",
+    "anh chàng": "chàng trai",
+    "một anh": "một người đàn ông",
+    "một chú": "một người đàn ông",
+    "một ông": "một người đàn ông",
+    "một chị": "một người phụ nữ",
+    "một cô": "một người phụ nữ",
+    "một bà": "một người phụ nữ"
+  },
+  "pronoun_after_number_vi": {
+    "anh": "người đàn ông",
+    "chú": "người đàn ông",
+    "ông": "người đàn ông",
+    "chị": "người phụ nữ",
+    "cô": "người phụ nữ",
+    "bà": "người phụ nữ"
+  },
+  "colors_vi": [
+    [
+      "xanh dương sáng",
+      "bright blue"
+    ],
+    [
+      "xanh da trời",
+      "light blue"
+    ],
+    [
+      "xanh nhạt",
+      "light blue"
+    ],
+    [
+      "xanh dương",
+      "blue"
+    ],
+    [
+      "xanh nước biển",
+      "blue"
+    ],
+    [
+      "xanh lam",
+      "blue"
+    ],
+    [
+      "xanh tím than",
+      "navy"
+    ],
+    [
+      "xanh navy",
+      "navy"
+    ],
+    [
+      "xanh than",
+      "navy"
+    ],
+    [
+      "xanh đen",
+      "navy"
+    ],
+    [
+      "xanh đậm",
+      "dark blue"
+    ],
+    [
+      "xanh sẫm",
+      "dark blue"
+    ],
+    [
+      "xanh lá cây",
+      "green"
+    ],
+    [
+      "xanh lá",
+      "green"
+    ],
+    [
+      "xanh lục",
+      "green"
+    ],
+    [
+      "xanh rêu",
+      "olive green"
+    ],
+    [
+      "xanh",
+      "blue"
+    ],
+    [
+      "kem",
+      "cream"
+    ],
+    [
+      "be",
+      "beige"
+    ],
+    [
+      "đỏ đô",
+      "maroon"
+    ],
+    [
+      "đỏ rượu",
+      "maroon"
+    ]
+  ],
+  "garment_words_vi": [
+    "áo",
+    "quần",
+    "váy",
+    "hoodie",
+    "sơ mi",
+    "khăn",
+    "tạp dề",
+    "len",
+    "khoác",
+    "màu"
+  ],
+  "colors_note": "Chỉ đổi màu khi đứng sau đồ mặc hoặc chữ 'màu'. 'xanh' một mình = blue vì bộ nhãn áo của nhóm không có xanh lá; Hao sửa nếu thấy sai.",
+  "bm25_vocab": {
+    "fridge": "refrigerator",
+    "tap": "faucet",
+    "bins": "bin",
+    "trash can": "bin",
+    "rubbish bin": "bin",
+    "garbage can": "bin",
+    "trash bin": "bin",
+    "cooker": "stove",
+    "hob": "stove",
+    "checked": "plaid",
+    "checkered": "plaid",
+    "chequered": "plaid",
+    "grey": "gray",
+    "long-sleeve": "long-sleeved",
+    "long sleeved": "long-sleeved",
+    "jumper": "sweater",
+    "pullover": "sweater",
+    "tee": "t-shirt",
+    "tshirt": "t-shirt",
+    "chopping board": "cutting board",
+    "sofa": "couch",
+    "bar stools": "stools",
+    "high chairs": "stools",
+    "skillet": "frying pan",
+    "mobile phone": "phone",
+    "cell phone": "phone",
+    "smartphone": "phone",
+    "trousers": "pants",
+    "cupboard": "cabinet",
+    "worktop": "countertop"
+  },
+  "bm25_vocab_counts": {
+    "refrigerator": {
+      "fridge": 6,
+      "refrigerator": 379
+    },
+    "faucet": {
+      "tap": 0,
+      "faucet": 45
+    },
+    "bin": {
+      "bins": 108,
+      "bin": 1132,
+      "trash can": 150,
+      "rubbish bin": 0,
+      "garbage can": 0,
+      "trash bin": 1130
+    },
+    "stove": {
+      "stove": 4648,
+      "cooker": 0,
+      "hob": 0
+    },
+    "plaid": {
+      "checked": 0,
+      "plaid": 1516,
+      "checkered": 220,
+      "chequered": 0
+    },
+    "gray": {
+      "grey": 287,
+      "gray": 1239
+    },
+    "long-sleeved": {
+      "long-sleeved": 118,
+      "long-sleeve": 14,
+      "long sleeved": 0
+    },
+    "sweater": {
+      "sweater": 1089,
+      "jumper": 0,
+      "pullover": 0
+    },
+    "t-shirt": {
+      "t-shirt": 113,
+      "tee": 0,
+      "tshirt": 0
+    },
+    "cutting board": {
+      "cutting board": 962,
+      "chopping board": 0
+    },
+    "couch": {
+      "sofa": 233,
+      "couch": 379
+    },
+    "stools": {
+      "bar stools": 157,
+      "stools": 160,
+      "high chairs": 0
+    },
+    "frying pan": {
+      "frying pan": 8,
+      "skillet": 0
+    },
+    "phone": {
+      "mobile phone": 0,
+      "cell phone": 0,
+      "smartphone": 3,
+      "phone": 90
+    },
+    "pants": {
+      "trousers": 0,
+      "pants": 774
+    },
+    "cabinet": {
+      "cupboard": 0,
+      "cabinet": 84
+    },
+    "countertop": {
+      "countertop": 2777,
+      "worktop": 0
+    }
+  },
+  "bm25_note": "Đếm trên description của METADATA-ALL-LEXICON.csv (5000 ảnh). Chỉ áp cho câu đưa vào BM25: gặp từ bên trái thì thêm từ bên phải vào cuối câu.",
+  "numbers_en": {
+    "one": 1,
+    "a single": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "a couple of": 2,
+    "a pair of": 2,
+    "both": 2,
+    "second": 2,
+    "third": 3,
+    "fourth": 4
+  },
+  "person_attrs": {
+    "groups": {
+      "sex": {
+        "ids": [
+          "male",
+          "female"
+        ],
+        "aliases_vi": {
+          "male": [
+            "người đàn ông",
+            "đàn ông",
+            "nam",
+            "chàng trai",
+            "thanh niên",
+            "anh",
+            "ông",
+            "chú"
+          ],
+          "female": [
+            "người phụ nữ",
+            "phụ nữ",
+            "nữ",
+            "cô gái",
+            "cô",
+            "chị",
+            "bà"
+          ]
+        }
+      },
+      "top_type": {
+        "ids": [
+          "tshirt",
+          "button_shirt",
+          "polo",
+          "sports_jersey",
+          "sweater",
+          "hoodie",
+          "zip_fleece",
+          "longsleeve_top",
+          "jacket"
+        ],
+        "aliases_vi": {
+          "tshirt": [
+            "áo thun",
+            "áo phông",
+            "áo cộc tay"
+          ],
+          "button_shirt": [
+            "áo sơ mi",
+            "sơ mi"
+          ],
+          "polo": [
+            "áo polo"
+          ],
+          "sports_jersey": [
+            "áo thể thao",
+            "áo thi đấu",
+            "áo đá banh",
+            "áo bóng đá"
+          ],
+          "sweater": [
+            "áo len",
+            "len"
+          ],
+          "hoodie": [
+            "áo hoodie",
+            "hoodie",
+            "áo có mũ"
+          ],
+          "zip_fleece": [
+            "áo nỉ",
+            "áo nỉ khóa kéo"
+          ],
+          "longsleeve_top": [
+            "áo dài tay"
+          ],
+          "jacket": [
+            "áo khoác",
+            "khoác"
+          ]
+        }
+      },
+      "top_color": {
+        "ids": [
+          "white",
+          "cream",
+          "grey",
+          "black",
+          "navy",
+          "bright_blue",
+          "light_blue",
+          "dark"
+        ],
+        "aliases_vi": {
+          "white": [
+            "trắng"
+          ],
+          "cream": [
+            "kem",
+            "màu kem",
+            "be"
+          ],
+          "grey": [
+            "xám",
+            "ghi"
+          ],
+          "black": [
+            "đen"
+          ],
+          "navy": [
+            "xanh navy",
+            "xanh đen",
+            "xanh than",
+            "xanh tím than",
+            "xanh đậm",
+            "xanh sẫm"
+          ],
+          "bright_blue": [
+            "xanh dương sáng",
+            "xanh dương",
+            "xanh nước biển",
+            "xanh lam",
+            "xanh"
+          ],
+          "light_blue": [
+            "xanh nhạt",
+            "xanh da trời",
+            "xanh dương nhạt"
+          ],
+          "dark": [
+            "tối màu",
+            "sẫm màu",
+            "màu tối"
+          ]
+        }
+      },
+      "top_pattern": {
+        "ids": [
+          "plain",
+          "red_plaid",
+          "bluegrey_plaid",
+          "cream_brown_stripe",
+          "logo_print",
+          "text_print"
+        ],
+        "aliases_vi": {
+          "plain": [
+            "trơn"
+          ],
+          "red_plaid": [
+            "caro đỏ",
+            "ca rô đỏ",
+            "kẻ ô đỏ",
+            "caro",
+            "ca rô",
+            "kẻ ô",
+            "kẻ caro"
+          ],
+          "bluegrey_plaid": [
+            "caro xanh",
+            "caro xám",
+            "ca rô xanh",
+            "kẻ ô xanh",
+            "caro",
+            "ca rô",
+            "kẻ ô",
+            "kẻ caro"
+          ],
+          "cream_brown_stripe": [
+            "sọc",
+            "kẻ sọc",
+            "sọc ngang",
+            "sọc kem",
+            "sọc nâu"
+          ],
+          "logo_print": [
+            "có logo",
+            "in logo",
+            "logo"
+          ],
+          "text_print": [
+            "có chữ",
+            "in chữ",
+            "chữ sau lưng"
+          ]
+        }
+      },
+      "bottom": {
+        "ids": [
+          "jeans",
+          "black_trousers",
+          "beige_trousers",
+          "brown_trousers",
+          "khaki",
+          "black_shorts",
+          "long_black_skirt",
+          "grey_trousers"
+        ],
+        "aliases_vi": {
+          "jeans": [
+            "quần jeans",
+            "quần jean",
+            "jeans",
+            "jean",
+            "quần bò"
+          ],
+          "black_trousers": [
+            "quần đen",
+            "quần tây đen"
+          ],
+          "beige_trousers": [
+            "quần be"
+          ],
+          "brown_trousers": [
+            "quần nâu",
+            "quần ôm nâu"
+          ],
+          "khaki": [
+            "quần kaki",
+            "kaki"
+          ],
+          "black_shorts": [
+            "quần đùi đen",
+            "quần short đen"
+          ],
+          "long_black_skirt": [
+            "váy đen",
+            "váy dài",
+            "váy",
+            "chân váy"
+          ],
+          "grey_trousers": [
+            "quần xám",
+            "quần tây xám",
+            "quần màu xám",
+            "quần ghi"
+          ]
+        }
+      },
+      "accessory": {
+        "ids": [
+          "apron_black",
+          "waist_bag",
+          "crossbody_strap",
+          "glasses",
+          "flat_cap"
+        ],
+        "aliases_vi": {
+          "apron_black": [
+            "tạp dề"
+          ],
+          "waist_bag": [
+            "túi hông",
+            "túi đeo hông",
+            "túi bao tử"
+          ],
+          "crossbody_strap": [
+            "dây đeo chéo",
+            "túi đeo chéo"
+          ],
+          "glasses": [
+            "đeo kính",
+            "kính"
+          ],
+          "flat_cap": [
+            "mũ lưỡi trai",
+            "mũ nồi"
+          ]
+        }
+      },
+      "beard": {
+        "ids": [
+          "beard"
+        ],
+        "aliases_vi": {
+          "beard": [
+            "có râu",
+            "râu"
+          ]
+        }
+      }
+    },
+    "near": {
+      "top_color": [
+        [
+          "bright_blue",
+          "light_blue"
+        ],
+        [
+          "navy",
+          "dark",
+          "black"
+        ],
+        [
+          "white",
+          "cream"
+        ]
+      ],
+      "bottom": [
+        [
+          "black_trousers",
+          "black_shorts"
+        ],
+        [
+          "beige_trousers",
+          "khaki"
+        ]
+      ]
+    },
+    "note": "Bộ thuộc tính người dùng chung: slot persons của câu hỏi và people.items[].outfit của STRUCT chỉ dùng id ở đây. Id áo / quần / phụ kiện lấy từ clothing (vocab v3); thêm sex, beard (23/11)."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "variant": "FinalizingFE",
+  "description": "Giao diện và backend hợp nhất tiệm cận hoàn thiện: C-RADIOv4-H siglip2-g 1536D (Crop + Spatial B3a) song song SigLIP2 NaFlex 1152D, Person Crop 1536D/1152D + Roster v0.11, HOI + Scene Graph Stage-2, Temporal Linking E1->E2, JSONL logging và tắt kéo hint DRES.",
+  "visual": {
+    "visual_backend_preference": ["c_radio_v4_h_siglip2g", "siglip2_naflex"],
+    "region_method": "crop",
+    "region_methods": ["crop", "spatial"],
+    "spatial_variant": "B3a_map_head_raw",
+    "person_crop_dims": [1536, 1152],
+    "c_radio_v4_h_siglip2g": {
+      "vision_model": "nvidia/C-RADIOv4-H",
+      "vision_revision": "0057b339059c0b9e1b4ba996f975410ebbfdfcc8",
+      "adaptor": "siglip2-g",
+      "text_model": "google/siglip2-giant-opt-patch16-384",
+      "text_revision": "a713301b217d38485fb2204c808367d10bc3cc40",
+      "dimension": 1536,
+      "canonicalize_punct": true
+    },
+    "model": "google/siglip2-so400m-patch16-naflex",
+    "revision": "cc24074f717b612951c2dead130904ab9b65a81e",
+    "mode": "hybrid",
+    "fusion_lam": 0.2,
+    "agg": "top2",
+    "region_set": "both",
+    "bilingual_vi_en": true,
+    "soft_place_filter": true,
+    "vis_weights": {
+      "person": 1.2,
+      "region": 0.8,
+      "global": 0.3
+    },
+    "text_max_tokens": 64,
+    "sliding_windows": {
+      "enabled": true,
+      "window_content_tokens": 48,
+      "overlap_content_tokens": 16,
+      "stride_tokens": 32,
+      "max_windows": 4,
+      "fusion": "geometric_mean",
+      "eps": 1e-3
+    }
+  },
+  "translation": {
+    "provider": "auto",
+    "envit5_enabled": false,
+    "modes": ["auto", "llm_api", "google_api", "manual", "lexicon_glossary"],
+    "warn_on_glossary_fallback": true,
+    "timeout_seconds": 5.0
+  },
+  "text_family": {
+    "lexicon_version": "v0.11",
+    "lexicon_path": "src/vendor_hao/lexicon/kitchen_lexicon_v0.11.json",
+    "top_k_cutoff": null,
+    "pure_visual_captions": true,
+    "hard_hour_filter": false,
+    "splade_auto_disable_on_fallback": true,
+    "text_meta_weight": 0.25,
+    "person_query_weight": 2.2,
+    "channel_weights": {
+      "struct": 0.65,
+      "bge": 0.50,
+      "splade": 0.0,
+      "bm25": 0.30,
+      "siglip2": 1.0
+    },
+    "rrf_k": 60
+  },
+  "subquery": {
+    "enabled": true,
+    "include_main_query_default": false,
+    "combine": "geometric_mean",
+    "max_slots": 5,
+    "weight_range": [1.0, 1.5]
+  },
+  "reranker": {
+    "enabled": true,
+    "two_stage": true,
+    "mode": "auto",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "top_n": 50,
+    "alpha": 0.35,
+    "fallback_mode": "fine_grained_v2"
+  },
+  "data": {
+    "index_assets_dir": "data/index_assets",
+    "embed_dir_env": "DS314_INDEX_DIR",
+    "image_root_env": "DS314_IMAGE_ROOT"
+  },
+  "server": {
+    "port_env": "FINALIZING_FE_PORT",
+    "default_port": 8000
+  },
+  "dres": {
+    "pull_hints": false
+  },
+  "temporal_linking": {
+    "enabled_default": false,
+    "min_gap_s": 1,
+    "max_gap_s": 120,
+    "anchor": "first"
+  },
+  "hoi_sg": {
+    "enabled": true
+  },
+  "logging": {
+    "enabled": true,
+    "redact_secrets": true
+  }
+}

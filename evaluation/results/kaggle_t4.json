@@ -1,0 +1,99 @@
+{
+  "provider": "Kaggle",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "gpu": "Tesla T4",
+    "revision_sha256": "e08364e066abcc43448d32dc9f6dca1c7f7d01d254fdb031b5ac75f063532b7b"
+  },
+  "status": "PASS",
+  "gpu": {
+    "cuda_available": true,
+    "device_count": 2,
+    "device_name": "Tesla T4",
+    "compute_capability": "7.5",
+    "vram_gb": 14.562,
+    "fp16_finite_ok": true,
+    "recommended_bge_device": "cuda",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0"
+  },
+  "health": {
+    "visual_backend": "c_radio_v4_h_siglip2g",
+    "visual_device": "cuda",
+    "frames": 5000,
+    "person_crop_dims": [
+      1152,
+      1536
+    ],
+    "hoi_sg_frames": 4950,
+    "text_channels": {
+      "bm25": true,
+      "splade": true,
+      "bge": true,
+      "struct": true
+    },
+    "splade_mode": "offline_vocab_fallback",
+    "reranker_mode": "fine_grained_v2+hoi_sg",
+    "refined_captions_loaded": 4950
+  },
+  "missing_frames": 0,
+  "top50_changed": 47,
+  "tail_equal": true,
+  "repeat_equal": true,
+  "probes": [
+    {
+      "channel": "img",
+      "combine": "sum",
+      "rerank": false,
+      "ms": 257.1,
+      "count": 120,
+      "rank_sha256": "0b4697a8a98338695ad73db2d1d659fe9cd6d654ceab924453449972349e4057"
+    },
+    {
+      "channel": "txt",
+      "combine": "sum",
+      "rerank": false,
+      "ms": 265.1,
+      "count": 120,
+      "rank_sha256": "39085c67b82d745e2704adbaaa50cb22910f89c45ab83e0bae80c66c6b054529"
+    },
+    {
+      "channel": "both",
+      "combine": "sum",
+      "rerank": false,
+      "ms": 359.8,
+      "count": 120,
+      "rank_sha256": "76c3ff86521450a6fdf738d18f2791a0c1f50e963d3d726505982ecae96ba19a"
+    },
+    {
+      "channel": "both",
+      "combine": "sum",
+      "rerank": true,
+      "ms": 372.2,
+      "count": 120,
+      "rank_sha256": "1ae3e6e5d99410c2f38fbcc2ead30a679df359b0b7aa00ed72e4a6abb4dc233e"
+    },
+    {
+      "channel": "both",
+      "combine": "geo",
+      "rerank": true,
+      "ms": 372.5,
+      "count": 120,
+      "rank_sha256": "be389c03eb1f46adc065b42914e5c66139580b93f1cced30dff36d486da7ac94"
+    },
+    {
+      "channel": "both",
+      "combine": "sum",
+      "rerank": false,
+      "ms": 900.9,
+      "count": 120,
+      "rank_sha256": "76c3ff86521450a6fdf738d18f2791a0c1f50e963d3d726505982ecae96ba19a"
+    }
+  ],
+  "files": {
+    "t4_preflight.json": "37f78484ec571809c535c863ae2179d5bb4ae00cced58774f10bdac9d07a7347",
+    "t4_search.json": "b0751ab661df3cad8ec8f40703031ce4456ce03ecd13070054d39516426a43cf",
+    "versions.json": "3815d0c9faff3be32b3303c3eeb342e0fdd3541ab770b200a4bd6a74a0b2e7b6"
+  }
+}

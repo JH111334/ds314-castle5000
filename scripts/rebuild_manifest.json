@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "BBOX-BATCH1.jsonl": "de95613f2aaff92c1ca1562ea11aa09885c717ffc7da9fde639b51fbb6aadad4",
+    "BBOX-BATCH2.jsonl": "ad172c623c132d131c0c6c80eb4d70ae9c7c63c64e654319eda8fa25397da181",
+    "BBOX-BATCH3.jsonl": "1d948264570c5b855a87c98653dd59fd18843a17ae1000dafee499b077b49acc",
+    "duyet_lai_2811_full_219.json": "b12ad40f35b46df2f62b126e09357fc5c15a8b148f521ea8d93d039ffe7bed6d",
+    "duyet_lai_2811_k18_map.json": "44bdb3121bd8110dbdaf3ed94b116690c5c1f16f2594fa6fd21060ca507362d5",
+    "exclude_testcard.txt": "bb83c7a9bd93f7f5d74f59b63afceec0bbb82ab7aeac2b00ba52ace288293962",
+    "k18_p9_p12_labels.json": "ac3548764968eba7d88238d33247ecdf425397fbdd390966cca3503007b24c58",
+    "METADATA-BATCH1.csv": "cbf7e260b066fcefe0ef7c809659ab5e651004cdef1779f505f8b0296b59c342",
+    "METADATA-BATCH2.csv": "1d4795249d40c84c04aab00ced52d245c6e5121deb08546e1261e83aa193084b",
+    "METADATA-BATCH3.csv": "a049cab37252f3dc3b08339f07a528057a3f79350fd2235dbbcf2250e576fcfa",
+    "metadata_sample.csv": "03ae302514afcf7b2035f1e7657d65db01ffeef0a60af02bc76ae62e184c50db",
+    "people_link.csv": "ccf7d91aaf1b7ef351c304391713fff7623c3abd10d4e3aa18d1ef0697cea640",
+    "person_profiles_k15.json": "7bc095c097b481aa1e258cf88ae2cc538ac7d5006476382c9dd37f4472cb1bfe",
+    "roster_ab_comparison_receipt.json": "9a696deff1234b6fa312282fce1797c15cb80011ca4a761941165f97ae8ef70d",
+    "STRUCT-BATCH1.jsonl": "b5727f115b930274e55e098eca676720fbba4dd8899cbe907e3289d154562922",
+    "STRUCT-BATCH2.jsonl": "a1708436dbc276fd9580ab27e5b11648caf48149c16aa0ec6c99a0d403decfb6",
+    "STRUCT-BATCH3.jsonl": "79b11f2a256e0f344cf5e2832bf424580c4c0659e3033645352bdfd818ed91ff",
+    "windows15_spec.json": "741818f0b1dd684c51ff908013527e1055e8c43ae92493b1a990bd8fdedbfef2"
+  },
+  "derived": {
+    "people_manifest.csv": "404418a558ea1b82db12c4c40bc3e5971a2d72c768b4a670dadb8c60554e2778",
+    "catalog.csv": "73472f3857db7fb81eef388001284ff83673d3e77b0b6b67173bd33be6538bd6",
+    "merged.csv": "638db53f19ec101afbaf9492f17389d9022ec87b9aa3fd98515eda3ea9ea5c07",
+    "keyframe_map.csv": "3d5da15a6b3466652fa2a25a87200f5661f7650b401ee8f4a422121283874727"
+  },
+  "emb": {
+    "img_full.npy": "5d03b03e975fd1240122e2034916b47c05242e741f6ccb33bd091e2284afef8e",
+    "img_lower.npy": "cbf18f9f92d758efb43e1dd83eee52f508f48f7e099c9d6831726c1d5ba4809e",
+    "img_upper.npy": "e321cf0550e210af9283a00ab5db3a629f858bfa490a1e9aaa4e204e0cc712db",
+    "people_manifest_used.csv": "404418a558ea1b82db12c4c40bc3e5971a2d72c768b4a670dadb8c60554e2778"
+  }
+}

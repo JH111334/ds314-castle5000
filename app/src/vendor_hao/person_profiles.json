@@ -1,0 +1,433 @@
+{
+ "note": "Hồ sơ 12 người (v2 K=18, 28/11): tách thêm lớp 16 (người 9 khoác áo xanh đậm buổi sáng), 17 (người 9 đeo tạp dề đen W3C lúc 12-13h), 18 (người 12 mặc hoodie đen hình gấu). Tất cả attrs đã qua kiểm định lexicon v0.11 person_attrs.",
+ "people": {
+  "1": {
+   "name": "thầy Linh",
+   "outfits": [
+    {
+     "class": 1,
+     "vi": "nam nhỏ con, tóc đen, đeo kính đen, áo len xanh dương dài tay, quần jeans xanh",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "sweater"
+      ],
+      "top_color": [
+       "bright_blue"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "jeans"
+      ],
+      "accessory": [
+       "glasses"
+      ]
+     }
+    }
+   ]
+  },
+  "2": {
+   "outfits": [
+    {
+     "class": 2,
+     "vi": "nam to con, tóc vàng nâu sáng, áo len đen dài tay, quần kaki be",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "sweater"
+      ],
+      "top_color": [
+       "black",
+       "dark"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "khaki",
+       "beige_trousers"
+      ]
+     }
+    }
+   ]
+  },
+  "3": {
+   "outfits": [
+    {
+     "class": 3,
+     "vi": "nam tóc đen, áo sơ mi xanh dương nhạt dài tay, quần đen",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "button_shirt"
+      ],
+      "top_color": [
+       "light_blue",
+       "bright_blue"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "black_trousers"
+      ]
+     }
+    },
+    {
+     "class": 14,
+     "vi": "người 3 khoác áo khoác tối màu, quần đen (thấy lúc 20h)",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "jacket"
+      ],
+      "top_color": [
+       "navy"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "black_trousers"
+      ]
+     }
+    }
+   ]
+  },
+  "4": {
+   "outfits": [
+    {
+     "class": 4,
+     "vi": "nam to con (mập), thấp hơn người 3, tóc đen, áo sơ mi xám, quần xám",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "button_shirt"
+      ],
+      "top_color": [
+       "grey"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "grey_trousers"
+      ]
+     }
+    },
+    {
+     "class": 15,
+     "vi": "người 4 khoác áo khoác tối màu ngoài sơ mi xám, quần xám (thấy lúc 12h)",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "jacket"
+      ],
+      "top_color": [
+       "navy"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "grey_trousers"
+      ]
+     }
+    }
+   ]
+  },
+  "5": {
+   "outfits": [
+    {
+     "class": 5,
+     "vi": "nam gầy, tóc đen, đeo kính, áo sơ mi caro đỏ (kẻ ô đỏ), quần jeans",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "button_shirt"
+      ],
+      "top_color": [],
+      "top_pattern": [
+       "red_plaid"
+      ],
+      "bottom": [
+       "jeans"
+      ],
+      "accessory": [
+       "glasses"
+      ]
+     }
+    }
+   ]
+  },
+  "6": {
+   "outfits": [
+    {
+     "class": 6,
+     "vi": "nam tóc đen, áo len sọc ngang lớn kem, nâu, đen, quần jeans",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "sweater"
+      ],
+      "top_color": [
+       "cream"
+      ],
+      "top_pattern": [
+       "cream_brown_stripe"
+      ],
+      "bottom": [
+       "jeans"
+      ]
+     }
+    },
+    {
+     "class": 11,
+     "vi": "nam tóc đen, áo thun trắng ngắn tay, quần jeans (chiều tối, sau khi cởi áo len)",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "tshirt"
+      ],
+      "top_color": [
+       "white"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "jeans"
+      ]
+     }
+    }
+   ]
+  },
+  "7": {
+   "outfits": [
+    {
+     "class": 7,
+     "vi": "nam cao gầy, có râu, áo khoác nỉ xám, quần jeans, có lúc đeo túi hông",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "zip_fleece",
+       "jacket"
+      ],
+      "top_color": [
+       "grey"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "jeans"
+      ],
+      "accessory": [
+       "waist_bag"
+      ],
+      "beard": [
+       "beard"
+      ]
+     }
+    }
+   ]
+  },
+  "8": {
+   "outfits": [
+    {
+     "class": 8,
+     "vi": "nam tóc đen, đeo kính, áo sơ mi caro xanh xám và trắng (kẻ ô), quần kaki be",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "button_shirt"
+      ],
+      "top_color": [],
+      "top_pattern": [
+       "bluegrey_plaid"
+      ],
+      "bottom": [
+       "khaki",
+       "beige_trousers"
+      ],
+      "accessory": [
+       "glasses"
+      ]
+     }
+    }
+   ]
+  },
+  "9": {
+   "outfits": [
+    {
+     "class": 9,
+     "vi": "nam to con, tóc nâu sáng, đeo kính, áo thể thao xanh dương đậm có logo/chữ (không đeo tạp dề, giờ 14h–20h)",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "sports_jersey",
+       "tshirt"
+      ],
+      "top_color": [
+       "bright_blue",
+       "navy"
+      ],
+      "top_pattern": [
+       "logo_print",
+       "text_print"
+      ],
+      "bottom": [],
+      "accessory": [
+       "glasses"
+      ]
+     }
+    },
+    {
+     "class": 16,
+     "vi": "người 9 khoác áo khóa kéo xanh đậm có mũ và hình in cam sau lưng (buổi sáng 8h–11h, không đeo tạp dề)",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "jacket",
+       "hoodie"
+      ],
+      "top_color": [
+       "navy"
+      ],
+      "top_pattern": [
+       "logo_print"
+      ],
+      "bottom": [],
+      "accessory": [
+       "glasses"
+      ]
+     }
+    },
+    {
+     "class": 17,
+     "vi": "người 9 mặc áo thể thao xanh dương đeo tạp dề đen in chữ W3C (12h–13h)",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "sports_jersey",
+       "tshirt"
+      ],
+      "top_color": [
+       "bright_blue",
+       "navy"
+      ],
+      "top_pattern": [
+       "logo_print",
+       "text_print"
+      ],
+      "bottom": [],
+      "accessory": [
+       "glasses",
+       "apron_black"
+      ]
+     }
+    }
+   ]
+  },
+  "10": {
+   "outfits": [
+    {
+     "class": 10,
+     "vi": "nữ tóc đen dài, áo trắng (hơi kem) dài tay, váy đen (có thể quần ống rộng đen)",
+     "attrs": {
+      "sex": "female",
+      "top_type": [
+       "longsleeve_top"
+      ],
+      "top_color": [
+       "white",
+       "cream"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "long_black_skirt",
+       "black_trousers"
+      ]
+     }
+    }
+   ]
+  },
+  "12": {
+   "outfits": [
+    {
+     "class": 12,
+     "vi": "nữ tóc đen, áo dài tay trắng hoặc áo khoác trắng, quần nâu",
+     "attrs": {
+      "sex": "female",
+      "top_type": [
+       "longsleeve_top",
+       "jacket"
+      ],
+      "top_color": [
+       "white"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "brown_trousers"
+      ]
+     }
+    },
+    {
+     "class": 18,
+     "vi": "người 12 mặc áo khoác hoodie đen in hình gấu trắng trước ngực, quần nâu",
+     "attrs": {
+      "sex": "female",
+      "top_type": [
+       "hoodie"
+      ],
+      "top_color": [
+       "black"
+      ],
+      "top_pattern": [
+       "logo_print",
+       "plain"
+      ],
+      "bottom": [
+       "brown_trousers"
+      ]
+     }
+    }
+   ]
+  },
+  "13": {
+   "outfits": [
+    {
+     "class": 13,
+     "vi": "nam hơi to con, tóc ngắn sáng màu, đeo kính, áo sơ mi trắng dài tay, quần đen, có lúc đeo túi hông",
+     "attrs": {
+      "sex": "male",
+      "top_type": [
+       "button_shirt"
+      ],
+      "top_color": [
+       "white"
+      ],
+      "top_pattern": [
+       "plain"
+      ],
+      "bottom": [
+       "black_trousers"
+      ],
+      "accessory": [
+       "glasses",
+       "waist_bag"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "note_25_11": "Hao duyệt 80 crop người 3/4: cả hai có lúc khoác áo ngoài (3 lúc 20h, 4 lúc 12h); phân biệt bằng quần (3 đen, 4 xám) và dáng (4 thấp, mập).",
+ "note_25_11_b": "Hao: 2 nữ phân biệt bằng quần: 12 quần nâu (áo trắng / hoodie đen, cuối ngày có thể khoác áo trắng), 10 áo trắng + váy đen (có thể quần ống rộng đen). Người 4 quần xám (lexicon v0.11)."
+}

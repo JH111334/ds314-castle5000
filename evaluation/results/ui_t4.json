@@ -1,0 +1,92 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "source_sha256": "039957fc7f6495d63c39e280048fbe173362f3eb246a2467ab4dc0a2fcbf8595",
+  "inputs_sha256": "e32d88843b6292dda33649ea074021e8be4695f0c1df157ae150819d2ffbf876",
+  "images_sha256": "a3ff62343b1b30c0711e17948783d0b688a5e2bee47eec7af5c92f1fe9f1fedd",
+  "contest": {
+    "frames": 5000,
+    "visual_device": "cuda",
+    "person_crop_dims": [
+      1536
+    ],
+    "hoi_sg_frames": 4950,
+    "refined_captions_loaded": 4950,
+    "text_channels": {
+      "bm25": true,
+      "splade": true,
+      "bge": true,
+      "struct": true
+    },
+    "splade_mode": "offline_vocab_fallback",
+    "reranker_mode": "fine_grained_v2+hoi_sg",
+    "catalog_sha256": "73ca85adee94b5b6cba07f58909027f3dca173450d0be282e5c53199cf0f41ab",
+    "images": 5000,
+    "thumbnails": 5000,
+    "backends": {
+      "c_radio_v4_h_siglip2g": {
+        "candidate_ids": 5000,
+        "top120_sha256": {
+          "img": "08e6c9fe28e40e5eb0370de04c68dd93da62271098f449c3337074520d108ad1",
+          "txt": "39085c67b82d745e2704adbaaa50cb22910f89c45ab83e0bae80c66c6b054529",
+          "both": "4c63d079c531c629308863ab93dc34b3c516f19f89df85fa8bfe0558e844c955",
+          "reranked": "e4c4904c84b7c7b3294eff813b8ccbe0b806afcb4ba6238e2fb062b2b8d90a3d",
+          "person": "6839c8a845f3484f0dcd527cce425e29103543ffdb0c648bbd24cbe1d080565a",
+          "spatial": "76c3ff86521450a6fdf738d18f2791a0c1f50e963d3d726505982ecae96ba19a"
+        },
+        "changed_top50": 45,
+        "browser_top1": "day1_Kitchen_19_1002"
+      }
+    }
+  },
+  "dual": {
+    "frames": 5000,
+    "visual_device": "cuda",
+    "person_crop_dims": [
+      1152,
+      1536
+    ],
+    "hoi_sg_frames": 4950,
+    "refined_captions_loaded": 4950,
+    "text_channels": {
+      "bm25": true,
+      "splade": true,
+      "bge": true,
+      "struct": true
+    },
+    "splade_mode": "offline_vocab_fallback",
+    "reranker_mode": "fine_grained_v2+hoi_sg",
+    "catalog_sha256": "73ca85adee94b5b6cba07f58909027f3dca173450d0be282e5c53199cf0f41ab",
+    "images": 5000,
+    "thumbnails": 5000,
+    "backends": {
+      "c_radio_v4_h_siglip2g": {
+        "candidate_ids": 5000,
+        "top120_sha256": {
+          "img": "08e6c9fe28e40e5eb0370de04c68dd93da62271098f449c3337074520d108ad1",
+          "txt": "39085c67b82d745e2704adbaaa50cb22910f89c45ab83e0bae80c66c6b054529",
+          "both": "4c63d079c531c629308863ab93dc34b3c516f19f89df85fa8bfe0558e844c955",
+          "reranked": "e4c4904c84b7c7b3294eff813b8ccbe0b806afcb4ba6238e2fb062b2b8d90a3d",
+          "person": "6839c8a845f3484f0dcd527cce425e29103543ffdb0c648bbd24cbe1d080565a",
+          "spatial": "76c3ff86521450a6fdf738d18f2791a0c1f50e963d3d726505982ecae96ba19a"
+        },
+        "changed_top50": 45,
+        "browser_top1": "day1_Kitchen_19_1002"
+      },
+      "siglip2_naflex": {
+        "candidate_ids": 5000,
+        "top120_sha256": {
+          "img": "db288a460b9bd96b50c9ef52fd81eb7ba3ed7ed7afc6809d264e4c63a1cb98a6",
+          "txt": "39085c67b82d745e2704adbaaa50cb22910f89c45ab83e0bae80c66c6b054529",
+          "both": "7cb94b3ad5905677be400ac17c3cd6fcc4832e036d7a2d2a5405e471971c8cc5",
+          "reranked": "c1e885c8f9d157e7ca783f884a8de6446e9dc65600f95ba788f207ec25080d09",
+          "person": "3cb3e4737fe05467f15d4f5937972368c9bb6a039fd637d27fb127cb8c1d2e97"
+        },
+        "changed_top50": 45,
+        "browser_top1": "day1_Kitchen_16_2054"
+      }
+    }
+  },
+  "revision_sha256": "c20fb982940df339a3763056b9203ce5d64796d56d0eb9ef498c6fa3e4f462bf"
+}

@@ -1,0 +1,27 @@
+# Dữ liệu, ảnh và vector không đưa lên repo
+/data/*
+!/data/README.md
+*.npy
+*.npz
+*.zip
+
+# Tệp sinh khi chạy
+app/cache/
+app/logs/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Khóa và cấu hình riêng
+.env
+.env.*
+
+# LaTeX
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz

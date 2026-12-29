@@ -1,0 +1,77 @@
+{
+  "original": {
+    "k15": {
+      "thuong": {
+        "correct": 518,
+        "count": 527
+      },
+      "dong": {
+        "correct": 234,
+        "count": 243
+      },
+      "labels": 775,
+      "evaluated": 770,
+      "correct": 752,
+      "person_accuracy": 0.9766,
+      "class_accuracy": 0.9545
+    },
+    "k18": {
+      "thuong": {
+        "correct": 555,
+        "count": 566
+      },
+      "dong": {
+        "correct": 234,
+        "count": 245
+      },
+      "labels": 816,
+      "evaluated": 811,
+      "correct": 789,
+      "person_accuracy": 0.9729,
+      "class_accuracy": 0.9383
+    },
+    "pca_variance": 0.8564
+  },
+  "rebuilt": {
+    "k15": {
+      "thuong": {
+        "correct": 515,
+        "count": 527
+      },
+      "dong": {
+        "correct": 233,
+        "count": 243
+      },
+      "labels": 775,
+      "evaluated": 770,
+      "correct": 748,
+      "person_accuracy": 0.9714,
+      "class_accuracy": 0.9481
+    },
+    "k18": {
+      "thuong": {
+        "correct": 554,
+        "count": 566
+      },
+      "dong": {
+        "correct": 235,
+        "count": 245
+      },
+      "labels": 816,
+      "evaluated": 811,
+      "correct": 789,
+      "person_accuracy": 0.9729,
+      "class_accuracy": 0.9383
+    },
+    "pca_variance": 0.8566
+  },
+  "bands_sha256": {
+    "img_full.npy": "5d03b03e975fd1240122e2034916b47c05242e741f6ccb33bd091e2284afef8e",
+    "img_lower.npy": "cbf18f9f92d758efb43e1dd83eee52f508f48f7e099c9d6831726c1d5ba4809e",
+    "img_upper.npy": "e321cf0550e210af9283a00ab5db3a629f858bfa490a1e9aaa4e204e0cc712db",
+    "people_manifest_used.csv": "404418a558ea1b82db12c4c40bc3e5971a2d72c768b4a670dadb8c60554e2778"
+  },
+  "bm25_sha256": "faaec5b42b00ebed48bd6e474a56d6f47391d4732c7ebd312402c049c8666ff7",
+  "fridge_open": 78,
+  "roster_rows": 5000
+}

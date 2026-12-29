@@ -1,0 +1,105 @@
+{
+  "florence": {
+    "count": 5000,
+    "shards": 210,
+    "sha256": "129f0085e7281b519f8e1c45dd44fee6661b379b4a17962fd23054af78241182",
+    "model": "microsoft/Florence-2-base-ft",
+    "revision": "f6c1a25888ffc1d945ee8a1a77ac833c7303d46e"
+  },
+  "qwen": {
+    "count": 5000,
+    "shards": 314,
+    "sha256": "1e4c49ae9de6fe9bf8c9ff47745951c42c367e6d278256b514346b529e59f37f",
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+  },
+  "objects": {
+    "images": 5000,
+    "detections": 742549,
+    "candidates": 125860,
+    "classified": 125860,
+    "outputs": {
+      "owl_labels.json": "341b39636bd0b12706aab085cc89431ee9a72d42a0c095a5ec531369f98079ec",
+      "verify_classes.json": "08c26732157dab57ae72e03e7635bd8ccf0fdf30a9e855764d84381b648a61a2",
+      "owl_all.jsonl": "c79473b91fcfcca325529d2b1d4bdb8648dce99b683ecb29f6216f970f2c905f",
+      "verified.jsonl": "53216a105f8fbc3f3f7073946cbd64219e18211d020e090d3301c1263a05889b"
+    },
+    "models": {
+      "google/owlv2-base-patch16-ensemble": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+      "google/siglip2-so400m-patch16-naflex": "cc24074f717b612951c2dead130904ab9b65a81e"
+    },
+    "shards": 50
+  },
+  "people": {
+    "reference": 13170,
+    "size": 13169,
+    "matched": 13129,
+    "renamed": 64,
+    "k15": {
+      "thuong": {
+        "correct": 516,
+        "count": 528
+      },
+      "dong": {
+        "correct": 231,
+        "count": 242
+      },
+      "labels": 774,
+      "evaluated": 770,
+      "correct": 747,
+      "person_accuracy": 0.9701,
+      "class_accuracy": 0.9455
+    },
+    "k18": {
+      "thuong": {
+        "correct": 554,
+        "count": 567
+      },
+      "dong": {
+        "correct": 234,
+        "count": 244
+      },
+      "labels": 815,
+      "evaluated": 811,
+      "correct": 788,
+      "person_accuracy": 0.9716,
+      "class_accuracy": 0.9359
+    }
+  },
+  "hoi": {
+    "model": "Qwen/Qwen3.5-9B",
+    "input_frames": 5000,
+    "valid_json": 4950,
+    "invalid_json": 0,
+    "gpu": [
+      "NVIDIA L40S"
+    ],
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "pose": 5000
+  },
+  "caption": {
+    "count": 4950,
+    "invalid": 0,
+    "attempts": 6342,
+    "inputs": 10336120,
+    "outputs": 553954,
+    "gpu": [
+      "NVIDIA H200"
+    ],
+    "seconds": 2667.275,
+    "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "revision": "9c4b90e1e4ba969fd3b5378b57d966d725f1b86c",
+    "repaired": 31,
+    "pass1_seconds": 2574.717,
+    "repair_seconds": 92.558,
+    "sha256": "ea608bf56b736d5c53502d3dfbae5e6cc50eaff5593e3f3ec4226230d4358d8b",
+    "packets": 199
+  },
+  "index": {
+    "doc_count": 5000,
+    "active_doc_count": 4950,
+    "test_card_count": 50,
+    "terms_count": 4547,
+    "bm25_sha256": "c283318c85515a1227b5624dba81bea7baa3133c57b4cb839a05f9c3ed17477c"
+  }
+}

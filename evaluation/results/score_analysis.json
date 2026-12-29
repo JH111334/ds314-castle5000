@@ -1,0 +1,426 @@
+{
+ "khớp công thức": 352,
+ "điểm mất": {
+  "SangeRen": {
+   "điểm": 784.36,
+   "giải được": 20,
+   "đúng lần đầu": 16,
+   "mất vì chưa giải": 90.9,
+   "mất vì thời gian": 106.6,
+   "mất vì nộp sai": 18.2
+  },
+  "ChickenGuy": {
+   "điểm": 721.03,
+   "giải được": 21,
+   "đúng lần đầu": 14,
+   "mất vì chưa giải": 45.5,
+   "mất vì thời gian": 201.7,
+   "mất vì nộp sai": 31.8
+  },
+  "♈♈Aries♈♈": {
+   "điểm": 672.0,
+   "giải được": 21,
+   "đúng lần đầu": 12,
+   "mất vì chưa giải": 45.5,
+   "mất vì thời gian": 182.5,
+   "mất vì nộp sai": 104.5
+  },
+  "ramdomly": {
+   "điểm": 655.22,
+   "giải được": 20,
+   "đúng lần đầu": 12,
+   "mất vì chưa giải": 90.9,
+   "mất vì thời gian": 181.1,
+   "mất vì nộp sai": 72.7
+  },
+  "DSReborn": {
+   "điểm": 608.96,
+   "giải được": 19,
+   "đúng lần đầu": 8,
+   "mất vì chưa giải": 136.4,
+   "mất vì thời gian": 172.9,
+   "mất vì nộp sai": 81.8
+  },
+  "Matcha Latte": {
+   "điểm": 603.45,
+   "giải được": 18,
+   "đúng lần đầu": 10,
+   "mất vì chưa giải": 181.8,
+   "mất vì thời gian": 151.1,
+   "mất vì nộp sai": 63.6
+  },
+  "UIT-CueTrace": {
+   "điểm": 590.93,
+   "giải được": 18,
+   "đúng lần đầu": 10,
+   "mất vì chưa giải": 181.8,
+   "mất vì thời gian": 154.5,
+   "mất vì nộp sai": 72.7
+  },
+  "UIA": {
+   "điểm": 585.52,
+   "giải được": 20,
+   "đúng lần đầu": 10,
+   "mất vì chưa giải": 90.9,
+   "mất vì thời gian": 223.3,
+   "mất vì nộp sai": 104.5
+  },
+  "N2T": {
+   "điểm": 551.38,
+   "giải được": 19,
+   "đúng lần đầu": 8,
+   "mất vì chưa giải": 136.4,
+   "mất vì thời gian": 206.5,
+   "mất vì nộp sai": 113.6
+  },
+  "DonanChum": {
+   "điểm": 491.18,
+   "giải được": 16,
+   "đúng lần đầu": 9,
+   "mất vì chưa giải": 272.7,
+   "mất vì thời gian": 172.5,
+   "mất vì nộp sai": 63.6
+  },
+  "FriedRice": {
+   "điểm": 488.38,
+   "giải được": 15,
+   "đúng lần đầu": 11,
+   "mất vì chưa giải": 318.2,
+   "mất vì thời gian": 116.1,
+   "mất vì nộp sai": 81.8
+  },
+  "MiguelMiguel": {
+   "điểm": 461.42,
+   "giải được": 14,
+   "đúng lần đầu": 10,
+   "mất vì chưa giải": 363.6,
+   "mất vì thời gian": 120.4,
+   "mất vì nộp sai": 54.5
+  },
+  "RongChoiw": {
+   "điểm": 444.96,
+   "giải được": 13,
+   "đúng lần đầu": 7,
+   "mất vì chưa giải": 409.1,
+   "mất vì thời gian": 95.9,
+   "mất vì nộp sai": 50.0
+  },
+  "Solo": {
+   "điểm": 433.71,
+   "giải được": 13,
+   "đúng lần đầu": 10,
+   "mất vì chưa giải": 409.1,
+   "mất vì thời gian": 134.5,
+   "mất vì nộp sai": 22.7
+  },
+  "Pandora": {
+   "điểm": 432.98,
+   "giải được": 13,
+   "đúng lần đầu": 8,
+   "mất vì chưa giải": 409.1,
+   "mất vì thời gian": 117.0,
+   "mất vì nộp sai": 40.9
+  },
+  "DoubleH": {
+   "điểm": 432.22,
+   "giải được": 15,
+   "đúng lần đầu": 6,
+   "mất vì chưa giải": 318.2,
+   "mất vì thời gian": 153.4,
+   "mất vì nộp sai": 104.5
+  }
+ },
+ "nửa dễ": {
+  "số câu": 11,
+  "nhóm": 828.4,
+  "hạng": 5,
+  "đội khác cao nhất": [
+   "♈♈Aries♈♈",
+   898.2
+  ],
+  "trung bình 15 đội khác": 761.7
+ },
+ "nửa khó": {
+  "số câu": 11,
+  "nhóm": 740.3,
+  "hạng": 1,
+  "đội khác cao nhất": [
+   "ChickenGuy",
+   579.7
+  ],
+  "trung bình 15 đội khác": 328.1
+ },
+ "ngưỡng khác": {
+  "6": {
+   "số câu": 6,
+   "nhóm": 696.9,
+   "hạng": 1,
+   "đội khác cao nhất": [
+    "ramdomly",
+    491.2
+   ],
+   "trung bình 15 đội khác": 254.4
+  },
+  "8": {
+   "số câu": 8,
+   "nhóm": 730.9,
+   "hạng": 1,
+   "đội khác cao nhất": [
+    "ChickenGuy",
+    538.1
+   ],
+   "trung bình 15 đội khác": 281.5
+  },
+  "14": {
+   "số câu": 14,
+   "nhóm": 710.9,
+   "hạng": 1,
+   "đội khác cao nhất": [
+    "ChickenGuy",
+    612.0
+   ],
+   "trung bình 15 đội khác": 377.4
+  }
+ },
+ "điểm nếu nhanh như trung vị đội khác": 697.69,
+ "câu cùng giải, câu nhóm nhanh hơn": {
+  "UIA": [
+   18,
+   15
+  ],
+  "UIT-CueTrace": [
+   17,
+   12
+  ],
+  "N2T": [
+   17,
+   11
+  ],
+  "DonanChum": [
+   16,
+   15
+  ],
+  "♈♈Aries♈♈": [
+   19,
+   15
+  ],
+  "ChickenGuy": [
+   20,
+   17
+  ],
+  "Matcha Latte": [
+   16,
+   12
+  ],
+  "DoubleH": [
+   14,
+   11
+  ],
+  "DSReborn": [
+   17,
+   12
+  ],
+  "RongChoiw": [
+   13,
+   11
+  ],
+  "MiguelMiguel": [
+   13,
+   10
+  ],
+  "ramdomly": [
+   19,
+   16
+  ],
+  "FriedRice": [
+   14,
+   10
+  ],
+  "Solo": [
+   13,
+   13
+  ],
+  "Pandora": [
+   13,
+   12
+  ]
+ },
+ "theo câu": {
+  "QA02": {
+   "đội khác giải được": 15,
+   "nhóm (s)": 12.633,
+   "trung vị đội khác (s)": 22.1,
+   "nhóm (%)": 2.6,
+   "đội khác (%)": 4.6,
+   "hạng": 3
+  },
+  "KIS06": {
+   "đội khác giải được": 15,
+   "nhóm (s)": 43.111,
+   "trung vị đội khác (s)": 26.9,
+   "nhóm (%)": 14.4,
+   "đội khác (%)": 9.0,
+   "hạng": 14
+  },
+  "QA04": {
+   "đội khác giải được": 15,
+   "nhóm (s)": 26.333,
+   "trung vị đội khác (s)": 58.5,
+   "nhóm (%)": 5.5,
+   "đội khác (%)": 12.2,
+   "hạng": 1
+  },
+  "KIS09": {
+   "đội khác giải được": 15,
+   "nhóm (s)": 43.169,
+   "trung vị đội khác (s)": 41.1,
+   "nhóm (%)": 14.4,
+   "đội khác (%)": 13.7,
+   "hạng": 9
+  },
+  "QA06": {
+   "đội khác giải được": 15,
+   "nhóm (s)": 54.86,
+   "trung vị đội khác (s)": 87.3,
+   "nhóm (%)": 11.4,
+   "đội khác (%)": 18.2,
+   "hạng": 7
+  },
+  "QA03": {
+   "đội khác giải được": 15,
+   "nhóm (s)": 37.303,
+   "trung vị đội khác (s)": 93.9,
+   "nhóm (%)": 7.8,
+   "đội khác (%)": 19.6,
+   "hạng": 2
+  },
+  "KIS11": {
+   "đội khác giải được": 14,
+   "nhóm (s)": 72.196,
+   "trung vị đội khác (s)": 65.4,
+   "nhóm (%)": 24.1,
+   "đội khác (%)": 21.9,
+   "hạng": 10
+  },
+  "KIS16": {
+   "đội khác giải được": 14,
+   "nhóm (s)": 57.668,
+   "trung vị đội khác (s)": 100.5,
+   "nhóm (%)": 19.2,
+   "đội khác (%)": 33.7,
+   "hạng": 1
+  },
+  "KIS10": {
+   "đội khác giải được": 12,
+   "nhóm (s)": 70.81,
+   "trung vị đội khác (s)": 90.9,
+   "nhóm (%)": 23.6,
+   "đội khác (%)": 34.4,
+   "hạng": 3
+  },
+  "KIS03": {
+   "đội khác giải được": 11,
+   "nhóm (s)": null,
+   "trung vị đội khác (s)": 93.2,
+   "nhóm (%)": 100.0,
+   "đội khác (%)": 37.4,
+   "hạng": 11
+  },
+  "QA01": {
+   "đội khác giải được": 14,
+   "nhóm (s)": 69.99,
+   "trung vị đội khác (s)": 237.8,
+   "nhóm (%)": 14.6,
+   "đội khác (%)": 51.4,
+   "hạng": 1
+  },
+  "KIS14": {
+   "đội khác giải được": 14,
+   "nhóm (s)": 135.541,
+   "trung vị đội khác (s)": 165.3,
+   "nhóm (%)": 45.2,
+   "đội khác (%)": 55.2,
+   "hạng": 2
+  },
+  "KIS07": {
+   "đội khác giải được": 13,
+   "nhóm (s)": 58.286,
+   "trung vị đội khác (s)": 192.5,
+   "nhóm (%)": 19.4,
+   "đội khác (%)": 64.7,
+   "hạng": 1
+  },
+  "KIS13": {
+   "đội khác giải được": 9,
+   "nhóm (s)": 168.418,
+   "trung vị đội khác (s)": 181.6,
+   "nhóm (%)": 56.1,
+   "đội khác (%)": 66.7,
+   "hạng": 6
+  },
+  "QA05": {
+   "đội khác giải được": 14,
+   "nhóm (s)": 66.123,
+   "trung vị đội khác (s)": 336.9,
+   "nhóm (%)": 13.8,
+   "đội khác (%)": 72.2,
+   "hạng": 1
+  },
+  "KIS12": {
+   "đội khác giải được": 10,
+   "nhóm (s)": 98.908,
+   "trung vị đội khác (s)": 224.4,
+   "nhóm (%)": 33.0,
+   "đội khác (%)": 79.9,
+   "hạng": 5
+  },
+  "KIS02": {
+   "đội khác giải được": 9,
+   "nhóm (s)": 43.161,
+   "trung vị đội khác (s)": 178.6,
+   "nhóm (%)": 14.4,
+   "đội khác (%)": 81.1,
+   "hạng": 2
+  },
+  "KIS08": {
+   "đội khác giải được": 10,
+   "nhóm (s)": 85.313,
+   "trung vị đội khác (s)": 185.5,
+   "nhóm (%)": 28.4,
+   "đội khác (%)": 86.0,
+   "hạng": 2
+  },
+  "KIS15": {
+   "đội khác giải được": 8,
+   "nhóm (s)": 160.801,
+   "trung vị đội khác (s)": 176.8,
+   "nhóm (%)": 53.6,
+   "đội khác (%)": 87.8,
+   "hạng": 3
+  },
+  "KIS01": {
+   "đội khác giải được": 1,
+   "nhóm (s)": 106.363,
+   "trung vị đội khác (s)": 178.9,
+   "nhóm (%)": 35.5,
+   "đội khác (%)": 100.0,
+   "hạng": 1
+  },
+  "KIS04": {
+   "đội khác giải được": 5,
+   "nhóm (s)": null,
+   "trung vị đội khác (s)": 203.3,
+   "nhóm (%)": 100.0,
+   "đội khác (%)": 100.0,
+   "hạng": 6
+  },
+  "KIS05": {
+   "đội khác giải được": 7,
+   "nhóm (s)": 95.696,
+   "trung vị đội khác (s)": 219.2,
+   "nhóm (%)": 31.9,
+   "đội khác (%)": 100.0,
+   "hạng": 2
+  }
+ }
+}
