@@ -11,7 +11,7 @@ Dùng Python 3.12 theo [hướng dẫn cài đặt](RUN.md#cài-đặt). Chạy 
 | Gói | Nội dung |
 |---|---|
 | [castle5000_assets.zip](https://drive.google.com/file/d/1FSB7JHtGNI3jun5xt7j2SAnb8YyMQPWb/view) | Nhãn nền, mô tả tiếng Việt, đồ thị tương tác thô, bản chỉ mục đối chiếu |
-| [ds314_rebuild_inputs.zip](https://drive.google.com/file/d/1qu8M9Bde1GZtB6rPqwfuy2mAcANww9Ny/view) | 18 tệp gồm metadata gốc, CSV và hộp từng lô, STRUCT, danh sách bảng màu, nhãn duyệt, hồ sơ, liên kết, biên nhận và 15 vùng bếp |
+| [ds314_rebuild_inputs.zip](https://drive.google.com/file/d/1qu8M9Bde1GZtB6rPqwfuy2mAcANww9Ny/view) | 18 tệp gồm metadata gốc (`metadata_sample.csv`, 5.000 dòng), CSV và hộp từng lô, STRUCT, danh sách bảng màu, nhãn duyệt, hồ sơ, liên kết, biên nhận và 15 vùng bếp |
 | [ds314_people_bands.zip](https://drive.google.com/file/d/1X6cBVQz7Zk4tm65zXYCVeg4fhXZrMbK0/view) | Danh mục và 39.510 vector SigLIP2 NaFlex 1.152 chiều đã mã hóa lại |
 
 Giải nén ba lô của môn học vào `data/images/Batch1/`, `Batch2/`, `Batch3/` dưới cùng thư mục `images`. Ví dụ `data/images/Batch1/08_1002.jpg`. Mỗi ảnh giữ tên và nội dung JPEG gốc 1280 × 720. Tổng số ảnh từng lô là 1.853, 1.767 và 1.380. Giữ các gói dữ liệu ở chế độ riêng tư.

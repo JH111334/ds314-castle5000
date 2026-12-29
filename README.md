@@ -2,7 +2,7 @@
 
 **SangeRen · DS314 · Trường Đại học Công nghệ Thông tin, ĐHQG-HCM**
 
-[Báo cáo PDF](report/main.pdf) · [Kết quả theo câu](evaluation/results/README.md) · [Notebook tổng hợp](notebooks/00_results.ipynb) · [Mã nguồn](app/src) · [Hướng dẫn chạy](docs/RUN.md)
+[Báo cáo PDF](report/main.pdf) · [Slide PDF](report/slides.pdf) · [Kết quả theo câu](evaluation/results/README.md) · [Notebook tổng hợp](notebooks/00_results.ipynb) · [Mã nguồn](app/src) · [Hướng dẫn chạy](docs/RUN.md)
 
 ## Mở giao diện nhóm
 
@@ -141,9 +141,11 @@ Trên Modal T4, cả hai chế độ trả đủ 5.000 mã ảnh qua mười nh�
 
 ## Nguồn dữ liệu và công cụ
 
-Ảnh thuộc CASTLE 2024. Nhóm xây dựng từ điển bếp, STRUCT, danh sách người, đồ thị tương tác, vector và chỉ mục. Nhóm sử dụng DRES để ghi nhận kết quả.
+Bộ CASTLE5000 gồm 5.000 ảnh bếp trích từ CASTLE 2024. Tệp ban đầu chứa mã ảnh, thời gian, nhãn đối tượng, số lượng và mô tả tiếng Anh. Nhóm giữ nguyên tệp này trong [gói đầu vào](docs/FROM_IMAGES.md) để [dựng lại ba CSV](offline/metadata/rebuild_csv.py) theo mã ảnh. Hộp phát hiện cung cấp nhãn và số lượng mới. Mỗi mô tả trong ba CSV ghép phần nhóm bổ sung với mô tả ban đầu.
 
-Nhóm thử Qwen3-VL-4B để sinh mô tả và dùng Codex viết lại và sửa lỗi theo lô. Kết quả thi dùng bản tiếng Việt đã lưu. Dữ liệu hiện có chưa xác định được mô hình sinh từng dòng. [Qwen3-VL-30B-A3B](docs/JPEG.md) đã sinh lại 4.950 mô tả trên Modal sau kỳ thi. [Quy trình K18](offline/people/README.md) huấn luyện từ nhãn đã duyệt và vector của ba vùng ảnh cắt.
+Nhóm xây dựng từ điển bếp, STRUCT, [danh sách người](evaluation/results/rebuild_results.json), đồ thị tương tác, vector và chỉ mục. DRES ghi nhận kết quả thi.
+
+Nhóm thử Qwen3-VL-4B để sinh mô tả và dùng Codex viết lại và sửa lỗi theo lô. Kết quả thi dùng bản tiếng Việt đã lưu. Dữ liệu hiện có chưa xác định được mô hình sinh từng dòng. Sau kỳ thi, nhóm chạy [Qwen3-VL-30B-A3B-Instruct](docs/JPEG.md) trên Modal H200. [Kết quả](evaluation/results/jpeg.json) gồm 4.950 mô tả hợp lệ sau khi sửa 31 trường hợp. Điểm thi được tính với chỉ mục dùng lúc thi. [Quy trình K18](offline/people/README.md) huấn luyện từ nhãn đã duyệt và vector của ba vùng ảnh cắt.
 
 ## Thành viên
 

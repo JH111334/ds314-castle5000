@@ -116,7 +116,7 @@ Cuộc thi DS314 quy định hai dạng nhiệm vụ. Với truy vấn ảnh đ�
 
 Đầu vào của hệ thống là một đến năm ô mô tả bằng tiếng Việt, được cập nhật trong từng lượt tìm. Đầu ra là danh sách khung hình đã xếp hạng, kèm vùng khớp và thứ hạng theo từng kênh. Người dùng chọn một mã ảnh để nộp cho KIS, hoặc xem các khung liên quan rồi tự nhập câu trả lời cho QA.
 
-Báo cáo có ba đóng góp chính. Thứ nhất, nhóm xây dựng hệ thống kết hợp đặc trưng hình theo vùng, mô tả tiếng Việt, thuộc tính có cấu trúc và định danh người trên cùng mã ảnh. Thứ hai, metadata ban đầu thiếu và sai nhiều chỗ, nên nhóm xây dựng lại dữ liệu phục vụ tìm kiếm từ 5000 ảnh, gồm mô tả ảnh, bản ghi thuộc tính, đồ thị tương tác, từ điển bếp và danh sách theo khung của 12 nhân vật với 18 lớp ngoại hình. Thứ ba, nhóm phân tích bước xếp hạng lại và việc duyệt ảnh kế cận trên từng câu thi.
+Báo cáo có ba đóng góp chính. Thứ nhất, nhóm xây dựng hệ thống kết hợp đặc trưng hình theo vùng, mô tả tiếng Việt, thuộc tính có cấu trúc và định danh người trên cùng mã ảnh. Thứ hai, nhóm bổ sung thông tin về vị trí, trang phục và tương tác cho 5000 ảnh. Dữ liệu phục vụ tìm kiếm gồm mô tả ảnh, bản ghi thuộc tính, đồ thị tương tác, từ điển bếp và danh sách theo khung của 12 nhân vật với 18 lớp ngoại hình. Thứ ba, nhóm phân tích bước xếp hạng lại và việc duyệt ảnh kế cận trên từng câu thi.
 
 Nhóm khảo sát ba câu hỏi. Việc đặt cửa sổ theo vị trí trong bếp giữ lại bao nhiêu diện tích của người so với lưới theo độ sâu? Khi giữ nguyên gợi ý, bước xếp hạng lại thay đổi vị trí của ảnh đúng như thế nào? Nếu người dùng có cùng ngân sách xem ảnh, duyệt theo thời gian có lợi hơn đọc tiếp danh sách theo điểm hay không? Nhóm đo độ phủ trên từng hộp người và ghép từng truy vấn phát lại với tập ảnh liên quan của chính câu đó, sau đó đối chiếu với lịch sử nộp trên hệ thống chấm điểm DRES.
 
@@ -170,16 +170,18 @@ Hai cuộc thi quốc tế gần với DS314 là Video Browser Showdown (VBS) v�
 \subsection{Đặc điểm dữ liệu và tổ chức chỉ mục}
 CASTLE5000 được trích từ CASTLE 2024, bộ dữ liệu sinh hoạt gồm hình và tiếng từ 15 nguồn đồng bộ thời gian~\cite{castle}. Bộ ảnh do giảng viên cung cấp gồm ba phần Batch1, Batch2 và Batch3, chỉ dùng một camera đặt trong bếp. Camera cố định ghi lại 5000 khung trong 13 khung giờ, từ 08 giờ đến 20 giờ. Hai ảnh được lấy mẫu cách nhau khoảng bảy giây. Nhóm giữ mã gốc của cả 5000 ảnh để đối chiếu khi nộp và tách 50 bảng kiểm tra màu khỏi 4950 khung sinh hoạt. Khung bếp vắng người vẫn có giá trị khi câu hỏi đề cập trạng thái của đồ vật.
 
-Cùng với ảnh, nhóm từng nhận một tệp metadata gồm nhãn vật, số đếm và một câu mô tả tiếng Anh cho mỗi khung. Tệp này chưa đủ để truy vấn. Nó chỉ dùng 17 loại nhãn, thiếu nhiều vật hay được hỏi như dứa, thớt hay chảo, và không có vị trí, trang phục theo từng người hay danh tính. So với STRUCT, số người lệch ở 1250 trong 4950 khung sinh hoạt. Trong 273 khung có ít nhất bảy người, 161 khung bị đếm thiếu. Phép dò từ khóa cho thấy khoảng 450 trong 1117 khung vắng người vẫn được mô tả là có người.
+Mỗi dòng metadata ban đầu ghi mã ảnh, thời gian, nhãn đối tượng, số lượng và mô tả tiếng Anh. Nhóm giữ nguyên tệp này trong \href{https://github.com/JH111334/ds314-castle5000/blob/main/docs/FROM_IMAGES.md}{gói đầu vào} để ghép dữ liệu theo mã ảnh. Bộ 17 nhãn chưa phân biệt được một số vật như dứa, thớt và chảo. Nhóm bổ sung vị trí, trang phục và danh tính theo từng người.
 
-Ở vòng đầu, nhóm ghép câu mô tả có sẵn vào sau mô tả do Qwen sinh. Sau khi thấy các lỗi trên, nhóm viết lại và sửa lỗi toàn bộ mô tả và không dùng nhãn cùng số đếm của tệp. Bản gốc được khôi phục từ danh mục ảnh và đối chiếu bằng SHA-256. Từ điển bếp, hộp người và đồ vật, bản ghi STRUCT, 12 nhân vật với 18 lớp ngoại hình, danh sách người theo khung, đồ thị tương tác, các vector và chỉ mục đều do nhóm tự xây dựng.
+Khi đối chiếu với STRUCT, số người khác nhau ở 1250 trong 4950 khung sinh hoạt. Trong 273 khung có từ bảy người theo STRUCT, 161 khung có số đếm ban đầu thấp hơn. Đây là chênh lệch giữa hai nguồn, chưa cho biết nguồn nào đúng ở từng khung.
+
+Trong ba tệp CSV theo lô, nhóm tính lại nhãn và số lượng từ hộp phát hiện, rồi đặt mô tả bổ sung trước câu mô tả tiếng Anh ban đầu. Khi chạy lại, cả 5000 dòng khớp với ba tệp đã lưu. Phép đối chiếu này kiểm tra cách ghép dữ liệu. Nhóm dùng bản mô tả tiếng Việt đã biên tập để lập chỉ mục thi. Từ điển bếp, STRUCT, danh sách người theo khung, đồ thị tương tác và các chỉ mục do nhóm xây dựng.
 
 Hình~\ref{fig:system} mô tả cách nhóm tách khâu dựng chỉ mục ngoại tuyến khỏi khâu truy vấn trực tuyến. Ở pha ngoại tuyến, mỗi khung được gắn với một mã ảnh duy nhất. Mã này nối ba nhóm dữ liệu gồm đặc trưng thị giác, biểu diễn ngôn ngữ và các thuộc tính có cấu trúc. Khi thay đổi mô tả ảnh, nhóm có thể dựng lại chỉ mục chữ và giữ nguyên ma trận đặc trưng hình. Trước khi nạp các kênh, hệ thống đối chiếu mã kiểm tra của tệp, số dòng và thứ tự mã ảnh. Điều kiện cuối ngăn trường hợp ma trận đủ số dòng nhưng các vector bị gán nhầm ảnh.
 
 Ở pha trực tuyến, hệ thống phân tích từng gợi ý thành các thành phần chỉ người, vật, vị trí và thời gian. Mỗi kênh trả về một danh sách ứng viên. Sau khi hợp nhất, hệ thống kiểm tra quan hệ trên các ứng viên đầu, hiển thị vùng ảnh tương ứng và cho phép duyệt theo thời gian. Cách tổ chức này giữ lại thứ hạng của từng kênh để phân tích các trường hợp kênh hình và kênh chữ đưa ra kết quả khác nhau.
 
 \subsection{Bản ghi thuộc tính STRUCT}\label{sec:struct}
-STRUCT là tên nhóm đặt cho tập bản ghi có cấu trúc, mỗi ảnh một bản ghi. Vector toàn ảnh khó biểu diễn chính xác số người và vị trí của từng người. Metadata ban đầu cũng không đủ các thông tin này. Nhóm trích chúng từ ảnh và lưu thành các trường đếm được. Hình~\ref{fig:struct} cho thấy năm nhóm trường: cảnh, số người, người theo vị trí, đặc điểm từng người và vật theo vùng.
+STRUCT là tên nhóm đặt cho tập bản ghi có cấu trúc, mỗi ảnh một bản ghi. Vector toàn ảnh khó biểu diễn chính xác số người và vị trí của từng người. Nhóm trích chúng từ ảnh và lưu thành các trường đếm được. Hình~\ref{fig:struct} cho thấy năm nhóm trường: cảnh, số người, người theo vị trí, đặc điểm từng người và vật theo vùng.
 
 Các trường được điền từ nhiều nguồn. Florence-2~\cite{florence} phát hiện hộp người, và nhóm bỏ các hộp trùng trước khi đếm. Điểm chân của mỗi hộp được gán vào vị trí gần nhất trong 12 vị trí của từ điển bếp. OWLv2 đề xuất hộp đồ vật, SigLIP2 kiểm tra lại từng hộp. Trạng thái tủ lạnh lấy từ một luật trên điểm ảnh. Mã người và trang phục lấy từ bước định danh.
 
@@ -392,11 +394,11 @@ Với 15 cửa sổ, 12\,605 hộp đạt ngưỡng 90\% diện tích, trong đ�
 Hai cách bố trí có tính bổ sung. Có 5679 hộp nằm trọn trong bố trí 15 cửa sổ nhưng bị cắt ở bố trí chín vùng. Chiều ngược lại có 391 hộp. Gộp cả hai sẽ giữ trọn thêm 391 hộp với chi phí thêm chín vector vùng mỗi ảnh. Vẫn còn 858 hộp không được bao trọn ở cả hai cách. Chỉ số này mô tả hình học của các hộp đã phát hiện. Nó không cho biết số người mà bộ phát hiện bỏ sót hay mức tăng thứ hạng khi thêm vùng.
 
 \subsection{Định danh người và biểu diễn tương tác}
-Dữ liệu gốc không có danh tính và không có nhãn trang phục cho từng người. Nhóm xem các ảnh cắt người, nhận ra những người lặp lại trong ngày và gán nhãn tay cho 774 ảnh cắt. Bộ phân loại học từ các nhãn này rồi gán cho những ảnh cắt còn lại. Kết quả là 12 nhân vật.
+Nhóm đối chiếu ảnh cắt ở các giờ khác nhau để nhận ra những người xuất hiện nhiều lần. Nhãn đã duyệt được dùng để huấn luyện bộ phân loại và gán danh tính cho các ảnh cắt còn lại. Nhóm phân biệt được 12 nhân vật.
 
 Một người có thể thay hoặc khoác thêm áo giữa ngày, nên nhóm tách lớp ngoại hình khỏi danh tính. Ban đầu nhóm dùng 15 lớp. Sau đợt duyệt lại, nhóm tăng lên 18 lớp, mỗi lớp nối với một nhân vật. Nhờ vậy, hệ thống vẫn nhận ra cùng một người ở các lần xuất hiện cách xa nhau. Đặc trưng đầu vào gồm toàn thân, áo và quần.
 
-Nhóm lần lượt giữ lại từng giờ để kiểm tra. Trong 816 ảnh cắt có nhãn, 811 ảnh có kết quả gán để đối chiếu. Hệ thống nhận đúng 789/811 danh tính (97.29\%), gồm 555/566 ở cảnh thường và 234/245 (95.51\%) ở cảnh có ít nhất bảy người. Trang phục cùng màu và che khuất gây khó khăn cho việc phân biệt từng người.
+Nhóm giữ lại từng giờ để đánh giá bộ phân loại có giám sát. Phép chiếu PCA dùng chung dữ liệu từ mọi giờ. Trong 816 ảnh cắt có nhãn, 811 ảnh có dự đoán để đối chiếu. \href{https://github.com/JH111334/ds314-castle5000/blob/main/evaluation/results/rebuild_results.json}{Kết quả K18} lần đầu đạt 789/811 danh tính đúng (97.29\%), gồm 555/566 (98.06\%) ở cảnh thường và 234/245 (95.51\%) ở cảnh đông. Cảnh đông có ít nhất bảy ảnh cắt người trong một khung. Sau khi mã hóa lại, hai nhóm đạt 554/566 và 235/245. Tổng số đúng giữ nguyên dù kết quả từng nhóm thay đổi.
 
 Để giảm ảnh hưởng của nền phía sau người, hệ thống dùng ba vùng cơ thể. Vùng toàn thân giữ dáng và phụ kiện, vùng áo giúp đối chiếu màu hoặc họa tiết, vùng quần bổ sung dấu hiệu khi hai người mặc áo giống nhau. Theo số liệu thực nghiệm của nhóm, phép chiếu PCA về 256 chiều giữ 85.64\% phương sai trước khi phân cụm trang phục. Phần phương sai được giữ lại không đồng nghĩa với tỷ lệ định danh đúng. Vì vậy, nhóm đánh giá tiếp bằng các ảnh cắt có nhãn.
 
@@ -1551,6 +1553,7 @@ Bảng~\ref{tab:ai} phân biệt việc sử dụng AI để chuẩn bị dữ l
 \toprule
 Công cụ & Phần việc\\\midrule
 Qwen3-VL-4B & Thử sinh mô tả ảnh trong bước xử lý dữ liệu ban đầu. Số người trong STRUCT lấy từ Florence-2.\\[1mm]
+Qwen3-VL-30B & Sinh lại mô tả từ ảnh và thông tin có cấu trúc sau kỳ thi.\\[1mm]
 Qwen3.5-9B & Suy ra tương tác người--vật và người--người dựa trên ảnh và các vị trí do YOLO11x-Pose cung cấp.\\[1mm]
 Codex & Nghiên cứu kỹ thuật truy hồi, so sánh phương án theo thời gian, bộ nhớ GPU và tài nguyên tính toán. Viết lại và sửa lỗi mô tả theo lô, hỗ trợ lập trình, kiểm thử, phân tích nhật ký và tính lại các chỉ số. Hỗ trợ soạn thảo báo cáo, công thức, bảng và hình.\\[1mm]
 Claude & Hỗ trợ viết mã cho từ điển, thuộc tính và định danh người. Hỗ trợ xây dựng truy vấn đánh giá, đếm người trên 27 khung đối chiếu, tổng hợp mã, tính lại bảng, rà soát lỗi, biên tập báo cáo và slide. Soạn nháp Mục~II và tìm tài liệu.\\[1mm]
@@ -1558,7 +1561,7 @@ Antigravity & Hỗ trợ tích hợp mã nguồn và tổng hợp tài liệu th
 \end{tabular}
 \end{table}
 
-Bản nộp bổ sung quy trình tạo mô tả tiếng Việt bằng Qwen3-VL-30B-A3B-Instruct~\cite{qwen30}. Quy trình lưu mã ảnh, mã băm của ảnh và lời nhắc và kết quả theo từng khung. Nhóm đã kiểm tra việc ghép 4950 khung sinh hoạt và tách 50 bảng màu. Các kết quả truy hồi trong báo cáo sử dụng chỉ mục lưu từ kỳ thi. Chưa có kết quả thực nghiệm thay thế mô tả bằng đầu ra của mô hình 30B.
+Sau kỳ thi, nhóm chạy Qwen3-VL-30B-A3B-Instruct~\cite{qwen30} trên GPU NVIDIA H200 của Modal. Sau khi tách 50 bảng màu và sửa 31 trường hợp, \href{https://github.com/JH111334/ds314-castle5000/blob/main/evaluation/results/jpeg.json}{lần chạy} thu được 4950 mô tả hợp lệ trong 2667.3~giây. Phép kiểm xác nhận định dạng và độ dài, chưa đánh giá độ chính xác của từng mô tả. Kết quả thi dùng chỉ mục tại thời điểm thi. Nhóm chưa đo riêng tác động của việc thay mô tả lên thứ hạng truy hồi.
 
 Nhóm dùng điểm của giảng viên và phản hồi DRES để đối chiếu kết quả thi. Nhãn do AI hỗ trợ tạo, kể cả phần đếm người trên mẫu nhỏ, có thể sai và không tương đương với đánh giá độc lập của con người.
 
