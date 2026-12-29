@@ -365,6 +365,19 @@ class ServerTest(IndexTest):
         )
         return client, bm25_idx, splade_idx, bge_enc
 
+    def test_splade_default_and_live_override(self):
+        ids = [frame.image_id for frame in self.index.frames]
+        client, _, sparse, _ = self._make_three_text_client(ids, ids, ids)
+        weights = client.get("/api/health").json()["defaults"]["text_channel_weights"]
+        self.assertEqual(weights["splade"], 0.15)
+        query = {"subs": [{"text": "a man", "lang": "en"}], "channel": "txt"}
+        for override, expected in (({}, 0.15), ({"splade": 0.0}, 0.0), ({}, 0.15)):
+            before = len(sparse.calls)
+            response = client.post("/api/search", json={**query, "weights": override})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["applied_weights"]["splade"], expected)
+            self.assertEqual(len(sparse.calls) > before, expected > 0)
+
     def test_three_text_channels_and_two_family_per_hint(self):
         ids = [f.image_id for f in self.index.frames]
         client, bm25_index, splade_index, bge_encoder = self._make_three_text_client([ids[3], ids[0]], [ids[0]], [ids[0], ids[3]])

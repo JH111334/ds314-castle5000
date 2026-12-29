@@ -56,7 +56,7 @@ class DynamicWeightedRrfTest(unittest.TestCase):
         self.assertEqual(DEFAULT_BEST_CHANNEL_BIAS, 0.0)
         self.assertEqual(
             DEFAULT_BASE_WEIGHTS,
-            {"bm25": 0.30, "splade": 0.0, "bge": 0.50, "struct": 0.65, "text_meta": 0.25, "siglip2": 1.0},
+            {"bm25": 0.30, "splade": 0.15, "bge": 0.50, "struct": 0.65, "text_meta": 0.25, "siglip2": 1.0},
         )
         self.assertGreater(DEFAULT_BASE_WEIGHTS["struct"], DEFAULT_BASE_WEIGHTS["bm25"])
         self.assertGreater(DEFAULT_BASE_WEIGHTS["bge"], DEFAULT_BASE_WEIGHTS["bm25"])

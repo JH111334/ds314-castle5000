@@ -458,7 +458,7 @@ Từ điển bếp phiên bản 0.11 tổ chức 18 vùng, 77 vật, 23 hành đ
 
 Nhóm đối chiếu số người trong mô tả gốc với số đếm của STRUCT (Mục~\ref{sec:struct}). Hai nguồn cho số đếm khác nhau ở 1503 trong 2431 trường hợp. Để xác định nguồn nào đúng cần xem lại những người bị che và người xuất hiện ở mép khung.
 
-Nhóm sử dụng mô tả ngắn tập trung vào trang phục, vật thể và hành động. Trong giai đoạn chuẩn bị dữ liệu, nhóm thử Qwen3-VL-4B-Instruct để sinh mô tả từ ảnh. Nhóm dùng Codex để viết lại và sửa lỗi mô tả theo lô, dựa trên mô tả gốc, STRUCT, danh sách người và đồ thị tương tác. Bản tiếng Việt dùng để lập chỉ mục được lưu theo mã ảnh. Dữ liệu hiện có không cho phép xác nhận mô hình sinh văn bản cho từng dòng. Số mô tả vượt giới hạn 512 token của SPLADE giảm từ 813 xuống 0. BM25 giữ tín hiệu khớp từ khóa, SPLADE-v3 mở rộng biểu diễn từ vựng theo hướng thưa và BGE-M3 cung cấp vector đặc cho các cách diễn đạt gần nghĩa. Chỉ mục SPLADE-v3 được dựng từ bản tiếng Anh của mô tả, do mô hình EnViT5~\cite{envit5} dịch. SPLADE không tham gia cấu hình hợp nhất khi thi.
+Nhóm sử dụng mô tả ngắn tập trung vào trang phục, vật thể và hành động. Trong giai đoạn chuẩn bị dữ liệu, nhóm thử Qwen3-VL-4B-Instruct để sinh mô tả từ ảnh. Nhóm dùng Codex để viết lại và sửa lỗi mô tả theo lô, dựa trên mô tả gốc, STRUCT, danh sách người và đồ thị tương tác. Bản tiếng Việt dùng để lập chỉ mục được lưu theo mã ảnh. Dữ liệu hiện có không cho phép xác nhận mô hình sinh văn bản cho từng dòng. Số mô tả vượt giới hạn 512 token của SPLADE giảm từ 813 xuống 0. BM25 giữ tín hiệu khớp từ khóa, SPLADE-v3 mở rộng biểu diễn từ vựng theo hướng thưa và BGE-M3 cung cấp vector đặc cho các cách diễn đạt gần nghĩa. Chỉ mục SPLADE-v3 được dựng từ bản tiếng Anh của mô tả, do mô hình EnViT5~\cite{envit5} dịch. Khi thi trực tiếp, nhóm tắt kênh SPLADE nhưng vẫn giữ chỉ mục.
 
 \subsection{Từ gợi ý tiếng Việt đến điều kiện tìm kiếm}
 Từ điển phân biệt 18 vùng ngữ nghĩa với 12 vị trí đặt người. Vùng ngữ nghĩa mô tả nơi đặt vật hoặc một bộ phận của căn bếp. Vị trí người thường được suy ra từ vùng đứng. Một người đứng cạnh quầy có thể cầm vật phía trên bàn đảo, nên không thể yêu cầu tâm hộp người và tâm hộp vật cùng thuộc một vùng.
@@ -489,7 +489,7 @@ Một người ở xa thường chỉ chiếm phần nhỏ khung hình. Trọng 
 \begin{equation}
  R(d)=\sum_{c:\,d\in L_c}\frac{w_c}{60+r_c(d)}.
 \end{equation}
-Khi thi, nhóm dùng ba kênh chữ là STRUCT, BGE-M3 và BM25, với trọng số khởi đầu lần lượt là 0.65, 0.50 và 0.30. Người dùng có thể chỉnh các trọng số này theo từng câu. Nhóm không dùng SPLADE khi thi và đặt trọng số bằng 0 trong mọi lần chạy toàn hệ thống được báo cáo. Nhật ký không lưu trọng số kênh của từng lượt, nên báo cáo không tách được đóng góp riêng của mỗi kênh chữ.
+Trọng số mặc định của STRUCT, BGE-M3, BM25 và SPLADE lần lượt là 0.65, 0.50, 0.30 và 0.15. Khi thi trực tiếp, nhóm tắt SPLADE và dùng ba kênh còn lại. Người dùng có thể điều chỉnh trọng số theo từng câu. Nhật ký không lưu trọng số kênh của từng lượt, nên báo cáo không tách được đóng góp riêng của mỗi kênh chữ.
 
 Sau khi hợp nhất các kênh chữ, hàm hợp nhất từng ô sử dụng hai danh sách hạng. Gọi $r_{i,V}$ và $r_{i,T}$ là hạng hình và hạng chữ của ảnh trong ô $i$. Với hai họ cùng được bật và trọng số tham chiếu, điểm của một ô là
 \begin{equation}
@@ -598,7 +598,7 @@ I_q(k)=\mathbf{1}\{G_q\cap L_q[1:k]\ne\emptyset\}.
 \end{equation}
 Tỷ lệ câu có ảnh đích trong $k$ vị trí đầu là trung bình của $I_q(k)$. Chẳng hạn, nếu hai ảnh đầu đều thuộc $G_q$, câu đó vẫn đóng góp một lần. Với QA, một câu trả lời có thể được suy ra từ nhiều ảnh. Nhóm dùng kết quả chấm của DRES cho QA và giới hạn phân tích hạng ảnh ở KIS.
 
-Phép ghép giữ cố định câu, nội dung từng ô, kênh, cách hợp nhất và độ sâu danh sách. Mỗi nhánh có 96 lượt theo gợi ý, 16 lượt Sum năm ô, 16 lượt Geo ở mốc nộp, 16 lượt Geo năm ô và 10 lượt chẩn đoán ở độ sâu 500. Mười hai lượt còn lại không thuộc tập ghép KIS dùng để tính hạng. Trọng số SPLADE bằng 0 ở cả hai nhánh. Do mốc nộp và H6 đã nằm trong chuỗi sáu mốc, việc trích chúng để so sánh không tạo thêm quan sát độc lập.
+Phép ghép giữ cố định câu, nội dung từng ô, kênh, cách hợp nhất và độ sâu danh sách. Mỗi nhánh có 96 lượt theo gợi ý, 16 lượt Sum năm ô, 16 lượt Geo ở mốc nộp, 16 lượt Geo năm ô và 10 lượt chẩn đoán ở độ sâu 500. Mười hai lượt còn lại không thuộc tập ghép KIS dùng để tính hạng. Hai nhánh phát lại dùng cùng cấu hình thi trực tiếp, với SPLADE đã tắt. Do mốc nộp và H6 đã nằm trong chuỗi sáu mốc, việc trích chúng để so sánh không tạo thêm quan sát độc lập.
 
 \subsection{Chỉ số và phương pháp so sánh}
 Gọi $G_q$ là tập ảnh liên quan của câu $q$ và $r_q$ là hạng nhỏ nhất của một phần tử thuộc $G_q$ trong danh sách trả về. Nếu danh sách không chứa ảnh đích, quy ước $r_q=\infty$ và $1/r_q=0$. Với $N=16$ và tối đa 120 ứng viên mỗi câu, nhóm tính
@@ -1519,7 +1519,7 @@ Khả năng duyệt theo thời gian được đo trên toàn bộ 5.000 ảnh. 
 Các bảng thời gian và độ phủ là thống kê lưu tại thời điểm đo. Từ CSV đi kèm có thể tính lại điểm và MRR theo cấu hình. Thời gian phản hồi phụ thuộc phần cứng và tải hệ thống.
 
 \subsection{Độ ổn định trên hai máy chủ Tesla T4}
-Nhóm kiểm tra xem cùng một truy vấn có trả về cùng thứ tự ảnh khi chuyển từ Kaggle sang Modal hay không. Hai máy chủ chạy cùng phiên bản mã nguồn với Transformers 4.57.6. Kaggle dùng PyTorch 2.11.0 với CUDA 13.0, còn Modal dùng PyTorch 2.8.0 với CUDA 12.8. Mỗi máy chủ nạp đủ 5000 ảnh, 4950 mô tả, 4950 đồ thị tương tác và hai bộ vector người 1152 và 1536 chiều. SPLADE dùng từ điển dự phòng với trọng số bằng 0.
+Nhóm kiểm tra xem cùng một truy vấn có trả về cùng thứ tự ảnh khi chuyển từ Kaggle sang Modal hay không. Hai máy chủ chạy cùng phiên bản mã nguồn với Transformers 4.57.6. Kaggle dùng PyTorch 2.11.0 với CUDA 13.0, còn Modal dùng PyTorch 2.8.0 với CUDA 12.8. Mỗi máy chủ nạp đủ 5000 ảnh, 4950 mô tả, 4950 đồ thị tương tác và hai bộ vector người 1152 và 1536 chiều. Cả hai máy dùng từ điển dự phòng cho SPLADE. Phép đo này không đánh giá suy luận bằng mô hình SPLADE-v3.
 
 Nhóm giữ nguyên hai gợi ý “a man in a blue shirt” và “washing dishes near the sink” trong sáu lượt tìm ở Bảng~\ref{tab:t4}. Mỗi lượt trả về 120 mã ảnh phân biệt. Khi đối chiếu theo vị trí, cả sáu cặp danh sách đều trùng nhau từ hạng 1 đến hạng 120.
 

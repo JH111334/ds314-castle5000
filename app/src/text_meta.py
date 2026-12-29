@@ -38,7 +38,7 @@ RRF_K = 60
 DEFAULT_TEXT_FAMILY_WEIGHTS: dict[str, float] = {
     "struct": 0.65,
     "bge": 0.50,
-    "splade": 0.0,
+    "splade": 0.15,
     "bm25": 0.30,
 }
 DEFAULT_PERSON_QUERY_WEIGHT = 2.2

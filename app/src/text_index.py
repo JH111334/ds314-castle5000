@@ -493,12 +493,12 @@ RRF_K = 60
 DEFAULT_TEXT_FAMILY_WEIGHTS: dict[str, float] = {
     "struct": 0.65,
     "bge": 0.50,
-    "splade": 0.0,
+    "splade": 0.15,
     "bm25": 0.30,
 }
 DEFAULT_BASE_WEIGHTS: dict[str, float] = {
     "bm25": 0.30,
-    "splade": 0.0,
+    "splade": 0.15,
     "bge": 0.50,
     "struct": 0.65,
     "text_meta": 0.25,

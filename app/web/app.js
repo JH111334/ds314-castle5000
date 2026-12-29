@@ -21,7 +21,7 @@ const TM_WEIGHT_CHOICES = [0.1, 0.25, 0.5];
 const WEIGHTS_SCHEMA_VER = "20261129_capv2";
 const ALL_WEIGHT_KEYS = ["struct", "bge", "splade", "bm25", "siglip2", "person_query"];
 const ALL_VIS_KEYS = ["person", "region", "global"];
-const DEFAULT_SOURCE_WEIGHTS = { struct: 0.65, bge: 0.50, splade: 0.0, bm25: 0.30, siglip2: 1.0, person_query: 2.2 };
+const DEFAULT_SOURCE_WEIGHTS = { struct: 0.65, bge: 0.50, splade: 0.15, bm25: 0.30, siglip2: 1.0, person_query: 2.2 };
 const DEFAULT_VIS_WEIGHTS = { person: 1.2, region: 0.8, global: 0.3 };
 
 try {

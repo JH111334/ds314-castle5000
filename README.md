@@ -110,7 +110,7 @@ flowchart LR
 | Xếp lại | Kiểm tra quan hệ người–vật và chuỗi sự kiện. Khi bật xếp lại, hệ thống giữ nguyên phần sau hạng 50. | [Đồ thị](app/src/hoi_graph.py) · [Xếp hạng](app/src/reranker.py) |
 | Tra cứu và nộp | Người dùng xem kết quả, kiểm tra các khung lân cận và chọn kết quả. Nhật ký lưu lại truy vấn và thứ hạng. | [Máy chủ](app/src/search_server.py) · [Giao diện](app/web) · [DRES](app/src/dres_client.py) |
 
-[Cấu hình](app/configs/finalizing_fe.json) đặt hằng số RRF bằng 60. Với hạng `r` và trọng số `w`, một kênh đóng góp `w / (60 + r)`. Trọng số STRUCT, BGE-M3 và BM25 lần lượt là 0,65, 0,50 và 0,30. SPLADE có trọng số 0. Ở bước kết hợp các gợi ý, Sum dùng tổng điểm, Geo dùng trung bình nhân.
+[Cấu hình](app/configs/finalizing_fe.json) đặt hằng số RRF bằng 60. Với hạng `r` và trọng số `w`, một kênh đóng góp `w / (60 + r)`. Trọng số mặc định của STRUCT, BGE-M3, BM25 và SPLADE lần lượt là 0,65, 0,50, 0,30 và 0,15. Khi thi trực tiếp, nhóm tắt SPLADE. Để tái lập cấu hình thi, kéo thanh SPLADE về mức thấp nhất. Ở bước kết hợp các gợi ý, Sum dùng tổng điểm, Geo dùng trung bình nhân.
 
 ## Xếp lại có giúp tìm đúng ảnh?
 

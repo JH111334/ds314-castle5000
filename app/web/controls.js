@@ -124,7 +124,7 @@ function buildWeightsPayload() {
   return {
     struct: state.textChannels.struct ? clampNum(state.weights.struct, 0.0, 2.0, 0.65) : 0.0,
     bm25: state.textChannels.bm25 ? clampNum(state.weights.bm25, 0.0, 2.0, 0.30) : 0.0,
-    splade: state.textChannels.splade ? clampNum(state.weights.splade, 0.0, 2.0, 0.0) : 0.0,
+    splade: state.textChannels.splade ? clampNum(state.weights.splade, 0.0, 2.0, 0.15) : 0.0,
     bge: state.textChannels.bge ? clampNum(state.weights.bge, 0.0, 2.0, 0.50) : 0.0,
     siglip2: clampNum(state.weights.siglip2, 0.0, 2.0, 1.0),
     person_query: clampNum(state.weights.person_query, 0.0, 4.0, 2.2),

@@ -85,11 +85,11 @@ Máy chủ chạy bằng Python 3.12, PyTorch 2.8.0+cu128 và Transformers 4.57.
 - **Độ phủ.** Danh mục theo giờ khớp 5.000 ID trong `keyframe_map.csv`. Máy chủ trả đủ ảnh và ảnh thu nhỏ. Kênh toàn khung trả đúng từng nhóm 500 ứng viên. Dữ liệu HOI và mô tả tinh chỉnh có 4.950 dòng mỗi nguồn.
 - **Xếp hạng.** Hai gợi ý tiếng Anh về người mặc áo xanh và việc rửa bát được tìm bằng kênh hình, chữ và kết hợp Sum. Bộ xếp lại `fine_grained_v2+hoi_sg` thay đổi 45 vị trí trong 50 ảnh đầu, giữ nguyên 70 vị trí sau và khôi phục thứ tự khi tắt. Kênh người dùng “người mặc áo xanh”. C-RADIO có thêm lần tìm theo vùng Spatial. SHA-256 được tính trên 120 ID nối bằng ký tự xuống dòng, không có dòng trống cuối.
 - **Giao diện.** Chromium gửi “Một người mở tủ lạnh” qua Hình+Chữ và kiểm tra ảnh đầu hiển thị. Mã ảnh trong bảng là kết quả quan sát từ giao diện. Các lượt kiểm không nộp DRES.
-- **Kênh chữ.** BGE-M3 chạy trên CUDA cùng BM25 và STRUCT. SPLADE dùng từ vựng dự phòng, trọng số 0 theo [cấu hình](../../app/configs/finalizing_fe.json). Hai lần chạy không đo suy luận bằng trọng số SPLADE-v3.
+- **Kênh chữ.** BGE-M3 chạy trên CUDA cùng BM25 và STRUCT. SPLADE có [trọng số mặc định](../../app/configs/finalizing_fe.json) 0,15 khi nạp được mô hình. Nhóm tắt kênh này khi thi trực tiếp. Ở chế độ từ điển dự phòng, giao diện tự tắt SPLADE nếu có kênh chữ khác.
 
 ## Đối chiếu Tesla T4
 
-**Sáu cặp danh sách trùng nhau ở cả 120 hạng.** Hai máy chủ dùng cùng phiên bản mã nguồn, Transformers 4.57.6 và hai gợi ý “a man in a blue shirt”, “washing dishes near the sink”. Kaggle dùng PyTorch 2.11.0+cu130, Modal dùng 2.8.0+cu128. Cả hai nạp đủ 5.000 ảnh, 4.950 mô tả, 4.950 đồ thị tương tác và hai bộ vector người 1.152 và 1.536 chiều. SPLADE dùng từ điển dự phòng với trọng số 0.
+**Sáu cặp danh sách trùng nhau ở cả 120 hạng.** Hai máy chủ dùng cùng phiên bản mã nguồn, Transformers 4.57.6 và hai gợi ý “a man in a blue shirt”, “washing dishes near the sink”. Kaggle dùng PyTorch 2.11.0+cu130, Modal dùng 2.8.0+cu128. Cả hai nạp đủ 5.000 ảnh, 4.950 mô tả, 4.950 đồ thị tương tác và hai bộ vector người 1.152 và 1.536 chiều. Cả hai máy dùng từ điển dự phòng. Phép đo không đánh giá suy luận bằng mô hình SPLADE-v3.
 
 | Lượt tìm | Kaggle (ms) | Modal (ms) | Thứ tự 120 ảnh |
 |---|---:|---:|---|

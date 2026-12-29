@@ -91,6 +91,9 @@ class SearchStressTest(unittest.TestCase):
         explicit = _request_defaults(rt, custom, defaults)
         self.assertEqual((explicit.region_method, explicit.weights.splade, explicit.hard_hour_filter), ("crop", 0.1, False))
         rt.text_available = {"splade": True}
+        self.assertEqual(_health_defaults(rt, cfg)["text_channel_weights"]["splade"], 0.15)
+        rt.splade_mode = "model"
+        cfg["text_family"]["channel_weights"] = {"splade": 0.0}
         self.assertEqual(_health_defaults(rt, cfg)["text_channel_weights"]["splade"], 0.0)
 
     def test_place_filter_tracks_active_backend(self):

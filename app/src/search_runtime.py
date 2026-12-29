@@ -87,7 +87,7 @@ class ChannelWeights(BaseModel):
     """Trọng số nguồn chữ, ưu tiên người từ query và họ Hình SigLIP2."""
 
     bm25: float = Field(default=0.30, ge=0, le=2)
-    splade: float = Field(default=0.0, ge=0, le=2)
+    splade: float = Field(default=0.15, ge=0, le=2)
     bge: float = Field(default=0.50, ge=0, le=2)
     struct: float = Field(default=0.65, ge=0, le=2)
     siglip2: float = Field(default=1.0, ge=0, le=2)
@@ -610,7 +610,7 @@ def _health_defaults(rt: _AppRuntime, cfg: dict[str, Any]) -> dict[str, Any]:
         "text_channel_weights": {
             "struct": float(cfg_cw.get("struct", 0.65)),
             "bge": float(cfg_cw.get("bge", 0.50)),
-            "splade": 0.0 if disable_sparse else float(cfg_cw.get("splade", 0.0)),
+            "splade": 0.0 if disable_sparse else float(cfg_cw.get("splade", 0.15)),
             "bm25": float(cfg_cw.get("bm25", 0.30)),
         },
     }
