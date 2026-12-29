@@ -112,6 +112,8 @@ flowchart LR
 
 [Cấu hình](app/configs/finalizing_fe.json) đặt hằng số RRF bằng 60. Với hạng `r` và trọng số `w`, một kênh đóng góp `w / (60 + r)`. Trọng số mặc định của STRUCT, BGE-M3, BM25 và SPLADE lần lượt là 0,65, 0,50, 0,30 và 0,15. Khi thi trực tiếp, nhóm tắt SPLADE. Để tái lập cấu hình thi, kéo thanh SPLADE về mức thấp nhất. Ở bước kết hợp các gợi ý, Sum dùng tổng điểm, Geo dùng trung bình nhân.
 
+Nút **Mặc định** khôi phục trọng số do máy chủ trả về tại `/api/health`. Khi thiếu mô hình SPLADE và có kênh chữ khác, máy chủ tự đặt trọng số SPLADE về 0 để tránh tính trùng tín hiệu từ vựng. Kiểm tra `splade_mode` và `defaults.text_channel_weights.splade` để phân biệt chế độ dự phòng này với thao tác tắt khi thi.
+
 ## Xếp lại có giúp tìm đúng ảnh?
 
 **Hiệu quả phụ thuộc vào lượng thông tin trong truy vấn.** Trên 16 câu KIS, khi dùng Sum ở mốc nộp, MRR giảm từ 0,1461 xuống 0,1358. Khi có đủ sáu gợi ý, MRR tăng từ 0,4994 lên 0,5454. Cả hai khoảng tin cậy 95% đều chứa 0. Với Geo ở mốc nộp, MRR giảm 0,0544, khoảng tin cậy từ −0,1449 đến −0,0010.

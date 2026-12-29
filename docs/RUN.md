@@ -16,7 +16,7 @@ Dùng Python 3.12 64 bit. Chạy lệnh từ thư mục chứa `README.md` và `
 
 ## Cài đặt
 
-Nếu chưa có mã nguồn, tải ZIP từ GitHub rồi giải nén, hoặc chạy các lệnh sau bằng tài khoản được cấp quyền.
+Nếu chưa có mã nguồn, tải ZIP từ GitHub rồi giải nén, hoặc chạy các lệnh sau.
 
 ```bash
 git clone https://github.com/JH111334/ds314-castle5000.git

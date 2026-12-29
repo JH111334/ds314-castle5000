@@ -2,7 +2,9 @@
 
 from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
+import json
 import os
+import re
 import sys
 import threading
 import unittest
@@ -15,6 +17,9 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[1]
 
 with patch.object(sys, "path", [str(ROOT / "src"), *sys.path]):
+    import siglip_search
+    import text_index
+    import text_meta
     from paths import INDEX_ASSETS as ASSETS
     from keyframe_index import Keyframe, KeyframeIndex
     from search_runtime import SearchBody, _health_defaults, _request_defaults
@@ -75,6 +80,41 @@ def _client():
 
 
 class SearchStressTest(unittest.TestCase):
+    def test_release_defaults(self):
+        """Đối chiếu cấu hình, các kênh tìm kiếm và thanh trượt."""
+        cfg = json.loads((ROOT / "configs/finalizing_fe.json").read_text(encoding="utf8"))
+        text, vis = cfg["text_family"], cfg["visual"]
+        channels = dict(text["channel_weights"], person_query=text["person_query_weight"])
+        self.assertEqual(channels["splade"], 0.15)
+        body = SearchBody()
+        self.assertEqual(body.weights.model_dump(), channels)
+        self.assertEqual(body.vis_weights.model_dump(by_alias=True), vis["vis_weights"])
+        for module in (text_index, text_meta):
+            self.assertEqual(module.RRF_K, text["rrf_k"])
+            self.assertEqual(module.DEFAULT_TEXT_FAMILY_WEIGHTS,
+                             {k: channels[k] for k in ("struct", "bge", "bm25", "splade")})
+        windows = vis["sliding_windows"]
+        self.assertEqual(siglip_search.TEXT_MAX_TOKENS, vis["text_max_tokens"])
+        self.assertEqual(siglip_search.DEFAULT_WINDOW_TOKENS, windows["window_content_tokens"])
+        self.assertEqual(siglip_search.DEFAULT_OVERLAP_TOKENS, windows["overlap_content_tokens"])
+        self.assertEqual(siglip_search.DEFAULT_MAX_WINDOWS, windows["max_windows"])
+        self.assertEqual(siglip_search.DEFAULT_WINDOW_TOKENS - siglip_search.DEFAULT_OVERLAP_TOKENS,
+                         windows["stride_tokens"])
+        self.assertEqual(siglip_search.MAX_SUBQUERIES, cfg["subquery"]["max_slots"])
+        rerank = cfg["reranker"]
+        self.assertEqual((body.rerank, body.rerank_top_n, body.rerank_alpha),
+                         (rerank["enabled"], rerank["top_n"], rerank["alpha"]))
+        self.assertEqual((body.lam, body.agg, body.region_set, body.region_method, body.mode),
+                         (vis["fusion_lam"], vis["agg"], vis["region_set"], vis["region_method"], vis["mode"]))
+        html = (ROOT / "web/index.html").read_text(encoding="utf8")
+        inputs = dict(re.findall(r'<input id="([^"]+)"[^>]*?value="([^"]*)"', html))
+        expected = {"lam": 1 - body.lam, "tmWeightRange": text["text_meta_weight"],
+                    "rerankAlpha": body.rerank_alpha}
+        expected.update({"w-" + key: val for key, val in channels.items()})
+        expected.update({"vw-" + key: val for key, val in vis["vis_weights"].items()})
+        for key, val in expected.items():
+            self.assertAlmostEqual(float(inputs[key]), val, msg=key)
+
     def test_config_defaults_and_explicit_overrides(self):
         rt = SimpleNamespace(
             visual_backends={"v": SimpleNamespace(region_methods=["crop", "spatial"])},
@@ -83,7 +123,15 @@ class SearchStressTest(unittest.TestCase):
         )
         cfg = {"visual": {"region_method": "spatial"}, "reranker": {"alpha": 0.22},
                "text_family": {"hard_hour_filter": True, "splade_auto_disable_on_fallback": True}}
+        cfg["visual"]["vis_weights"] = {"global": 0.7, "person": 1.6}
+        cfg["temporal_linking"] = {"enabled_default": True, "min_gap_s": 3, "max_gap_s": 90, "anchor": "last"}
+        cfg["subquery"] = {"combine": "sum"}
         defaults = _health_defaults(rt, cfg)
+        partial = SearchBody.model_validate({"vis_weights": {"person": 0}, "temporal_link": False})
+        mixed = _request_defaults(rt, partial, defaults)
+        self.assertEqual((mixed.vis_weights.global_, mixed.vis_weights.person), (0.7, 0))
+        self.assertEqual((mixed.temporal_link, mixed.temporal_min_gap_s, mixed.temporal_max_gap_s,
+                          mixed.temporal_anchor, mixed.combine), (False, 3, 90, "last", "sum"))
         body = _request_defaults(rt, SearchBody(), defaults)
         self.assertEqual((body.region_method, body.rerank_alpha, body.weights.splade), ("spatial", 0.22, 0))
         self.assertTrue(body.hard_hour_filter)

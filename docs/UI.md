@@ -79,6 +79,10 @@ Mỗi lần kiểm yêu cầu đúng bộ mã hóa, CUDA, số chiều vector ng
 
 Nếu báo sai bộ mã hóa, kiểm tra tiến trình đang giữ cổng 8000. Nếu dùng cổng khác, truyền cùng `--port` cho cả hai lệnh. Khi đổi bộ JPEG, dùng thư mục cache trống để tránh ảnh thu nhỏ từ lần chạy trước. Nếu thiếu trọng số, cho phép tải từ Hugging Face ở lần đầu. Xem `splade_mode` trong JSON để phân biệt mô hình SPLADE với từ vựng dự phòng.
 
+**Mặc định** khôi phục trọng số chữ và hình từ máy chủ. SPLADE dùng 0,15 khi có mô hình. Nếu `splade_mode` là `offline_vocab_fallback` và có kênh chữ khác, máy chủ đặt trọng số về 0. Thao tác tắt SPLADE khi thi là lựa chọn riêng của nhóm. Trình duyệt lưu từng thanh đã chỉnh. Khi đổi phiên bản, hãy đặt lại các tùy chỉnh cũ nếu cần.
+
+Trong chế độ Fusion, thanh trượt biểu thị tỉ lệ vùng ảnh. Mức 80% tương ứng 20% toàn ảnh (`lam = 0.2`). Trong chế độ Hybrid, ba trọng số người, vùng và toàn ảnh lần lượt là 1,2, 0,8 và 0,3.
+
 ## Quy trình tìm kiếm
 
 1. Chọn **Hình**, **Chữ** hoặc **Hình+Chữ**. Dùng hình cho bố cục và trang phục. Dùng chữ cho hành động, vị trí và số người.

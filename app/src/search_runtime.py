@@ -589,7 +589,7 @@ def _health_defaults(rt: _AppRuntime, cfg: dict[str, Any]) -> dict[str, Any]:
         "lam": float(cfg_vis.get("fusion_lam", 0.2)),
         "agg": str(cfg_vis.get("agg", "top2")),
         "region_set": str(cfg_vis.get("region_set", "both")),
-        "combine": "geo",
+        "combine": "sum" if (cfg.get("subquery") or {}).get("combine") == "sum" else "geo",
         "fusion_mode": "two_family_per_hint",
         "text_meta_weight": float(cfg_txt.get("text_meta_weight", 0.25)),
         "text_meta_weight_max": 1.0,
@@ -663,7 +663,10 @@ def _request_defaults(rt: _AppRuntime, body: SearchBody, defaults: dict) -> Sear
     values = {}
     if backend and "region_method" not in fields and defaults["region_method"] in backend.region_methods:
         values["region_method"] = defaults["region_method"]
-    for key in ("hard_hour_filter", "text_meta_weight", "lam", "agg", "region_set"):
+    for key in (
+        "hard_hour_filter", "text_meta_weight", "lam", "agg", "region_set", "combine",
+        "temporal_link", "temporal_min_gap_s", "temporal_max_gap_s", "temporal_anchor",
+    ):
         if key not in fields:
             values[key] = defaults[key]
     for key, option in (("rerank", "enabled"), ("rerank_top_n", "top_n"), ("rerank_alpha", "alpha")):
@@ -673,6 +676,8 @@ def _request_defaults(rt: _AppRuntime, body: SearchBody, defaults: dict) -> Sear
                "siglip2": defaults["siglip2_weight"]}
     weights.update(body.weights.model_dump(exclude_unset=True))
     values["weights"] = ChannelWeights(**weights)
+    visual = body.vis_weights.model_dump(by_alias=True, exclude_unset=True)
+    values["vis_weights"] = VisualWeights(**{**defaults["vis_weights"], **visual})
     return SearchBody.model_validate({**body.model_dump(), **values})
 
 

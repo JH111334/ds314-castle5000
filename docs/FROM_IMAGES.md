@@ -6,7 +6,7 @@ Quy trình CPU kiểm tra JPEG, tính lại trạng thái cửa, số đếm và
 
 ## Đầu vào
 
-Dùng Python 3.12 theo [hướng dẫn cài đặt](RUN.md#cài-đặt). Chạy tại thư mục gốc. Đặt ba ZIP sau cạnh README bằng tài khoản được cấp quyền.
+Dùng Python 3.12 theo [hướng dẫn cài đặt](RUN.md#cài-đặt). Chạy tại thư mục gốc. Đặt ba ZIP sau cạnh README.
 
 | Gói | Nội dung |
 |---|---|

@@ -78,9 +78,9 @@ function toggleRegionSet() {
   research();
 }
 
-function setLam(lam) {
+function setLam(lam, save = true) {
   state.lam = Math.round(Math.min(1, Math.max(0, lam)) * 10) / 10;
-  store.set("lam", state.lam);
+  if (save) store.set("lam", state.lam);
   if ($("lam")) $("lam").value = (1 - state.lam).toFixed(1);
   const g = Math.round(state.lam * 100);
   if ($("lamVal")) $("lamVal").textContent = `${g}:${100 - g}`;
@@ -101,9 +101,9 @@ function nudgeScoring(dir) {
   research(250);
 }
 
-function setCombine(c) {
+function setCombine(c, save = true) {
   state.combine = c === "sum" ? "sum" : "geo";
-  store.set("combine", state.combine);
+  if (save) store.set("combine", state.combine);
   document.querySelectorAll("#combine [data-combine]").forEach((b) => b.classList.toggle("on", b.dataset.combine === state.combine));
 }
 
@@ -134,14 +134,14 @@ function buildWeightsPayload() {
 function setChannelWeight(ch, val, save = true) {
   const maxVal = ch === "person_query" ? 4.0 : 2.0;
   state.weights[ch] = Math.round(clampNum(val, 0.0, maxVal, Number(DEFAULT_SOURCE_WEIGHTS[ch] ?? 1.0)) * 100) / 100;
-  if (save) store.set("weights", JSON.stringify(state.weights));
+  if (save) saveWeightOverride("channel", ch, state.weights[ch]);
   syncWeightUi(ch);
 }
 
 function setTextMetaWeight(val, save = true) {
   const chosen = Math.round(clampNum(val, 0.0, 1.0, 0.25) * 100) / 100;
   state.textMetaWeight = chosen;
-  if (save) store.set("tmWeight", String(chosen));
+  if (save) saveWeightOverride("channel", "text_meta", chosen);
   if ($("tmWeightRange")) $("tmWeightRange").value = chosen.toFixed(2);
   if ($("tmWeightVal")) $("tmWeightVal").textContent = chosen.toFixed(2);
   if ($("ws-tm")) $("ws-tm").classList.toggle("zero", chosen <= 0);
@@ -432,6 +432,27 @@ function showBackendStatus(h) {
   }
 }
 
+// Lưu thanh người dùng chỉnh, không lưu trạng thái tạm khi thiếu mô hình.
+function saveWeightOverride(group, key, value) {
+  const saved = parseJsonStore(WEIGHT_OVERRIDES, {});
+  saved[group] = { ...saved[group], [key]: value };
+  store.set(WEIGHT_OVERRIDES, JSON.stringify(saved));
+}
+
+function loadWeightDefaults(d, saved = parseJsonStore(WEIGHT_OVERRIDES, {})) {
+  state.weightDefaults = d;
+  const channels = {
+    ...DEFAULT_SOURCE_WEIGHTS, ...d.text_channel_weights,
+    siglip2: d.siglip2_weight ?? DEFAULT_SOURCE_WEIGHTS.siglip2,
+    person_query: d.person_query_weight ?? DEFAULT_SOURCE_WEIGHTS.person_query,
+    ...saved.channel,
+  };
+  for (const key of ALL_WEIGHT_KEYS) setChannelWeight(key, channels[key], false);
+  state.visWeights = { ...DEFAULT_VIS_WEIGHTS, ...d.vis_weights, ...saved.visual };
+  ALL_VIS_KEYS.forEach(syncVisWeightUi);
+  setTextMetaWeight(channels.text_meta ?? d.text_meta_weight ?? 0.25, false);
+}
+
 function applySearchDefaults(h) {
   if (h.defaults && typeof h.defaults === "object") {
     const d = h.defaults;
@@ -448,19 +469,13 @@ function applySearchDefaults(h) {
       syncRerankUi();
     }
     if (!store.get("searchMode", "") && d.mode) state.searchMode = d.mode;
-    if (!store.get("weights", "") && d.text_channel_weights) {
-      ALL_WEIGHT_KEYS.forEach((ch) => {
-        if (ch in d.text_channel_weights) state.weights[ch] = Number(d.text_channel_weights[ch]);
-      });
-      if ("siglip2_weight" in d) state.weights.siglip2 = Number(d.siglip2_weight);
-      if ("person_query_weight" in d) state.weights.person_query = Number(d.person_query_weight);
-      ALL_WEIGHT_KEYS.forEach(syncWeightUi);
-    }
-    if (!store.get("visWeights", "") && d.vis_weights) {
-      ALL_VIS_KEYS.forEach((vk) => {
-        if (vk in d.vis_weights) state.visWeights[vk] = Number(d.vis_weights[vk]);
-        syncVisWeightUi(vk);
-      });
-    }
+    if (!store.get("lam", "") && d.lam != null) setLam(d.lam, false);
+    if (!store.get("combine", "") && d.combine) setCombine(d.combine, false);
+    if (!store.get("regionSet", "") && d.region_set) state.regionSet = d.region_set;
+    if (!store.get("temporalLink", "")) state.temporalLink = Boolean(d.temporal_link);
+    if (!store.get("temporalMinGap", "")) state.temporalMinGap = d.temporal_min_gap_s ?? 1;
+    if (!store.get("temporalMaxGap", "")) state.temporalMaxGap = d.temporal_max_gap_s ?? 120;
+    if (!store.get("temporalAnchor", "")) state.temporalAnchor = d.temporal_anchor ?? "first";
+    loadWeightDefaults(d);
   }
 }

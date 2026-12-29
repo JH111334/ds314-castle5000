@@ -18,18 +18,11 @@ const store = {
 };
 
 const TM_WEIGHT_CHOICES = [0.1, 0.25, 0.5];
-const WEIGHTS_SCHEMA_VER = "20261129_capv2";
+const WEIGHT_OVERRIDES = "weightOverridesV1";
 const ALL_WEIGHT_KEYS = ["struct", "bge", "splade", "bm25", "siglip2", "person_query"];
 const ALL_VIS_KEYS = ["person", "region", "global"];
 const DEFAULT_SOURCE_WEIGHTS = { struct: 0.65, bge: 0.50, splade: 0.15, bm25: 0.30, siglip2: 1.0, person_query: 2.2 };
 const DEFAULT_VIS_WEIGHTS = { person: 1.2, region: 0.8, global: 0.3 };
-
-try {
-  if (store.get("weightsSchema", "") !== WEIGHTS_SCHEMA_VER) {
-    localStorage.removeItem(STORE_PREFIX + "weights");
-    store.set("weightsSchema", WEIGHTS_SCHEMA_VER);
-  }
-} catch { /* bỏ qua */ }
 
 function clampNum(v, lo, hi, fb) {
   const n = Number(v);
@@ -68,9 +61,10 @@ const state = {
   temporalMinGap: clampNum(store.get("temporalMinGap", 1), 1, 600, 1),
   temporalMaxGap: clampNum(store.get("temporalMaxGap", 120), 5, 1800, 120),
   temporalAnchor: store.get("temporalAnchor", "first") === "last" ? "last" : "first",
-  weights: parseJsonStore("weights", { ...DEFAULT_SOURCE_WEIGHTS }),
-  visWeights: parseJsonStore("visWeights", { ...DEFAULT_VIS_WEIGHTS }),
-  textMetaWeight: clampNum(store.get("tmWeight", 0.25), 0.0, 1.0, 0.25),
+  weightDefaults: {},
+  weights: { ...DEFAULT_SOURCE_WEIGHTS },
+  visWeights: { ...DEFAULT_VIS_WEIGHTS },
+  textMetaWeight: 0.25,
   hardStructFilter: false,
   hardHourFilter: false,
   results: [],
@@ -193,7 +187,7 @@ if ($("lam")) {
   $("lam").oninput = () => setLam(1 - Number($("lam").value));
   $("lam").onchange = () => research();
 }
-setLam(state.lam);
+setLam(state.lam, false);
 
 document.querySelectorAll("#count [data-k]").forEach((b) => {
   b.onclick = () => { setCount(Number(b.dataset.k)); research(); };
@@ -203,14 +197,14 @@ setCount(state.k);
 document.querySelectorAll("#combine [data-combine]").forEach((b) => {
   b.onclick = () => { setCombine(b.dataset.combine); research(); };
 });
-setCombine(state.combine);
+setCombine(state.combine, false);
 
 ALL_VIS_KEYS.forEach((key) => {
   const inp = $(`vw-${key}`);
   if (!inp) return;
   inp.oninput = () => {
     state.visWeights[key] = Math.round(clampNum(inp.value, 0.0, 2.0, DEFAULT_VIS_WEIGHTS[key]) * 100) / 100;
-    store.set("visWeights", JSON.stringify(state.visWeights));
+    saveWeightOverride("visual", key, state.visWeights[key]);
     syncVisWeightUi(key);
     research(150);
   };
@@ -315,13 +309,8 @@ setTextMetaWeight(state.textMetaWeight, false);
 
 if ($("resetWeightsBtn")) {
   $("resetWeightsBtn").onclick = () => {
-    ALL_WEIGHT_KEYS.forEach((ch) => setChannelWeight(ch, Number(DEFAULT_SOURCE_WEIGHTS[ch] ?? 1.0)));
-    ALL_VIS_KEYS.forEach((vk) => {
-      state.visWeights[vk] = DEFAULT_VIS_WEIGHTS[vk];
-      syncVisWeightUi(vk);
-    });
-    store.set("visWeights", JSON.stringify(state.visWeights));
-    setTextMetaWeight(0.25);
+    store.set(WEIGHT_OVERRIDES, "{}");
+    loadWeightDefaults(state.weightDefaults, {});
     flash($("weightsBox"));
     research();
   };
@@ -724,7 +713,6 @@ api("/api/health").then((h) => {
   if ($("rerankAlpha")) $("rerankAlpha").disabled = !state.rerankerAvailable;
   if ($("rerankGroup")) $("rerankGroup").classList.toggle("off", !state.rerankerAvailable);
   syncRerankUi();
-  syncTemporalUi();
 
   if ($("vw-person")) $("vw-person").disabled = !state.personAvailable;
   if ($("vwRow-person")) $("vwRow-person").classList.toggle("off", !state.personAvailable);
@@ -739,6 +727,7 @@ api("/api/health").then((h) => {
   if (hybridBtn) hybridBtn.disabled = !(state.personAvailable || h.region_sets);
 
   applySearchDefaults(h);
+  syncTemporalUi();
   setVisualBackend(initVb, false);
   setRegionMethod(state.regionMethod, false);
   state.textOnly = h.visual_backend === "text_only";
